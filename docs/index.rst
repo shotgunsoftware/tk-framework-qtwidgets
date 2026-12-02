@@ -9,11 +9,10 @@ Contents:
    :maxdepth: 2
 
    activity_stream
-   elided_label
-   search_completer
-   shotgun_search_widget
+   browser_widget
    context_widget
    delegates
+   elided_label
    filtering
    help_screen
    models
@@ -22,10 +21,13 @@ Contents:
    overlay_widget
    playback_label
    screen_grab
+   search_completer
    shotgun_fields
    shotgun_menus
+   shotgun_search_widget
    shotgun_widget
    spinner_widget
+   thumbnail_widget
    version_details
    views
 
