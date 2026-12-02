@@ -18,7 +18,6 @@ for name, cls in QtGui.__dict__.items():
 
 
 from  . import resources_rc
-from  . import resources_rc
 
 class Ui_Browser(object):
     def setupUi(self, Browser):

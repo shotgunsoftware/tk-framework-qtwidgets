@@ -64,7 +64,7 @@ class Worker(Thread):
         """
         with self._queue_mutex:
             self._execute_tasks = False
-            self._wait_condition.notifyAll()
+            self._wait_condition.notify_all()
 
         if wait_for_completion:
             self.join()
@@ -93,7 +93,7 @@ class Worker(Thread):
             else:
                 self._queue.append(work)
 
-            self._wait_condition.notifyAll()
+            self._wait_condition.notify_all()
 
         return uid
 
