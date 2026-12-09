@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>shotgun_widget.shotgun_widget &mdash; tk-framework-qtwidgets v2.12.8 documentation</title>
+  <title>shotgun_widget.shotgun_widget &mdash; tk-framework-qtwidgets v2.13.0 documentation</title>
       <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
@@ -58,11 +58,10 @@
     
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../activity_stream.html">Flow Production Tracking Activity Stream Widget</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../browser_widget.html">Browser Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../context_widget.html">Context Selector Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../delegates.html">Delegates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../filtering.html">Filtering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../help_screen.html">Help Screen Popup</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../models.html">Model Related Classes</a></li>
@@ -71,10 +70,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../overlay_widget.html">Text Overlay Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../playback_label.html">Flow Production Tracking Playback Label Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../screen_grab.html">Screen Capture Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_fields.html">Flow Production Tracking Field Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_menus.html">Flow Production Tracking Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_widget.html">Flow Production Tracking Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../spinner_widget.html">Spinner Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../thumbnail_widget.html">Thumbnail Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../version_details.html">Flow Production Tracking Version Details Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../views.html">View Related Classes</a></li>
 </ul>
@@ -98,7 +100,7 @@
                              text-decoration: underline; }
     </style>
 
-    <b>tk-framework-qtwidgets</b> v2.12.8.<br>
+    <b>tk-framework-qtwidgets</b> v2.13.0.<br>
     
         This documentation is part of the Flow Production Tracking.
     
@@ -146,13 +148,13 @@
 <span class="c1">#</span>
 <span class="c1"># CONFIDENTIAL AND PROPRIETARY</span>
 <span class="c1">#</span>
-<span class="c1"># This work is provided &quot;AS IS&quot; and subject to the Shotgun Pipeline Toolkit</span>
+<span class="c1"># This work is provided "AS IS" and subject to the Shotgun Pipeline Toolkit</span>
 <span class="c1"># Source Code License included in this distribution package. See LICENSE.</span>
 <span class="c1"># By accessing, using, copying or modifying this work you indicate your</span>
 <span class="c1"># agreement to the Shotgun Pipeline Toolkit Source Code License. All rights</span>
 <span class="c1"># not expressly granted therein are reserved by Shotgun Software Inc.</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">A simple widget to display Shotgun information.</span>
 <span class="sd">The information we want to display can be formatted using the following rules:</span>
 
@@ -168,40 +170,40 @@
 <span class="sd">and include the following:</span>
 
 <span class="sd">- {sg_sequence::showtype}        # will generate a link saying</span>
-<span class="sd">                                 # &#39;Sequence ABC123&#39; instead of just</span>
-<span class="sd">                                 # &#39;ABC123&#39; like it does by default</span>
+<span class="sd">                                 # 'Sequence ABC123' instead of just</span>
+<span class="sd">                                 # 'ABC123' like it does by default</span>
 <span class="sd">- {sg_sequence::nolink}          # no url link will be created</span>
 
 <span class="sd">Optional pre/post roll - if a value is null, pre- and post-strings are</span>
 <span class="sd">omitted from the final result. Examples of this syntax:</span>
 
-<span class="sd">- {[Name: ]code}                 # If code is set, &#39;Name: xxx&#39; will be</span>
+<span class="sd">- {[Name: ]code}                 # If code is set, 'Name: xxx' will be</span>
 <span class="sd">                                 # printed out, otherwise nothing.</span>
 <span class="sd">- {[Name: ]code[&lt;br&gt;]}           # Same but with a post line break</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">sgtk</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sgtk.platform.qt</span><span class="w"> </span><span class="kn">import</span> <span class="n">QtCore</span><span class="p">,</span> <span class="n">QtGui</span>
 
 <span class="n">shotgun_globals</span> <span class="o">=</span> <span class="n">sgtk</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">import_framework</span><span class="p">(</span>
-    <span class="s2">&quot;tk-framework-shotgunutils&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;shotgun_globals&quot;</span><span class="p">,</span>
+    <span class="s2">"tk-framework-shotgunutils"</span><span class="p">,</span>
+    <span class="s2">"shotgun_globals"</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">sgtk</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">get_logger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="ShotgunWidget"><a class="viewcode-back" href="../../shotgun_widget.html#shotgun_widget.ShotgunWidget">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">ShotgunWidget</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QWidget</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Shotgun widget base class.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Construction</span>
 
 <span class="sd">        :param parent: The parent widget</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">QtGui</span><span class="o">.</span><span class="n">QWidget</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_thumbnail</span> <span class="o">=</span> <span class="kc">True</span>
@@ -210,12 +212,12 @@
         <span class="c1"># compute hilight colors</span>
         <span class="n">p</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QPalette</span><span class="p">()</span>
         <span class="n">highlight_col</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">color</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QPalette</span><span class="o">.</span><span class="n">Active</span><span class="p">,</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QPalette</span><span class="o">.</span><span class="n">Highlight</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_highlight_str</span> <span class="o">=</span> <span class="s2">&quot;rgb(</span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">)&quot;</span> <span class="o">%</span> <span class="p">(</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_highlight_str</span> <span class="o">=</span> <span class="s2">"rgb(</span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">)"</span> <span class="o">%</span> <span class="p">(</span>
             <span class="n">highlight_col</span><span class="o">.</span><span class="n">red</span><span class="p">(),</span>
             <span class="n">highlight_col</span><span class="o">.</span><span class="n">green</span><span class="p">(),</span>
             <span class="n">highlight_col</span><span class="o">.</span><span class="n">blue</span><span class="p">(),</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_transp_highlight_str</span> <span class="o">=</span> <span class="s2">&quot;rgba(</span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">, 25</span><span class="si">%%</span><span class="s2">)&quot;</span> <span class="o">%</span> <span class="p">(</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_transp_highlight_str</span> <span class="o">=</span> <span class="s2">"rgba(</span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">, 25</span><span class="si">%%</span><span class="s2">)"</span> <span class="o">%</span> <span class="p">(</span>
             <span class="n">highlight_col</span><span class="o">.</span><span class="n">red</span><span class="p">(),</span>
             <span class="n">highlight_col</span><span class="o">.</span><span class="n">green</span><span class="p">(),</span>
             <span class="n">highlight_col</span><span class="o">.</span><span class="n">blue</span><span class="p">(),</span>
@@ -225,19 +227,19 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_actions</span> <span class="o">=</span> <span class="p">[]</span>
 
 <div class="viewcode-block" id="ShotgunWidget.set_thumbnail"><a class="viewcode-back" href="../../shotgun_widget.html#shotgun_widget.ShotgunWidget.set_thumbnail">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">set_thumbnail</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">thumbnail</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Set the widget thumbnail. If the widget has been configured to display a thumbnail but no image has been</span>
 <span class="sd">        supplied, a default picture will be displayed instead.</span>
 
 <span class="sd">        :param thumbnail: The thumbnail as a QtGui.QIcon</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_thumbnail</span><span class="p">:</span>
             <span class="k">return</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">thumbnail</span><span class="p">:</span>
             <span class="n">pixmap</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QPixmap</span><span class="p">(</span>
-                <span class="s2">&quot;:/tk-framework-qtwidgets/shotgun_widget/rect_512x400.png&quot;</span>
+                <span class="s2">":/tk-framework-qtwidgets/shotgun_widget/rect_512x400.png"</span>
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">pixmap</span> <span class="o">=</span> <span class="n">thumbnail</span><span class="o">.</span><span class="n">pixmap</span><span class="p">(</span><span class="mi">512</span><span class="p">)</span>
@@ -246,59 +248,59 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_ui</span><span class="o">.</span><span class="n">thumbnail</span><span class="o">.</span><span class="n">setVisible</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="ShotgunWidget.set_selected"><a class="viewcode-back" href="../../shotgun_widget.html#shotgun_widget.ShotgunWidget.set_selected">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">set_selected</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">selected</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Adjust the style sheet to indicate selection or not</span>
 
 <span class="sd">        :param selected: True if selected, false if not</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">selected</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_ui</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">setStyleSheet</span><span class="p">(</span>
-<span class="w">                </span><span class="sd">&quot;&quot;&quot;#box {border-width: 2px;</span>
+<span class="w">                </span><span class="sd">"""#box {border-width: 2px;</span>
 <span class="sd">                                                 border-color: %s;</span>
 <span class="sd">                                                 border-style: solid;</span>
 <span class="sd">                                                 background-color: %s}</span>
-<span class="sd">                                      &quot;&quot;&quot;</span>
+<span class="sd">                                      """</span>
                 <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_highlight_str</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_transp_highlight_str</span><span class="p">)</span>
             <span class="p">)</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_actions</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_ui</span><span class="o">.</span><span class="n">button</span><span class="o">.</span><span class="n">setVisible</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
 
         <span class="k">else</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_ui</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">setStyleSheet</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_ui</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">setStyleSheet</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_ui</span><span class="o">.</span><span class="n">button</span><span class="o">.</span><span class="n">setVisible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="ShotgunWidget.set_actions"><a class="viewcode-back" href="../../shotgun_widget.html#shotgun_widget.ShotgunWidget.set_actions">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">set_actions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">actions</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Adds a list of QActions to the actions menu for this widget.</span>
 
 <span class="sd">        :param actions: List of QActions to add</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_actions</span> <span class="o">=</span> <span class="n">actions</span>
         <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_actions</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_menu</span><span class="o">.</span><span class="n">addAction</span><span class="p">(</span><span class="n">a</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="ShotgunWidget.resizeEvent"><a class="viewcode-back" href="../../shotgun_widget.html#shotgun_widget.ShotgunWidget.resizeEvent">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">resizeEvent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Override the base method.</span>
 
 <span class="sd">        Rescale the pixmap when the label resizes.</span>
 
 <span class="sd">        :param event: The resize event payload.</span>
 <span class="sd">        :type event: QResizeEvent</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">set_scaled_thumbnail</span><span class="p">()</span></div>
 
 <div class="viewcode-block" id="ShotgunWidget.set_scaled_thumbnail"><a class="viewcode-back" href="../../shotgun_widget.html#shotgun_widget.ShotgunWidget.set_scaled_thumbnail">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">set_scaled_thumbnail</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pixmap</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Set the thumbnail label pixmap.</span>
 
-<span class="sd">        Scale the pixmap to the label&#39;s size and center it within the label. Keep the aspect</span>
+<span class="sd">        Scale the pixmap to the label's size and center it within the label. Keep the aspect</span>
 <span class="sd">        ratio of the pixmap when scaling.</span>
 
 <span class="sd">        :param pixmap: The pixmap to set on the label.</span>
 <span class="sd">        :type pixmap: QtGui.QPixmap</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">pixmap</span> <span class="o">=</span> <span class="n">pixmap</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ui</span><span class="o">.</span><span class="n">thumbnail</span><span class="o">.</span><span class="n">pixmap</span><span class="p">()</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">pixmap</span><span class="p">:</span>
@@ -317,7 +319,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2025, Autodesk.</p>
+    <p>&#169; Copyright 2026, Autodesk.</p>
   </div>
 
    

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>elided_label.elided_label &mdash; tk-framework-qtwidgets v2.12.8 documentation</title>
+  <title>elided_label.elided_label &mdash; tk-framework-qtwidgets v2.13.0 documentation</title>
       <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
@@ -58,11 +58,10 @@
     
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../activity_stream.html">Flow Production Tracking Activity Stream Widget</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../browser_widget.html">Browser Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../context_widget.html">Context Selector Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../delegates.html">Delegates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../filtering.html">Filtering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../help_screen.html">Help Screen Popup</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../models.html">Model Related Classes</a></li>
@@ -71,10 +70,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../overlay_widget.html">Text Overlay Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../playback_label.html">Flow Production Tracking Playback Label Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../screen_grab.html">Screen Capture Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_fields.html">Flow Production Tracking Field Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_menus.html">Flow Production Tracking Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_widget.html">Flow Production Tracking Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../spinner_widget.html">Spinner Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../thumbnail_widget.html">Thumbnail Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../version_details.html">Flow Production Tracking Version Details Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../views.html">View Related Classes</a></li>
 </ul>
@@ -98,7 +100,7 @@
                              text-decoration: underline; }
     </style>
 
-    <b>tk-framework-qtwidgets</b> v2.12.8.<br>
+    <b>tk-framework-qtwidgets</b> v2.13.0.<br>
     
         This documentation is part of the Flow Production Tracking.
     
@@ -146,36 +148,36 @@
 <span class="c1">#</span>
 <span class="c1"># CONFIDENTIAL AND PROPRIETARY</span>
 <span class="c1">#</span>
-<span class="c1"># This work is provided &quot;AS IS&quot; and subject to the Shotgun Pipeline Toolkit</span>
+<span class="c1"># This work is provided "AS IS" and subject to the Shotgun Pipeline Toolkit</span>
 <span class="c1"># Source Code License included in this distribution package. See LICENSE.</span>
 <span class="c1"># By accessing, using, copying or modifying this work you indicate your</span>
 <span class="c1"># agreement to the Shotgun Pipeline Toolkit Source Code License. All rights</span>
 <span class="c1"># not expressly granted therein are reserved by Shotgun Software Inc.</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">A QLabel that elides text and adds ellipses if the text doesn&#39;t fit</span>
+<span class="sd">"""</span>
+<span class="sd">A QLabel that elides text and adds ellipses if the text doesn't fit</span>
 <span class="sd">correctly within the widget frame.  Handles rich-text.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">sgtk</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sgtk.platform.qt</span><span class="w"> </span><span class="kn">import</span> <span class="n">QtCore</span><span class="p">,</span> <span class="n">QtGui</span>
 
 
 <div class="viewcode-block" id="ElidedLabel"><a class="viewcode-back" href="../../elided_label.html#elided_label.ElidedLabel">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">ElidedLabel</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QLabel</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Label that gracefully handles when the text doesn&#39;t fit</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Label that gracefully handles when the text doesn't fit</span>
 <span class="sd">    within the given space.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        :param parent:  The parent QWidget</span>
 <span class="sd">        :type parent: :class:`~PySide.QtGui.QWidget`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">QtGui</span><span class="o">.</span><span class="n">QLabel</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_elide_mode</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">ElideRight</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_actual_text</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_actual_text</span> <span class="o">=</span> <span class="s2">""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_line_width</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_ideal_width</span> <span class="o">=</span> <span class="kc">None</span>
 
@@ -194,7 +196,7 @@
             <span class="n">doc</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QTextDocument</span><span class="p">()</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="c1"># add the extra space to buffer the width a bit</span>
-                <span class="n">doc</span><span class="o">.</span><span class="n">setHtml</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_actual_text</span> <span class="o">+</span> <span class="s2">&quot;&amp;nbsp;&quot;</span><span class="p">)</span>
+                <span class="n">doc</span><span class="o">.</span><span class="n">setHtml</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_actual_text</span> <span class="o">+</span> <span class="s2">"&amp;nbsp;"</span><span class="p">)</span>
                 <span class="n">doc</span><span class="o">.</span><span class="n">setDefaultFont</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">font</span><span class="p">())</span>
                 <span class="n">width</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">idealWidth</span><span class="p">()</span>
             <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
@@ -205,22 +207,22 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ideal_width</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_elide_mode</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Returns current elide mode</span>
 
 <span class="sd">        :returns:   The current elide mode, either QtCore.Qt.ElideLeft or QtCore.Qt.ElideRight</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_elide_mode</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_set_elide_mode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Set the current elide mode.</span>
 
 <span class="sd">        :param value:   The elide mode to use - must be either QtCore.Qt.ElideLeft or QtCore.Qt.ElideRight</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">value</span> <span class="o">!=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">ElideLeft</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">!=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">ElideRight</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;elide_mode must be set to either QtCore.Qt.ElideLeft or QtCore.Qt.ElideRight&quot;</span>
+                <span class="s2">"elide_mode must be set to either QtCore.Qt.ElideLeft or QtCore.Qt.ElideRight"</span>
             <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_elide_mode</span> <span class="o">=</span> <span class="n">value</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_update_elided_text</span><span class="p">()</span>
@@ -230,56 +232,56 @@
     <span class="n">elide_mode</span> <span class="o">=</span> <span class="nb">property</span><span class="p">(</span><span class="n">_get_elide_mode</span><span class="p">,</span> <span class="n">_set_elide_mode</span><span class="p">)</span>
 
 <div class="viewcode-block" id="ElidedLabel.text"><a class="viewcode-back" href="../../elided_label.html#elided_label.ElidedLabel.text">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">text</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Overridden base method to return the original unmodified text</span>
 
 <span class="sd">        :returns:   The original unmodified text</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_actual_text</span></div>
 
 <div class="viewcode-block" id="ElidedLabel.setText"><a class="viewcode-back" href="../../elided_label.html#elided_label.ElidedLabel.setText">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setText</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Overridden base method to set the text on the label</span>
 
 <span class="sd">        :param text:    The text to set on the label</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># clear out the ideal width so that the widget can recalculate based on</span>
         <span class="c1"># the new text</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_ideal_width</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_actual_text</span> <span class="o">=</span> <span class="n">text</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_update_elided_text</span><span class="p">()</span>
 
-        <span class="c1"># if we&#39;re elided, make the tooltip show the full text</span>
+        <span class="c1"># if we're elided, make the tooltip show the full text</span>
         <span class="k">if</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">text</span><span class="p">()</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_actual_text</span><span class="p">:</span>
             <span class="c1"># wrap the actual text in a paragraph so that it wraps nicely</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">setToolTip</span><span class="p">(</span><span class="s2">&quot;&lt;p&gt;</span><span class="si">%s</span><span class="s2">&lt;/p&gt;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_actual_text</span><span class="p">,))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">setToolTip</span><span class="p">(</span><span class="s2">"&lt;p&gt;</span><span class="si">%s</span><span class="s2">&lt;/p&gt;"</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_actual_text</span><span class="p">,))</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">setToolTip</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span></div>
+            <span class="bp">self</span><span class="o">.</span><span class="n">setToolTip</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span></div>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">resizeEvent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Overridden base method called when the widget is resized.</span>
 
 <span class="sd">        :param event:    The resize event</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_update_elided_text</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_update_elided_text</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Update the elided text on the label</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">text</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_elide_text</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_actual_text</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_elide_mode</span><span class="p">)</span>
         <span class="n">QtGui</span><span class="o">.</span><span class="n">QLabel</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_elide_text</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">elide_mode</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Elide the specified text using the specified mode</span>
 
 <span class="sd">        :param text:        The text to elide</span>
 <span class="sd">        :param elide_mode:  The elide mode to use</span>
 <span class="sd">        :returns:           The elided text.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># target width is the label width:</span>
         <span class="n">target_width</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">()</span>
@@ -298,10 +300,10 @@
 
             <span class="c1"># depending on the elide mode, insert ellipses in the correct place</span>
             <span class="n">cursor</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QTextCursor</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
-            <span class="n">ellipses</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+            <span class="n">ellipses</span> <span class="o">=</span> <span class="s2">""</span>
             <span class="k">if</span> <span class="n">elide_mode</span> <span class="o">!=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">ElideNone</span><span class="p">:</span>
                 <span class="c1"># add the ellipses in the correct place:</span>
-                <span class="n">ellipses</span> <span class="o">=</span> <span class="s2">&quot;...&quot;</span>
+                <span class="n">ellipses</span> <span class="o">=</span> <span class="s2">"..."</span>
                 <span class="k">if</span> <span class="n">elide_mode</span> <span class="o">==</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">ElideLeft</span><span class="p">:</span>
                     <span class="n">cursor</span><span class="o">.</span><span class="n">setPosition</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
                 <span class="k">elif</span> <span class="n">elide_mode</span> <span class="o">==</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">ElideRight</span><span class="p">:</span>
@@ -320,7 +322,7 @@
                 <span class="n">char_count</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">characterCount</span><span class="p">()</span>
                 <span class="k">if</span> <span class="n">char_count</span> <span class="o">&lt;=</span> <span class="n">ellipses_len</span><span class="p">:</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">_line_width</span> <span class="o">=</span> <span class="mi">0</span>
-                    <span class="k">return</span> <span class="s2">&quot;&quot;</span>
+                    <span class="k">return</span> <span class="s2">""</span>
 
                 <span class="c1"># calculate the number of characters to remove - should always remove at least 1</span>
                 <span class="c1"># to be sure the text gets shorter!</span>
@@ -355,9 +357,9 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">line_width</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        (:obj:`int`) width of the line of text in pixels</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_line_width</span></div>
 </pre></div>
 
@@ -368,7 +370,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2025, Autodesk.</p>
+    <p>&#169; Copyright 2026, Autodesk.</p>
   </div>
 
    

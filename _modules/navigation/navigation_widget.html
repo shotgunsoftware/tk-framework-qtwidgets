@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>navigation.navigation_widget &mdash; tk-framework-qtwidgets v2.12.8 documentation</title>
+  <title>navigation.navigation_widget &mdash; tk-framework-qtwidgets v2.13.0 documentation</title>
       <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
@@ -58,11 +58,10 @@
     
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../activity_stream.html">Flow Production Tracking Activity Stream Widget</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../browser_widget.html">Browser Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../context_widget.html">Context Selector Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../delegates.html">Delegates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../filtering.html">Filtering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../help_screen.html">Help Screen Popup</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../models.html">Model Related Classes</a></li>
@@ -71,10 +70,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../overlay_widget.html">Text Overlay Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../playback_label.html">Flow Production Tracking Playback Label Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../screen_grab.html">Screen Capture Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_fields.html">Flow Production Tracking Field Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_menus.html">Flow Production Tracking Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_widget.html">Flow Production Tracking Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../spinner_widget.html">Spinner Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../thumbnail_widget.html">Thumbnail Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../version_details.html">Flow Production Tracking Version Details Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../views.html">View Related Classes</a></li>
 </ul>
@@ -98,7 +100,7 @@
                              text-decoration: underline; }
     </style>
 
-    <b>tk-framework-qtwidgets</b> v2.12.8.<br>
+    <b>tk-framework-qtwidgets</b> v2.13.0.<br>
     
         This documentation is part of the Flow Production Tracking.
     
@@ -146,7 +148,7 @@
 <span class="c1">#</span>
 <span class="c1"># CONFIDENTIAL AND PROPRIETARY</span>
 <span class="c1">#</span>
-<span class="c1"># This work is provided &quot;AS IS&quot; and subject to the Shotgun Pipeline Toolkit</span>
+<span class="c1"># This work is provided "AS IS" and subject to the Shotgun Pipeline Toolkit</span>
 <span class="c1"># Source Code License included in this distribution package. See LICENSE.</span>
 <span class="c1"># By accessing, using, copying or modifying this work you indicate your</span>
 <span class="c1"># agreement to the Shotgun Pipeline Toolkit Source Code License. All rights</span>
@@ -158,7 +160,7 @@
 
 
 <div class="viewcode-block" id="NavigationWidget"><a class="viewcode-back" href="../../navigation.html#navigation.NavigationWidget">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">NavigationWidget</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QWidget</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Navigation widget containing previous, home and next buttons: [H][&lt;][&gt;].  The</span>
 <span class="sd">    widget keeps track of the current location within a list and emits signals</span>
 <span class="sd">    whenever the user navigates via one of the buttons.</span>
@@ -166,33 +168,33 @@
 <span class="sd">    :signal home_clicked: Emitted when someone clicks the home button</span>
 <span class="sd">    :signal navigate(bj): Emitted when someone clicks the next or prev buttons.</span>
 <span class="sd">        A navigation object is passed with the signal.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># Signal emitted whenever the user navigates using</span>
-    <span class="c1"># the &#39;previous&#39;/[&lt;] or &#39;next&#39;/[&gt;] buttons.</span>
+    <span class="c1"># the 'previous'/[&lt;] or 'next'/[&gt;] buttons.</span>
     <span class="n">navigate</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">Signal</span><span class="p">(</span><span class="nb">object</span><span class="p">)</span>  <span class="c1"># destination to navigate to</span>
 
-    <span class="c1"># Signal emitted whenever the &#39;home&#39;/[H] button is pressed</span>
+    <span class="c1"># Signal emitted whenever the 'home'/[H] button is pressed</span>
     <span class="n">home_clicked</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">Signal</span><span class="p">()</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">_DestinationInfo</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Container to keep track of information about a destination</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">destination</span><span class="p">):</span>
-<span class="w">            </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">            </span><span class="sd">"""</span>
 <span class="sd">            :param label:       The label to be used for this destination</span>
 <span class="sd">            :param destination: The destination</span>
-<span class="sd">            &quot;&quot;&quot;</span>
+<span class="sd">            """</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">label</span> <span class="o">=</span> <span class="n">label</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">destination</span> <span class="o">=</span> <span class="n">destination</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        :param parent:  The parent QWidget</span>
 <span class="sd">        :type parent:   :class:`~PySide.QtGui.QWidget`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">QtGui</span><span class="o">.</span><span class="n">QWidget</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_destinations</span> <span class="o">=</span> <span class="p">[]</span>
@@ -209,13 +211,13 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_update_ui</span><span class="p">()</span>
 
 <div class="viewcode-block" id="NavigationWidget.add_destination"><a class="viewcode-back" href="../../navigation.html#navigation.NavigationWidget.add_destination">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">add_destination</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">destination</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Add a destination to the widget.  This clears any future destinations</span>
 <span class="sd">        and sets the current destination to be the one passed in.</span>
 
 <span class="sd">        :param label:       The label to be used for this destination</span>
 <span class="sd">        :param destination: The destination object</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">new_destination_info</span> <span class="o">=</span> <span class="n">NavigationWidget</span><span class="o">.</span><span class="n">_DestinationInfo</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">destination</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_destinations</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_destinations</span><span class="p">[:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current_idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span>
             <span class="n">new_destination_info</span>
@@ -227,10 +229,10 @@
     <span class="c1"># Protected methods</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_on_nav_prev_clicked</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Slot triggered when the &#39;previous&#39;/[&lt;] button is clicked.  Sets the current</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Slot triggered when the 'previous'/[&lt;] button is clicked.  Sets the current</span>
 <span class="sd">        destination to the previous destination and emits the navigate signal.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current_idx</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">return</span>
 
@@ -240,10 +242,10 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_update_ui</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_on_nav_next_clicked</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Slot triggered when the &#39;next&#39;/[&gt;] button is clicked.  Sets the current</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Slot triggered when the 'next'/[&gt;] button is clicked.  Sets the current</span>
 <span class="sd">        destination to the next destination and emits the navigate signal.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current_idx</span> <span class="o">&gt;=</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_destinations</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
             <span class="k">return</span>
 
@@ -253,9 +255,9 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_update_ui</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_update_ui</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Update the UI to reflect the current state of the destination queue</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_ui</span><span class="o">.</span><span class="n">nav_home_btn</span><span class="o">.</span><span class="n">setEnabled</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_ui</span><span class="o">.</span><span class="n">nav_prev_btn</span><span class="o">.</span><span class="n">setEnabled</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_current_idx</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_ui</span><span class="o">.</span><span class="n">nav_next_btn</span><span class="o">.</span><span class="n">setEnabled</span><span class="p">(</span>
@@ -270,7 +272,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2025, Autodesk.</p>
+    <p>&#169; Copyright 2026, Autodesk.</p>
   </div>
 
    

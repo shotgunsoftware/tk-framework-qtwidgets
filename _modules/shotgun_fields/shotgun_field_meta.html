@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>shotgun_fields.shotgun_field_meta &mdash; tk-framework-qtwidgets v2.12.8 documentation</title>
+  <title>shotgun_fields.shotgun_field_meta &mdash; tk-framework-qtwidgets v2.13.0 documentation</title>
       <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
@@ -58,11 +58,10 @@
     
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../activity_stream.html">Flow Production Tracking Activity Stream Widget</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../browser_widget.html">Browser Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../context_widget.html">Context Selector Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../delegates.html">Delegates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../filtering.html">Filtering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../help_screen.html">Help Screen Popup</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../models.html">Model Related Classes</a></li>
@@ -71,10 +70,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../overlay_widget.html">Text Overlay Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../playback_label.html">Flow Production Tracking Playback Label Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../screen_grab.html">Screen Capture Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_fields.html">Flow Production Tracking Field Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_menus.html">Flow Production Tracking Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_widget.html">Flow Production Tracking Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../spinner_widget.html">Spinner Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../thumbnail_widget.html">Thumbnail Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../version_details.html">Flow Production Tracking Version Details Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../views.html">View Related Classes</a></li>
 </ul>
@@ -98,7 +100,7 @@
                              text-decoration: underline; }
     </style>
 
-    <b>tk-framework-qtwidgets</b> v2.12.8.<br>
+    <b>tk-framework-qtwidgets</b> v2.13.0.<br>
     
         This documentation is part of the Flow Production Tracking.
     
@@ -146,7 +148,7 @@
 <span class="c1">#</span>
 <span class="c1"># CONFIDENTIAL AND PROPRIETARY</span>
 <span class="c1">#</span>
-<span class="c1"># This work is provided &quot;AS IS&quot; and subject to the Shotgun Pipeline Toolkit</span>
+<span class="c1"># This work is provided "AS IS" and subject to the Shotgun Pipeline Toolkit</span>
 <span class="c1"># Source Code License included in this distribution package. See LICENSE.</span>
 <span class="c1"># By accessing, using, copying or modifying this work you indicate your</span>
 <span class="c1"># agreement to the Shotgun Pipeline Toolkit Source Code License. All rights</span>
@@ -156,27 +158,26 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">sgtk.platform.qt</span><span class="w"> </span><span class="kn">import</span> <span class="n">QtCore</span><span class="p">,</span> <span class="n">QtGui</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.shotgun_field_manager</span><span class="w"> </span><span class="kn">import</span> <span class="n">ShotgunFieldManager</span>
 
-
 <span class="c1"># a list of class member names accumulated at import time. these names will be</span>
 <span class="c1"># taken over by deriving classes as new instances are created.</span>
 <span class="n">TAKE_OVER_NAMES</span> <span class="o">=</span> <span class="p">[]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">take_over</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Decorator to accumulate the names of members to take over in derived classes.</span>
 
 <span class="sd">    :param func: A function or method to takeover in the derived class.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="s2">&quot;__name__&quot;</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="s2">"__name__"</span><span class="p">):</span>
         <span class="c1"># regular method</span>
         <span class="n">name</span> <span class="o">=</span> <span class="n">func</span><span class="o">.</span><span class="vm">__name__</span>
-    <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="s2">&quot;__func__&quot;</span><span class="p">):</span>
+    <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="s2">"__func__"</span><span class="p">):</span>
         <span class="c1"># static or class method</span>
         <span class="n">name</span> <span class="o">=</span> <span class="n">func</span><span class="o">.</span><span class="vm">__func__</span><span class="o">.</span><span class="vm">__name__</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">sgtk</span><span class="o">.</span><span class="n">TankError</span><span class="p">(</span><span class="s2">&quot;Don&#39;t know how to take over member: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">func</span><span class="p">,))</span>
+        <span class="k">raise</span> <span class="n">sgtk</span><span class="o">.</span><span class="n">TankError</span><span class="p">(</span><span class="s2">"Don't know how to take over member: </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">func</span><span class="p">,))</span>
     <span class="n">TAKE_OVER_NAMES</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">func</span>
 
@@ -184,7 +185,7 @@
 <span class="c1"># use type to pull the metaclass for QWidget since Shiboken is not always directly available</span>
 <span class="c1"># and it abstracts out any difference between PySide and PyQt</span>
 <div class="viewcode-block" id="ShotgunFieldMeta"><a class="viewcode-back" href="../../shotgun_fields.html#shotgun_fields.shotgun_field_meta.ShotgunFieldMeta">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">ShotgunFieldMeta</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QWidget</span><span class="p">)):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The primary purpose of this class is to register widget classes with the</span>
 <span class="sd">    :class:`shotgun_fields.ShotgunFieldManager`. Classes that specify this class</span>
 <span class="sd">    as their ``metaclass``, and follow the protocols below, will be registered</span>
@@ -203,11 +204,11 @@
 <span class="sd">    Example::</span>
 
 <span class="sd">        class FloatDisplayWidget(QtGui.QLabel, metaclass=ShotgunFieldMeta):</span>
-<span class="sd">            _DISPLAY_TYPE = &quot;float&quot;</span>
+<span class="sd">            _DISPLAY_TYPE = "float"</span>
 <span class="sd">            # ...</span>
 
 <span class="sd">        class FloatEditorWidget(QtGui.QDoubleSpinBox, metaclass=ShotgunFieldMeta):</span>
-<span class="sd">            _EDITOR_TYPE = &quot;float&quot;</span>
+<span class="sd">            _EDITOR_TYPE = "float"</span>
 <span class="sd">            # ...</span>
 
 <span class="sd">    The widgets shown above will be used by any PTR field for the specified type.</span>
@@ -219,10 +220,10 @@
 <span class="sd">    Example::</span>
 
 <span class="sd">        class SpecialFloatDisplayWidget(QtGui.QLabel, metaclass=ShotgunFieldMeta):</span>
-<span class="sd">            _DISPLAY_TYPE = &quot;float&quot;</span>
+<span class="sd">            _DISPLAY_TYPE = "float"</span>
 <span class="sd">            _ENTITY_FIELDS = [</span>
-<span class="sd">                (&quot;CustomEntity07&quot;, &quot;my_float_field&quot;),</span>
-<span class="sd">                (&quot;CustomEntity11&quot;, &quot;another_float_field&quot;),</span>
+<span class="sd">                ("CustomEntity07", "my_float_field"),</span>
+<span class="sd">                ("CustomEntity11", "another_float_field"),</span>
 <span class="sd">            ]</span>
 <span class="sd">            # ...</span>
 
@@ -232,7 +233,7 @@
 <span class="sd">    - No class defined with this metaclass can define its own ``__init__`` method.</span>
 <span class="sd">        * The metaclass defines an ``__init__`` that takes the arguments below</span>
 <span class="sd">        * The class will pass all other keyword args through to the PySide widget</span>
-<span class="sd">          constructor for the class&#39; superclass.</span>
+<span class="sd">          constructor for the class' superclass.</span>
 
 <span class="sd">    :param parent: Parent widget</span>
 <span class="sd">    :type parent: :class:`PySide.QtGui.QWidget`</span>
@@ -259,11 +260,11 @@
 <span class="sd">          ``setup_widget`` returns. Responsible for setting the initial contents</span>
 <span class="sd">          of the widget.</span>
 <span class="sd">        * ``get_value()``: Returns the internal value stored for the widget. This</span>
-<span class="sd">          value should match the format and type of data associated with the widget&#39;s</span>
+<span class="sd">          value should match the format and type of data associated with the widget's</span>
 <span class="sd">          field in Shotgun, as returned by the python API.</span>
 
 <span class="sd">    - If ``set_value`` is not defined, then the class must implement the following methods:</span>
-<span class="sd">        * ``_display_default(self)``: Set the widget to display its &quot;blank&quot; state</span>
+<span class="sd">        * ``_display_default(self)``: Set the widget to display its "blank" state</span>
 <span class="sd">        * ``_display_value(self, value)``: Set the widget to display the value from Shotgun</span>
 <span class="sd">        * These methods are called by the default implementation of ``set_value``.</span>
 
@@ -281,21 +282,21 @@
 <span class="sd">          must apply the value as a separate action (like clicking an apply button).</span>
 <span class="sd">          This mainly provides a display hint to the :class:`.ShotgunFieldEditable` wrapper.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="n">mcl</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">parents</span><span class="p">,</span> <span class="n">class_dict</span><span class="p">):</span>
         <span class="c1"># Construct the class object for a Shotgun field widget class</span>
-        <span class="c1"># NOTE: not using docstring here. Can&#39;t seem to exclude it from sphinx</span>
+        <span class="c1"># NOTE: not using docstring here. Can't seem to exclude it from sphinx</span>
         <span class="c1"># docs without eliminating the class docstring.</span>
 
         <span class="c1"># validate the class definition to make sure it implements the needed interface</span>
-        <span class="k">if</span> <span class="p">(</span><span class="s2">&quot;_DISPLAY_TYPE&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">class_dict</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="s2">&quot;_EDITOR_TYPE&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">class_dict</span><span class="p">):</span>
+        <span class="k">if</span> <span class="p">(</span><span class="s2">"_DISPLAY_TYPE"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">class_dict</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="s2">"_EDITOR_TYPE"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">class_dict</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;ShotgunFieldMeta classes must have a _DISPLAY_TYPE or _EDITOR_TYPE member variable&quot;</span>
+                <span class="s2">"ShotgunFieldMeta classes must have a _DISPLAY_TYPE or _EDITOR_TYPE member variable"</span>
             <span class="p">)</span>
-        <span class="k">if</span> <span class="s2">&quot;__init__&quot;</span> <span class="ow">in</span> <span class="n">class_dict</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">"__init__"</span> <span class="ow">in</span> <span class="n">class_dict</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;ShotgunFieldMeta classes cannot define their own constructor&quot;</span>
+                <span class="s2">"ShotgunFieldMeta classes cannot define their own constructor"</span>
             <span class="p">)</span>
 
         <span class="c1"># take over class members if called out via the @take_over decorator</span>
@@ -305,7 +306,7 @@
                 <span class="n">mcl</span><span class="o">.</span><span class="n">take_over_if_not_defined</span><span class="p">(</span><span class="n">member_name</span><span class="p">,</span> <span class="n">member</span><span class="p">,</span> <span class="n">class_dict</span><span class="p">,</span> <span class="n">parents</span><span class="p">)</span>
 
         <span class="c1"># register the signal that will be emitted as the value changes</span>
-        <span class="n">class_dict</span><span class="p">[</span><span class="s2">&quot;value_changed&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">Signal</span><span class="p">()</span>
+        <span class="n">class_dict</span><span class="p">[</span><span class="s2">"value_changed"</span><span class="p">]</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">Signal</span><span class="p">()</span>
 
         <span class="c1"># create the class instance itself</span>
         <span class="n">field_class</span> <span class="o">=</span> <span class="nb">super</span><span class="p">(</span><span class="n">ShotgunFieldMeta</span><span class="p">,</span> <span class="n">mcl</span><span class="p">)</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span>
@@ -316,29 +317,29 @@
         <span class="c1"># build a list of the different types for later registration.</span>
         <span class="n">registration_types</span> <span class="o">=</span> <span class="p">[]</span>
 
-        <span class="k">if</span> <span class="s2">&quot;_DISPLAY_TYPE&quot;</span> <span class="ow">in</span> <span class="n">class_dict</span><span class="p">:</span>
-            <span class="n">field_type</span> <span class="o">=</span> <span class="n">class_dict</span><span class="p">[</span><span class="s2">&quot;_DISPLAY_TYPE&quot;</span><span class="p">]</span>
+        <span class="k">if</span> <span class="s2">"_DISPLAY_TYPE"</span> <span class="ow">in</span> <span class="n">class_dict</span><span class="p">:</span>
+            <span class="n">field_type</span> <span class="o">=</span> <span class="n">class_dict</span><span class="p">[</span><span class="s2">"_DISPLAY_TYPE"</span><span class="p">]</span>
             <span class="n">widget_type</span> <span class="o">=</span> <span class="n">ShotgunFieldManager</span><span class="o">.</span><span class="n">DISPLAY</span>
             <span class="n">registration_types</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">field_type</span><span class="p">,</span> <span class="n">widget_type</span><span class="p">))</span>
 
-        <span class="k">if</span> <span class="s2">&quot;_EDITOR_TYPE&quot;</span> <span class="ow">in</span> <span class="n">class_dict</span><span class="p">:</span>
-            <span class="n">field_type</span> <span class="o">=</span> <span class="n">class_dict</span><span class="p">[</span><span class="s2">&quot;_EDITOR_TYPE&quot;</span><span class="p">]</span>
+        <span class="k">if</span> <span class="s2">"_EDITOR_TYPE"</span> <span class="ow">in</span> <span class="n">class_dict</span><span class="p">:</span>
+            <span class="n">field_type</span> <span class="o">=</span> <span class="n">class_dict</span><span class="p">[</span><span class="s2">"_EDITOR_TYPE"</span><span class="p">]</span>
             <span class="n">widget_type</span> <span class="o">=</span> <span class="n">ShotgunFieldManager</span><span class="o">.</span><span class="n">EDITOR</span>
             <span class="n">registration_types</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">field_type</span><span class="p">,</span> <span class="n">widget_type</span><span class="p">))</span>
 
-        <span class="k">if</span> <span class="s2">&quot;_EDITABLE_TYPE&quot;</span> <span class="ow">in</span> <span class="n">class_dict</span><span class="p">:</span>
-            <span class="n">field_type</span> <span class="o">=</span> <span class="n">class_dict</span><span class="p">[</span><span class="s2">&quot;_EDITABLE_TYPE&quot;</span><span class="p">]</span>
+        <span class="k">if</span> <span class="s2">"_EDITABLE_TYPE"</span> <span class="ow">in</span> <span class="n">class_dict</span><span class="p">:</span>
+            <span class="n">field_type</span> <span class="o">=</span> <span class="n">class_dict</span><span class="p">[</span><span class="s2">"_EDITABLE_TYPE"</span><span class="p">]</span>
             <span class="n">widget_type</span> <span class="o">=</span> <span class="n">ShotgunFieldManager</span><span class="o">.</span><span class="n">EDITABLE</span>
             <span class="n">registration_types</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">field_type</span><span class="p">,</span> <span class="n">widget_type</span><span class="p">))</span>
 
         <span class="c1"># register all the types for this widget class</span>
         <span class="k">for</span> <span class="n">field_type</span><span class="p">,</span> <span class="n">widget_type</span> <span class="ow">in</span> <span class="n">registration_types</span><span class="p">:</span>
 
-            <span class="k">if</span> <span class="s2">&quot;_ENTITY_FIELDS&quot;</span> <span class="ow">in</span> <span class="n">class_dict</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s2">"_ENTITY_FIELDS"</span> <span class="ow">in</span> <span class="n">class_dict</span><span class="p">:</span>
                 <span class="c1"># this is an override widget, meaning it is to be used for specific</span>
                 <span class="c1"># entity+field combinations. Loop through those combinations and</span>
                 <span class="c1"># register this class for each.</span>
-                <span class="k">for</span> <span class="n">entity_type</span><span class="p">,</span> <span class="n">field_name</span> <span class="ow">in</span> <span class="n">class_dict</span><span class="p">[</span><span class="s2">&quot;_ENTITY_FIELDS&quot;</span><span class="p">]:</span>
+                <span class="k">for</span> <span class="n">entity_type</span><span class="p">,</span> <span class="n">field_name</span> <span class="ow">in</span> <span class="n">class_dict</span><span class="p">[</span><span class="s2">"_ENTITY_FIELDS"</span><span class="p">]:</span>
                     <span class="n">ShotgunFieldManager</span><span class="o">.</span><span class="n">register_entity_field_class</span><span class="p">(</span>
                         <span class="n">entity_type</span><span class="p">,</span> <span class="n">field_name</span><span class="p">,</span> <span class="n">field_class</span><span class="p">,</span> <span class="n">widget_type</span>
                     <span class="p">)</span>
@@ -358,7 +359,7 @@
         <span class="n">delegate</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Create an instance of the given class.</span>
 
 <span class="sd">        :param parent: Parent widget</span>
@@ -379,8 +380,8 @@
 <span class="sd">        :param bool delegate: True if the widget field widget is being used as a delegate, False otherwise.</span>
 
 <span class="sd">        Additionally pass all other keyword args through to the PySide widget constructor for the</span>
-<span class="sd">        class&#39; superclass.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        class' superclass.</span>
+<span class="sd">        """</span>
         <span class="c1"># create the instance passing through just the QWidget compatible arguments</span>
         <span class="n">instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__call__</span><span class="p">(</span><span class="n">parent</span><span class="o">=</span><span class="n">parent</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
@@ -403,9 +404,9 @@
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">take_over_if_not_defined</span><span class="p">(</span><span class="n">mcl</span><span class="p">,</span> <span class="n">method_name</span><span class="p">,</span> <span class="n">method</span><span class="p">,</span> <span class="n">class_dict</span><span class="p">,</span> <span class="n">parents</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Method used during __new__ to add the given method to the class being</span>
-<span class="sd">        created only if it hasn&#39;t been defined in the class or any of its parents.</span>
+<span class="sd">        created only if it hasn't been defined in the class or any of its parents.</span>
 
 <span class="sd">        :param method_name: The name of the method to take over</span>
 <span class="sd">        :type method_name: String</span>
@@ -418,7 +419,7 @@
 
 <span class="sd">        :param parents: The ancestors of the class being created</span>
 <span class="sd">        :type parents: List of classes</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># first check if the method is directly defined</span>
         <span class="k">if</span> <span class="n">method_name</span> <span class="ow">in</span> <span class="n">class_dict</span><span class="p">:</span>
@@ -435,21 +436,21 @@
     <span class="nd">@staticmethod</span>
     <span class="nd">@take_over</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">setup_widget</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Default method called to setup the widget.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span>
 
     <span class="nd">@staticmethod</span>
     <span class="nd">@take_over</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">set_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Set the value displayed by the widget.</span>
 
 <span class="sd">        Calling this method will result in ``value_changed`` signal being emitted.</span>
 
 <span class="sd">        :param value: The value displayed by the widget</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_value</span> <span class="o">=</span> <span class="n">value</span>
         <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_display_default</span><span class="p">()</span>
@@ -460,39 +461,39 @@
     <span class="nd">@staticmethod</span>
     <span class="nd">@take_over</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_value</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        :return: The internal value being displayed by the widget.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_value</span>
 
     <span class="nd">@staticmethod</span>
     <span class="nd">@take_over</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_entity</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        :return: The entity associated with the field widget.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_entity</span>
 
     <span class="nd">@staticmethod</span>
     <span class="nd">@take_over</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_entity_type</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        :return: The entity type associated with the field widget.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_entity_type</span>
 
     <span class="nd">@staticmethod</span>
     <span class="nd">@take_over</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_field_name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        :return: The field name associated with the field widget.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_field_name</span>
 
     <span class="nd">@staticmethod</span>
     <span class="nd">@take_over</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_safe_str</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Returns a safe string representation of the supplied value.</span>
 
 <span class="sd">        Handles unicode and QString values (PyQt).</span>
@@ -500,17 +501,17 @@
 <span class="sd">        :param value: The value provided from the widget</span>
 
 <span class="sd">        :return: A safe ``str`` representation of the value.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-            <span class="c1"># it&#39;s a string anyway so just return</span>
+            <span class="c1"># it's a string anyway so just return</span>
             <span class="k">return</span> <span class="n">value</span>
 
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">unicode</span><span class="p">):</span>
             <span class="c1"># convert to utf-8</span>
-            <span class="k">return</span> <span class="n">value</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;utf8&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">value</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf8"</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">QtCore</span><span class="p">,</span> <span class="s2">&quot;QString&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">QtCore</span><span class="p">,</span> <span class="s2">"QString"</span><span class="p">):</span>
             <span class="c1"># running PyQt!</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QString</span><span class="p">):</span>
                 <span class="c1"># QtCore.QString inherits from str but supports</span>
@@ -529,7 +530,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2025, Autodesk.</p>
+    <p>&#169; Copyright 2026, Autodesk.</p>
   </div>
 
    

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>delegates.thumbnail_view_item_delegate &mdash; tk-framework-qtwidgets v2.12.8 documentation</title>
+  <title>delegates.thumbnail_view_item_delegate &mdash; tk-framework-qtwidgets v2.13.0 documentation</title>
       <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
@@ -58,11 +58,10 @@
     
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../activity_stream.html">Flow Production Tracking Activity Stream Widget</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../browser_widget.html">Browser Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../context_widget.html">Context Selector Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../delegates.html">Delegates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../filtering.html">Filtering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../help_screen.html">Help Screen Popup</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../models.html">Model Related Classes</a></li>
@@ -71,10 +70,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../overlay_widget.html">Text Overlay Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../playback_label.html">Flow Production Tracking Playback Label Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../screen_grab.html">Screen Capture Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_fields.html">Flow Production Tracking Field Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_menus.html">Flow Production Tracking Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_widget.html">Flow Production Tracking Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../spinner_widget.html">Spinner Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../thumbnail_widget.html">Thumbnail Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../version_details.html">Flow Production Tracking Version Details Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../views.html">View Related Classes</a></li>
 </ul>
@@ -98,7 +100,7 @@
                              text-decoration: underline; }
     </style>
 
-    <b>tk-framework-qtwidgets</b> v2.12.8.<br>
+    <b>tk-framework-qtwidgets</b> v2.13.0.<br>
     
         This documentation is part of the Flow Production Tracking.
     
@@ -146,7 +148,7 @@
 <span class="c1">#</span>
 <span class="c1"># CONFIDENTIAL AND PROPRIETARY</span>
 <span class="c1">#</span>
-<span class="c1"># This work is provided &quot;AS IS&quot; and subject to the Shotgun Pipeline Toolkit</span>
+<span class="c1"># This work is provided "AS IS" and subject to the Shotgun Pipeline Toolkit</span>
 <span class="c1"># Source Code License included in this distribution package. See LICENSE.</span>
 <span class="c1"># By accessing, using, copying or modifying this work you indicate your</span>
 <span class="c1"># agreement to the Shotgun Pipeline Toolkit Source Code License. All rights</span>
@@ -158,20 +160,20 @@
 
 
 <div class="viewcode-block" id="ThumbnailViewItemDelegate"><a class="viewcode-back" href="../../delegates.html#delegates.ThumbnailViewItemDelegate">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">ThumbnailViewItemDelegate</span><span class="p">(</span><span class="n">ViewItemDelegate</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A subclass of the ViewItemDelegate, where the thumbnail is the focus of the display, and</span>
 <span class="sd">    is more compact (ideal for items with less text).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Constructor</span>
 
 <span class="sd">        Call the base constructor and set up properties specific to this delegate class.</span>
 
 <span class="sd">        :param parent: The parent widget that will be used with this delegate.</span>
 <span class="sd">        :type parent: :class:`sgtk.platform.qt.QtGui.QAbstractItemView`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span>
 
@@ -179,7 +181,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">thumbnail_position</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">TOP</span><span class="p">,)</span>
 
 <div class="viewcode-block" id="ThumbnailViewItemDelegate.sizeHint"><a class="viewcode-back" href="../../delegates.html#delegates.ThumbnailViewItemDelegate.sizeHint">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">sizeHint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">option</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Override the base ViewItemDelegate method.</span>
 
 <span class="sd">        The size hint is based on the thumbnail size. The width is set to the thumbnail</span>
@@ -195,7 +197,7 @@
 
 <span class="sd">        :return: The size hint for this index.</span>
 <span class="sd">        :rtype: :class:`sgtk.platform.qt.QtCore.QSize`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">view_option</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QStyleOptionViewItem</span><span class="p">(</span><span class="n">option</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">initStyleOption</span><span class="p">(</span><span class="n">view_option</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
@@ -225,10 +227,10 @@
         <span class="k">return</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QSize</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span></div>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_loading_rect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">option</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Override the base ViewItemDelegate method.</span>
 
-<span class="sd">        Return the bounding rect for the item&#39;s loading icon. An invalid rect will be</span>
+<span class="sd">        Return the bounding rect for the item's loading icon. An invalid rect will be</span>
 <span class="sd">        returned if the item is not in a loading state. The bounding rect will be positioned</span>
 <span class="sd">        to the right in the option rect, and centered vertically.</span>
 
@@ -237,10 +239,10 @@
 <span class="sd">        :param index: The index of the item.</span>
 <span class="sd">        :type index: :class:`sgtk.platform.qt.QtCore.QModelIndex`</span>
 
-<span class="sd">        :return: The bounding rect for the item&#39;s loading indicator. The rect will be invalid</span>
+<span class="sd">        :return: The bounding rect for the item's loading indicator. The rect will be invalid</span>
 <span class="sd">                 if there is no loading indicatorto display.</span>
 <span class="sd">        :rtype: :class:`sgtk.platform.qt.QtCore.QRect`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">loading_role</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QRect</span><span class="p">()</span>
@@ -257,7 +259,7 @@
         <span class="k">return</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QRect</span><span class="p">(</span><span class="n">center</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">icon_size</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_text</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">option</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rect</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Override the base ViewItemDelegate method.</span>
 
 <span class="sd">        Return the text data to display. The text data will be the data retrieved from the</span>
@@ -267,9 +269,9 @@
 <span class="sd">        :param index: The item model index.</span>
 <span class="sd">        :type index: :class:`sgtk.platform.qt.QtCore.QModelIndex`</span>
 
-<span class="sd">        :return: A list, where each item represents a text line in the item&#39;s whole text.</span>
+<span class="sd">        :return: A list, where each item represents a text line in the item's whole text.</span>
 <span class="sd">        :rtype: list&lt;str&gt;</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">short_text_role</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">[</span>
@@ -279,10 +281,10 @@
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_get_text</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">option</span><span class="p">,</span> <span class="n">rect</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_thumbnail_rect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">option</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">thumbnail</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Override the base ViewItemDelegate method.</span>
 
-<span class="sd">        Return the bounding rect for the item&#39;s thumbnail. The bounding rect will be</span>
+<span class="sd">        Return the bounding rect for the item's thumbnail. The bounding rect will be</span>
 <span class="sd">        positioned at the top of the option rect, span the full width and height will</span>
 <span class="sd">        be set to the `thumbnail_size` property height. NOTE that the `min_height`</span>
 <span class="sd">        property is ignored here.</span>
@@ -294,7 +296,7 @@
 
 <span class="sd">        :return: The bounding rect for the item thumbnail.</span>
 <span class="sd">        :rtype: :class:`sgtk.platform.qt.QtCore.QRect`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="n">thumbnail</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">thumbnail</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_thumbnail</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
@@ -319,10 +321,10 @@
         <span class="k">return</span> <span class="n">rect</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_text_rect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">option</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Override the base ViewItemDelegate method.</span>
 
-<span class="sd">        Return the bounding rect for the item&#39;s text. The bounding rect will be</span>
+<span class="sd">        Return the bounding rect for the item's text. The bounding rect will be</span>
 <span class="sd">        positioned directly under the bounding rect of the thumbnail, span the</span>
 <span class="sd">        full width and take up the remaining height of the option rect.</span>
 
@@ -333,7 +335,7 @@
 
 <span class="sd">        :return: The bounding rect for the item text.</span>
 <span class="sd">        :rtype: :class:`sgtk.platform.qt.QtCore.QRect`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_thumbnail</span><span class="p">(</span><span class="n">index</span><span class="p">):</span>
             <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_get_text_rect</span><span class="p">(</span><span class="n">option</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
@@ -362,7 +364,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2025, Autodesk.</p>
+    <p>&#169; Copyright 2026, Autodesk.</p>
   </div>
 
    

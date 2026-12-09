@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>views.grouped_list_view.grouped_list_view &mdash; tk-framework-qtwidgets v2.12.8 documentation</title>
+  <title>views.grouped_list_view.grouped_list_view &mdash; tk-framework-qtwidgets v2.13.0 documentation</title>
       <link rel="stylesheet" href="../../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../../../_static/graphviz.css" type="text/css" />
@@ -58,11 +58,10 @@
     
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../activity_stream.html">Flow Production Tracking Activity Stream Widget</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../elided_label.html">Auto-Elide label</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../search_completer.html">Flow Production Tracking Search Completers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../browser_widget.html">Browser Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../context_widget.html">Context Selector Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../delegates.html">Delegates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../elided_label.html">Auto-Elide label</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../filtering.html">Filtering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../help_screen.html">Help Screen Popup</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models.html">Model Related Classes</a></li>
@@ -71,10 +70,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../overlay_widget.html">Text Overlay Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../playback_label.html">Flow Production Tracking Playback Label Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../screen_grab.html">Screen Capture Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../search_completer.html">Flow Production Tracking Search Completers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../shotgun_fields.html">Flow Production Tracking Field Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../shotgun_menus.html">Flow Production Tracking Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../shotgun_widget.html">Flow Production Tracking Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../spinner_widget.html">Spinner Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../thumbnail_widget.html">Thumbnail Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../version_details.html">Flow Production Tracking Version Details Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../views.html">View Related Classes</a></li>
 </ul>
@@ -98,7 +100,7 @@
                              text-decoration: underline; }
     </style>
 
-    <b>tk-framework-qtwidgets</b> v2.12.8.<br>
+    <b>tk-framework-qtwidgets</b> v2.13.0.<br>
     
         This documentation is part of the Flow Production Tracking.
     
@@ -146,7 +148,7 @@
 <span class="c1">#</span>
 <span class="c1"># CONFIDENTIAL AND PROPRIETARY</span>
 <span class="c1">#</span>
-<span class="c1"># This work is provided &quot;AS IS&quot; and subject to the Shotgun Pipeline Toolkit</span>
+<span class="c1"># This work is provided "AS IS" and subject to the Shotgun Pipeline Toolkit</span>
 <span class="c1"># Source Code License included in this distribution package. See LICENSE.</span>
 <span class="c1"># By accessing, using, copying or modifying this work you indicate your</span>
 <span class="c1"># agreement to the Shotgun Pipeline Toolkit Source Code License. All rights</span>
@@ -158,13 +160,13 @@
 
 
 <div class="viewcode-block" id="GroupedListView"><a class="viewcode-back" href="../../../views.html#views.GroupedListView">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">GroupedListView</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QAbstractItemView</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Custom Qt View that displays items as a grouped list.  The view works with any tree</span>
 <span class="sd">    based model with the first level of the hierarchy defining the groups and the second</span>
 <span class="sd">    level defining the items for that group.  Subsequent levels of the hierarchy are ignored.</span>
 
 <span class="sd">    Items within a group are layed out left-to right and wrap automatically based on the</span>
-<span class="sd">    view&#39;s width.</span>
+<span class="sd">    view's width.</span>
 
 <span class="sd">    For example, the following tree model::</span>
 
@@ -190,18 +192,18 @@
 
 <span class="sd">    The widgets used for the various groups and items are created through a GroupedListViewItemDelegate</span>
 <span class="sd">    and this can be overriden to implement custom UI for these elements.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">_ItemInfo</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        class representing the information that needs to be tracked for each item (row)</span>
 <span class="sd">        in the model.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">            </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">            </span><span class="sd">"""</span>
 <span class="sd">            Construction</span>
-<span class="sd">            &quot;&quot;&quot;</span>
+<span class="sd">            """</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">rect</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QRect</span><span class="p">()</span>  <span class="c1"># relative item rect for group header</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">dirty</span> <span class="o">=</span> <span class="kc">True</span>  <span class="c1"># True if data in group or children has changed</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">collapsed</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># True if the group is currently collapsed</span>
@@ -214,13 +216,13 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">child_area_rect</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QRect</span><span class="p">()</span>  <span class="c1"># total size of child area</span>
 
         <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-            <span class="k">return</span> <span class="s2">&quot;</span><span class="si">%s</span><span class="s2">: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rect</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">child_area_rect</span><span class="p">)</span>
+            <span class="k">return</span> <span class="s2">"</span><span class="si">%s</span><span class="s2">: </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rect</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">child_area_rect</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        :param parent: The parent QWidget</span>
 <span class="sd">        :type parent:  :class:`~PySide.QtGui.QWidget`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">QtGui</span><span class="o">.</span><span class="n">QAbstractItemView</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_item_info</span> <span class="o">=</span> <span class="p">[]</span>
@@ -247,9 +249,9 @@
 
     <span class="c1"># @property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_border</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        The external border to use for all items in the view</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_border</span>
 
     <span class="c1"># @border.setter</span>
@@ -262,9 +264,9 @@
 
     <span class="c1"># @property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_group_spacing</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        The spacing to use between groups when they are collapsed</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_group_spacing</span>
 
     <span class="c1"># @group_spacing.setter</span>
@@ -277,9 +279,9 @@
 
     <span class="c1"># @property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_item_spacing</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        The spacing to use between items in the view</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_item_spacing</span>
 
     <span class="c1"># @item_spacing.setter</span>
@@ -291,32 +293,32 @@
     <span class="n">item_spacing</span> <span class="o">=</span> <span class="nb">property</span><span class="p">(</span><span class="n">_get_item_spacing</span><span class="p">,</span> <span class="n">_set_item_spacing</span><span class="p">)</span>
 
 <div class="viewcode-block" id="GroupedListView.expand"><a class="viewcode-back" href="../../../views.html#views.GroupedListView.expand">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">expand</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Expand the specified index</span>
 
 <span class="sd">        :param index:   The model index to be expanded</span>
 <span class="sd">        :type index:    :class:`~PySide.QtCore.QModelIndex`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_set_expanded</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="GroupedListView.collapse"><a class="viewcode-back" href="../../../views.html#views.GroupedListView.collapse">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">collapse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Collapse the specified index</span>
 
 <span class="sd">        :param index:   The model index to be collapsed</span>
 <span class="sd">        :type index:    :class:`~PySide.QtCore.QModelIndex`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_set_expanded</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="GroupedListView.is_expanded"><a class="viewcode-back" href="../../../views.html#views.GroupedListView.is_expanded">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">is_expanded</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Query if the specified index is expanded or not</span>
 
 <span class="sd">        :param index:   The model index to check</span>
 <span class="sd">        :type index:    :class:`~PySide.QtCore.QModelIndex`</span>
 <span class="sd">        :returns:       True if the index is a root index and is expanded,</span>
 <span class="sd">                        otherwise False</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">index</span><span class="o">.</span><span class="n">isValid</span><span class="p">()</span> <span class="ow">or</span> <span class="n">index</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rootIndex</span><span class="p">():</span>
             <span class="k">return</span> <span class="kc">False</span>
         <span class="n">row</span> <span class="o">=</span> <span class="n">index</span><span class="o">.</span><span class="n">row</span><span class="p">()</span>
@@ -329,13 +331,13 @@
     <span class="c1"># Overriden public methods</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">itemDelegate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Overriden base method that returns the item delegate to be used for items in this</span>
 <span class="sd">        view.  This will return the default item delegate if a delegate deriving from</span>
-<span class="sd">        GroupedListViewItemDelegate hasn&#39;t been set for the view.</span>
+<span class="sd">        GroupedListViewItemDelegate hasn't been set for the view.</span>
 
 <span class="sd">        :returns:   A class:`GroupedListViewItemDelegate` instance</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">delegate</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QAbstractItemView</span><span class="o">.</span><span class="n">itemDelegate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">delegate</span><span class="p">,</span> <span class="n">GroupedListViewItemDelegate</span><span class="p">):</span>
             <span class="c1"># just return the defauly item delegate:</span>
@@ -343,7 +345,7 @@
         <span class="k">return</span> <span class="n">delegate</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">edit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">,</span> <span class="n">trigger</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Override the edit method on the base class to dissalow editing</span>
 <span class="sd">        of group items</span>
 
@@ -352,20 +354,20 @@
 <span class="sd">        :param event:   The edit event</span>
 <span class="sd">        :returns:       False if the idx is a root item (group), otherwise</span>
 <span class="sd">                        the returned value from the base implementation</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">idx</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">rootIndex</span><span class="p">():</span>
-            <span class="c1"># we don&#39;t want to allow the regular editing of groups</span>
+            <span class="c1"># we don't want to allow the regular editing of groups</span>
             <span class="c1"># needs to be driven by role though!</span>
             <span class="k">return</span> <span class="kc">False</span>
         <span class="k">return</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QAbstractItemView</span><span class="o">.</span><span class="n">edit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">,</span> <span class="n">trigger</span><span class="p">,</span> <span class="n">event</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">setModel</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Overrides the base method to make sure the item info gets updated when the model</span>
 <span class="sd">        is changed.</span>
 
 <span class="sd">        :param model:   The model to set for this view</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_update_all_item_info</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="n">QtGui</span><span class="o">.</span><span class="n">QAbstractItemView</span><span class="o">.</span><span class="n">setModel</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">)</span>
 
@@ -373,12 +375,12 @@
     <span class="c1"># Internal class methods</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_set_expanded</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">expand</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Toggle the expanded state of the specified index</span>
 
 <span class="sd">        :param index:   The model index to expand/collapse</span>
 <span class="sd">        :param expand:  True if the item should be expanded, otherwise False</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">index</span><span class="o">.</span><span class="n">isValid</span><span class="p">()</span> <span class="ow">or</span> <span class="n">index</span><span class="o">.</span><span class="n">parent</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rootIndex</span><span class="p">():</span>
             <span class="c1"># can only expand valid root indexes!</span>
             <span class="k">return</span>
@@ -391,14 +393,14 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">viewport</span><span class="p">()</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">dataChanged</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">top_left</span><span class="p">,</span> <span class="n">bottom_right</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Overriden base class method that gets called when some data in the model attached</span>
 <span class="sd">        to this view has been changed.</span>
 
 <span class="sd">        :param top_left:        The top-left model index of the data that has changed</span>
 <span class="sd">        :param bottom_right:    The bottom-right model index of the data that has changed</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># print &quot;DATA CHANGED [%s] %s -&gt; %s&quot; % (top_left.parent().row(), top_left.row(), bottom_right.row())</span>
+<span class="sd">        """</span>
+        <span class="c1"># print "DATA CHANGED [%s] %s -&gt; %s" % (top_left.parent().row(), top_left.row(), bottom_right.row())</span>
 
         <span class="k">if</span> <span class="n">top_left</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">rootIndex</span><span class="p">():</span>
             <span class="c1"># data has changed for top-level rows:</span>
@@ -421,15 +423,15 @@
         <span class="n">QtGui</span><span class="o">.</span><span class="n">QAbstractItemView</span><span class="o">.</span><span class="n">dataChanged</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">top_left</span><span class="p">,</span> <span class="n">bottom_right</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">rowsInserted</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent_index</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Overriden base method that gets called when new rows have been inserted into</span>
 <span class="sd">        the model attached to this view.</span>
 
 <span class="sd">        :param parent_index:    The parent model index the rows have been inserted under</span>
 <span class="sd">        :param start:           The first row that was inserted</span>
 <span class="sd">        :param end:             The last row that was inserted</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># print &quot;ROWS INSERTED [%s] %s -&gt; %s&quot; % (parent_index.row(), start, end)</span>
+<span class="sd">        """</span>
+        <span class="c1"># print "ROWS INSERTED [%s] %s -&gt; %s" % (parent_index.row(), start, end)</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_update_all_item_info</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">parent_index</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">rootIndex</span><span class="p">():</span>
@@ -456,20 +458,20 @@
         <span class="n">QtGui</span><span class="o">.</span><span class="n">QAbstractItemView</span><span class="o">.</span><span class="n">rowsInserted</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent_index</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">rowsAboutToBeRemoved</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent_index</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Overriden base method that gets called just before rows are removed from</span>
 <span class="sd">        the model attached to this view.</span>
 
-<span class="sd">        Note, not sure why but this doesn&#39;t seem to get called as expected in PyQt!  Because</span>
+<span class="sd">        Note, not sure why but this doesn't seem to get called as expected in PyQt!  Because</span>
 <span class="sd">        of this there is an extra validation step in self._update_item_info() which may</span>
 <span class="sd">        slightly reduce performance in PyQt but as this only happens when items are removed</span>
-<span class="sd">        from the model via clearing then hopefully it shouldn&#39;t be a big problem!</span>
+<span class="sd">        from the model via clearing then hopefully it shouldn't be a big problem!</span>
 
 <span class="sd">        :param parent_index:    The parent model index the rows have been inserted under</span>
 <span class="sd">        :param start:           The first row that will be removed</span>
 <span class="sd">        :param end:             The last row that will be removed</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># print &quot;ROWS REMOVED [%s] %s -&gt; %s&quot; % (parent_index.row(), start, end)</span>
+<span class="sd">        """</span>
+        <span class="c1"># print "ROWS REMOVED [%s] %s -&gt; %s" % (parent_index.row(), start, end)</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_update_all_item_info</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">parent_index</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">rootIndex</span><span class="p">():</span>
@@ -494,14 +496,14 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">viewport</span><span class="p">()</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">visualRect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Overriden base method that should return the rectangle occupied by the given</span>
 <span class="sd">        index in the viewport</span>
 
 <span class="sd">        :param index:   The model index to return the rectangle for</span>
 <span class="sd">        :returns:       A QRect() representing the rectangle this index will occupy</span>
 <span class="sd">                        in the viewport</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">rect</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QRect</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">index</span><span class="o">.</span><span class="n">isValid</span><span class="p">():</span>
             <span class="n">item_rect</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_item_rect</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
@@ -513,13 +515,13 @@
         <span class="k">return</span> <span class="n">rect</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">isIndexHidden</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Overriden base method that returns True if the specified index is hidden (e.g. a</span>
 <span class="sd">        collapsed child in a tree view)</span>
 
-<span class="sd">        :param index:   The model index to query if it&#39;s hidden</span>
+<span class="sd">        :param index:   The model index to query if it's hidden</span>
 <span class="sd">        :returns:       True if the index is hidden, False otherwise</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">index</span><span class="o">.</span><span class="n">isValid</span><span class="p">():</span>
             <span class="k">return</span> <span class="kc">False</span>
 
@@ -542,13 +544,13 @@
         <span class="k">return</span> <span class="kc">False</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">scrollTo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">scroll_hint</span><span class="o">=</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QAbstractItemView</span><span class="o">.</span><span class="n">EnsureVisible</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Overriden base method used to scroll to the specified index in the viewport</span>
 <span class="sd">        (TODO - implement behaviour specific to the scroll hint)</span>
 
 <span class="sd">        :param index:       The model index to scroll to</span>
 <span class="sd">        :param scroll_hint: Hint about how the view should scroll - currently ignored!</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">viewport_rect</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">viewport</span><span class="p">()</span><span class="o">.</span><span class="n">rect</span><span class="p">()</span>
 
         <span class="n">item_rect</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_item_rect</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
@@ -582,14 +584,14 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">viewport</span><span class="p">()</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">indexAt</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">point</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Overriden base method that returns the model index under the specified point in</span>
 <span class="sd">        the viewport</span>
 
 <span class="sd">        :param point:   The QPoint to find the model index for</span>
 <span class="sd">        :returns:       The model index for the item under the point or an invalid</span>
-<span class="sd">                        QModelIndex() if there isn&#39;t one.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">                        QModelIndex() if there isn't one.</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">():</span>
             <span class="k">return</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QModelIndex</span><span class="p">()</span>
 
@@ -608,10 +610,10 @@
             <span class="n">local_point</span> <span class="o">=</span> <span class="n">point</span> <span class="o">+</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QPoint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">y_offset</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="n">local_point</span><span class="o">.</span><span class="n">y</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">item_info</span><span class="o">.</span><span class="n">rect</span><span class="o">.</span><span class="n">y</span><span class="p">():</span>
-                <span class="c1"># point definitely isn&#39;t on an item as we&#39;d have found it by now!</span>
+                <span class="c1"># point definitely isn't on an item as we'd have found it by now!</span>
                 <span class="k">break</span>
 
-            <span class="c1"># ok, we&#39;ll need an index for this row:</span>
+            <span class="c1"># ok, we'll need an index for this row:</span>
             <span class="n">index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">()</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 
             <span class="c1"># check if the point is within this item:</span>
@@ -638,7 +640,7 @@
         <span class="k">return</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QModelIndex</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">moveCursor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cursor_action</span><span class="p">,</span> <span class="n">keyboard_modifiers</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Overriden base method that returns the index for the item that the specified</span>
 <span class="sd">        cursor action will move to.</span>
 
@@ -651,7 +653,7 @@
 <span class="sd">        :param keyboard_modifiers:  Any keyboard modifiers that are currentlt active.</span>
 <span class="sd">        :returns:                   The QModelIndex of the item the cursor should be</span>
 <span class="sd">                                    moved to.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">currentIndex</span><span class="p">()</span>
 
         <span class="c1"># check that the item info is up-to-date:</span>
@@ -781,43 +783,43 @@
         <span class="k">return</span> <span class="n">index</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">horizontalOffset</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Overriden base method that returns the X offset of the viewport within the ideal</span>
 <span class="sd">        sized widget</span>
 
 <span class="sd">        :returns:   The current x-offset based on the horizontal scroll bar value</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">horizontalScrollBar</span><span class="p">()</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">verticalOffset</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Overriden base method that returns the Y offset of the viewport within the ideal</span>
 <span class="sd">        sized widget</span>
 
 <span class="sd">        :returns:   The current y-offset based on the vertical scroll bar value</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">verticalScrollBar</span><span class="p">()</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">scrollContentsBy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Overriden base method used to scroll the viewport by the specified deltas</span>
 
 <span class="sd">        :param dx:  The horizontal delta to scroll by</span>
 <span class="sd">        :param dy:  The vertical delta to scroll by</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">scrollDirtyRegion</span><span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">viewport</span><span class="p">()</span><span class="o">.</span><span class="n">scroll</span><span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">viewport</span><span class="p">()</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">setSelection</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">selection_rect</span><span class="p">,</span> <span class="n">flags</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Overriden base method used to set the selection given the selection rectangle and flags</span>
 
 <span class="sd">        :param selection_rect:  The selection rectangle that should be used to select any</span>
 <span class="sd">                                items contained within</span>
 <span class="sd">        :param flags:           Flags that define if the items within the selection rectangle</span>
 <span class="sd">                                should be added to, removed from, etc. the current selection</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># convert viewport relative rect to global rect:</span>
         <span class="n">selection_rect</span> <span class="o">=</span> <span class="n">selection_rect</span><span class="o">.</span><span class="n">translated</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">horizontalOffset</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">verticalOffset</span><span class="p">()</span>
@@ -842,7 +844,7 @@
                 <span class="n">local_selection_rect</span> <span class="o">=</span> <span class="n">selection_rect</span><span class="o">.</span><span class="n">translated</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">y_offset</span><span class="p">)</span>
 
                 <span class="k">if</span> <span class="n">local_selection_rect</span><span class="o">.</span><span class="n">intersects</span><span class="p">(</span><span class="n">item_info</span><span class="o">.</span><span class="n">child_area_rect</span><span class="p">):</span>
-                    <span class="c1"># we&#39;ll need an index for this row:</span>
+                    <span class="c1"># we'll need an index for this row:</span>
                     <span class="n">index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">()</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 
                     <span class="c1"># need to iterate through and check all child items:</span>
@@ -875,13 +877,13 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">selectionModel</span><span class="p">()</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">selection</span><span class="p">,</span> <span class="n">flags</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">visualRegionForSelection</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">selection</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Overriden base method that returns the region in the viewport encompasing all the</span>
 <span class="sd">        selected items</span>
 
 <span class="sd">        :param selection:   The selection to return the region for</span>
 <span class="sd">        :returns:           A QRegion representing the region containing all the selected items</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">viewport_offset</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">horizontalOffset</span><span class="p">(),</span> <span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">verticalOffset</span><span class="p">())</span>
 
         <span class="n">region</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QRegion</span><span class="p">()</span>
@@ -894,11 +896,11 @@
         <span class="k">return</span> <span class="n">region</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">paintEvent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Overriden base method that gets called whenever the view needs repainting.</span>
 
 <span class="sd">        :param event:    The QPaintEvent containing information about the event</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">():</span>
             <span class="k">return</span>
 
@@ -907,11 +909,11 @@
 
         <span class="n">row_count</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">()</span><span class="o">.</span><span class="n">rowCount</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">row_count</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_item_info</span><span class="p">):</span>
-            <span class="c1"># this shouldn&#39;t ever happen but just incase it does then</span>
-            <span class="c1"># we shouldn&#39;t paint anything as we&#39;ll probably get exceptions!</span>
+            <span class="c1"># this shouldn't ever happen but just incase it does then</span>
+            <span class="c1"># we shouldn't paint anything as we'll probably get exceptions!</span>
             <span class="n">bundle</span> <span class="o">=</span> <span class="n">sgtk</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">current_bundle</span><span class="p">()</span>
             <span class="n">bundle</span><span class="o">.</span><span class="n">log_warning</span><span class="p">(</span>
-                <span class="s2">&quot;Unable to paint the Grouped List View as the internal cache is out of sync!&quot;</span>
+                <span class="s2">"Unable to paint the Grouped List View as the internal cache is out of sync!"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
@@ -964,7 +966,7 @@
                             <span class="n">next_unused_group_widget_idx</span> <span class="o">+=</span> <span class="mi">1</span>
                         <span class="k">else</span><span class="p">:</span>
                             <span class="c1"># need to create a new group widget and hook up the signals:</span>
-                            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">itemDelegate</span><span class="p">(),</span> <span class="s2">&quot;create_group_widget&quot;</span><span class="p">):</span>
+                            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">itemDelegate</span><span class="p">(),</span> <span class="s2">"create_group_widget"</span><span class="p">):</span>
                                 <span class="n">grp_widget</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">itemDelegate</span><span class="p">()</span><span class="o">.</span><span class="n">create_group_widget</span><span class="p">(</span>
                                     <span class="bp">self</span><span class="o">.</span><span class="n">viewport</span><span class="p">()</span>
                                 <span class="p">)</span>
@@ -1016,7 +1018,7 @@
                             <span class="c1"># option = self.viewOptions())</span>
                             <span class="c1"># (AD) - using self.viewOptions() to get the view style options seems</span>
                             <span class="c1"># to return an invalid item in some versions of PySide/PyQt!  I think</span>
-                            <span class="c1"># it&#39;s returning a QtGui.QStyleOptionViewItem even though the</span>
+                            <span class="c1"># it's returning a QtGui.QStyleOptionViewItem even though the</span>
                             <span class="c1"># underlying C++ object is a QtGui.QStyleOptionViewItemV2 or higher.</span>
                             <span class="c1">#</span>
                             <span class="c1"># This would result in option.rect being corrupt immediately after it</span>
@@ -1059,12 +1061,12 @@
         <span class="n">QtGui</span><span class="o">.</span><span class="n">QAbstractItemView</span><span class="o">.</span><span class="n">paintEvent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_on_group_expanded_toggled</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expanded</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Slot that gets signalled whenever a group widget is expanded/collapsed.</span>
 
 <span class="sd">        :param expanded:    True if the group widget was expanded, False if it was</span>
 <span class="sd">                            collapsed</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># get the row that is being expanded:</span>
         <span class="n">group_widget</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sender</span><span class="p">()</span>
         <span class="n">row</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_group_widget_rows</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">group_widget</span><span class="p">)</span>
@@ -1080,10 +1082,10 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">viewport</span><span class="p">()</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">updateGeometries</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Overriden base method responsible for updating the horizontal and vertical scroll</span>
-<span class="sd">        bars so that they will correctly scroll the view&#39;s viewport.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        bars so that they will correctly scroll the view's viewport.</span>
+<span class="sd">        """</span>
         <span class="c1"># calculate the maximum height of all visible items in the model:</span>
         <span class="n">max_height</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="k">for</span> <span class="n">item_info</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_item_info</span><span class="p">:</span>
@@ -1104,13 +1106,13 @@
         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_item_rect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the cached item rectangle for the specified model index.</span>
 
 <span class="sd">        :param index:   The model index to find the item rectangle for</span>
 <span class="sd">        :returns:       A QRect representing the rectangle this index occupies in</span>
 <span class="sd">                        the view.  This rectangle is viewport relative.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># first, get the row for each level of the hierarchy (bottom to top)</span>
         <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">while</span> <span class="n">index</span><span class="o">.</span><span class="n">isValid</span><span class="p">()</span> <span class="ow">and</span> <span class="n">index</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rootIndex</span><span class="p">():</span>
@@ -1152,14 +1154,14 @@
         <span class="k">return</span> <span class="n">rect</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_update_item_info</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Update the cached item info when needed.  This updates the item layout for any items that have</span>
-<span class="sd">        been &#39;dirtied&#39; or if the widget size has changed, etc.</span>
+<span class="sd">        been 'dirtied' or if the widget size has changed, etc.</span>
 
 <span class="sd">        This is typically run immediately before painting.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># double check that the item-info list is the correct length.  PyQt doesn&#39;t</span>
-        <span class="c1"># seem to call &#39;rowsAboutToBeRemoved&#39; when a model is cleared so this list can</span>
+<span class="sd">        """</span>
+        <span class="c1"># double check that the item-info list is the correct length.  PyQt doesn't</span>
+        <span class="c1"># seem to call 'rowsAboutToBeRemoved' when a model is cleared so this list can</span>
         <span class="c1"># become out of sync!</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">()</span><span class="o">.</span><span class="n">rowCount</span><span class="p">()</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_item_info</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_update_all_item_info</span> <span class="o">=</span> <span class="kc">True</span>
@@ -1174,7 +1176,7 @@
             <span class="n">viewport_sz</span><span class="o">.</span><span class="n">setWidth</span><span class="p">(</span><span class="n">viewport_sz</span><span class="o">.</span><span class="n">width</span><span class="p">()</span> <span class="o">-</span> <span class="n">scroll_bar_width</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">viewport_sz</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_prev_viewport_sz</span><span class="p">:</span>
-            <span class="c1"># the viewport width has changed so we&#39;ll need to update all geometry :(</span>
+            <span class="c1"># the viewport width has changed so we'll need to update all geometry :(</span>
             <span class="n">viewport_resized</span> <span class="o">=</span> <span class="kc">True</span>
             <span class="c1"># keep track of the new viewport size for the next time</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_prev_viewport_sz</span> <span class="o">=</span> <span class="n">viewport_sz</span>
@@ -1187,10 +1189,10 @@
             <span class="c1"># nothing to do!</span>
             <span class="k">return</span>
 
-        <span class="c1"># print &quot;%s, %s, %s, %s&quot; % (self._update_all_item_info, self._update_some_item_info, viewport_resized, self._item_info)</span>
+        <span class="c1"># print "%s, %s, %s, %s" % (self._update_all_item_info, self._update_some_item_info, viewport_resized, self._item_info)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_update_all_item_info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_update_all_item_info</span> <span class="ow">or</span> <span class="n">viewport_resized</span>
 
-        <span class="c1"># if we&#39;re updating all item info then may as well clear the existing list:</span>
+        <span class="c1"># if we're updating all item info then may as well clear the existing list:</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_update_all_item_info</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_item_info</span> <span class="o">=</span> <span class="p">[]</span>
 
@@ -1298,7 +1300,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2025, Autodesk.</p>
+    <p>&#169; Copyright 2026, Autodesk.</p>
   </div>
 
    

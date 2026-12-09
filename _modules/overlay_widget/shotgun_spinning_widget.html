@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>overlay_widget.shotgun_spinning_widget &mdash; tk-framework-qtwidgets v2.12.8 documentation</title>
+  <title>overlay_widget.shotgun_spinning_widget &mdash; tk-framework-qtwidgets v2.13.0 documentation</title>
       <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
@@ -58,11 +58,10 @@
     
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../activity_stream.html">Flow Production Tracking Activity Stream Widget</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../browser_widget.html">Browser Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../context_widget.html">Context Selector Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../delegates.html">Delegates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../filtering.html">Filtering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../help_screen.html">Help Screen Popup</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../models.html">Model Related Classes</a></li>
@@ -71,10 +70,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../overlay_widget.html">Text Overlay Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../playback_label.html">Flow Production Tracking Playback Label Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../screen_grab.html">Screen Capture Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_fields.html">Flow Production Tracking Field Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_menus.html">Flow Production Tracking Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_widget.html">Flow Production Tracking Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../spinner_widget.html">Spinner Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../thumbnail_widget.html">Thumbnail Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../version_details.html">Flow Production Tracking Version Details Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../views.html">View Related Classes</a></li>
 </ul>
@@ -98,7 +100,7 @@
                              text-decoration: underline; }
     </style>
 
-    <b>tk-framework-qtwidgets</b> v2.12.8.<br>
+    <b>tk-framework-qtwidgets</b> v2.13.0.<br>
     
         This documentation is part of the Flow Production Tracking.
     
@@ -146,7 +148,7 @@
 <span class="c1">#</span>
 <span class="c1"># CONFIDENTIAL AND PROPRIETARY</span>
 <span class="c1">#</span>
-<span class="c1"># This work is provided &quot;AS IS&quot; and subject to the Shotgun Pipeline Toolkit</span>
+<span class="c1"># This work is provided "AS IS" and subject to the Shotgun Pipeline Toolkit</span>
 <span class="c1"># Source Code License included in this distribution package. See LICENSE.</span>
 <span class="c1"># By accessing, using, copying or modifying this work you indicate your</span>
 <span class="c1"># agreement to the Shotgun Pipeline Toolkit Source Code License. All rights</span>
@@ -162,12 +164,12 @@
 
 
 <div class="viewcode-block" id="ShotgunSpinningWidget"><a class="viewcode-back" href="../../overlay_widget.html#overlay_widget.ShotgunSpinningWidget">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">ShotgunSpinningWidget</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QWidget</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Overlay widget that can be placed on top over any QT widget.</span>
 <span class="sd">    Once you have placed the overlay widget, you can use it to</span>
 <span class="sd">    display a spinner or report progress in the form of an arc that goes</span>
 <span class="sd">    from 0 to 360 degrees.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">MODE_OFF</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">MODE_SPIN</span> <span class="o">=</span> <span class="mi">1</span>
@@ -177,10 +179,10 @@
     <span class="n">_UPDATES_PER_SECOND</span> <span class="o">=</span> <span class="mi">25</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        :param parent: Widget to attach the overlay to</span>
 <span class="sd">        :type parent: :class:`PySide.QtGui.QWidget`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">QtGui</span><span class="o">.</span><span class="n">QWidget</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="p">)</span>
 
         <span class="c1"># turn off the widget</span>
@@ -197,32 +199,32 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_spin_angle_to</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="c1"># This is where we were told last time where we need to spin to</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_previous_spin_angle_to</span> <span class="o">=</span> <span class="mi">0</span>
-        <span class="c1"># This counts how many times we&#39;ve ticked in the last second to know how big the heartbeat</span>
+        <span class="c1"># This counts how many times we've ticked in the last second to know how big the heartbeat</span>
         <span class="c1"># needs to be.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_heartbeat</span> <span class="o">=</span> <span class="mi">0</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_sg_icon</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QPixmap</span><span class="p">(</span>
-            <span class="s2">&quot;:/tk_framework_qtwidgets.overlay_widget/sg_logo.png&quot;</span>
+            <span class="s2">":/tk_framework_qtwidgets.overlay_widget/sg_logo.png"</span>
         <span class="p">)</span>
 
     <span class="c1">############################################################################################</span>
     <span class="c1"># public interface</span>
 <div class="viewcode-block" id="ShotgunSpinningWidget.start_spin"><a class="viewcode-back" href="../../overlay_widget.html#overlay_widget.ShotgunSpinningWidget.start_spin">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">start_spin</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Enables the overlay and shows an animated spinner.</span>
 
 <span class="sd">        If you want to stop the spinning, call :meth:`hide`.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_timer</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setVisible</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">MODE_SPIN</span></div>
 
 <div class="viewcode-block" id="ShotgunSpinningWidget.start_progress"><a class="viewcode-back" href="../../overlay_widget.html#overlay_widget.ShotgunSpinningWidget.start_progress">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">start_progress</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Enables the overlay and shows an animated progress arc.</span>
 
 <span class="sd">        If you want to stop the progress, call :meth:`hide`.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setVisible</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_timer</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="mi">1000</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">_UPDATES_PER_SECOND</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">MODE_PROGRESS</span>
@@ -230,13 +232,13 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_spin_angle</span> <span class="o">=</span> <span class="mi">0</span></div>
 
 <div class="viewcode-block" id="ShotgunSpinningWidget.report_progress"><a class="viewcode-back" href="../../overlay_widget.html#overlay_widget.ShotgunSpinningWidget.report_progress">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">report_progress</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">current</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Updates the widget current progress value.</span>
 
 <span class="sd">        :param current: New value for the progress arc. Must be between 0.0 (nothing) and 1.0 (complete).</span>
 <span class="sd">        :type current: float</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># We&#39;re about to ask the cursor to reach another point. Make sure that</span>
+<span class="sd">        """</span>
+        <span class="c1"># We're about to ask the cursor to reach another point. Make sure that</span>
         <span class="c1"># we are at least caught up with where we were requested to be last time.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_spin_angle</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_previous_spin_angle_to</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_spin_angle</span><span class="p">)</span>
 
@@ -244,9 +246,9 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">repaint</span><span class="p">()</span></div>
 
 <div class="viewcode-block" id="ShotgunSpinningWidget.hide"><a class="viewcode-back" href="../../overlay_widget.html#overlay_widget.ShotgunSpinningWidget.hide">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">hide</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Hides the overlay.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_timer</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">MODE_OFF</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setVisible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span></div>
@@ -255,9 +257,9 @@
     <span class="c1"># internal methods</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_on_animation</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Async callback to help animate the widget.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">MODE_SPIN</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_spin_angle</span> <span class="o">+=</span> <span class="mi">1</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_spin_angle</span> <span class="o">==</span> <span class="mi">90</span><span class="p">:</span>
@@ -279,19 +281,19 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">repaint</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_draw_opened_circle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">painter</span><span class="p">,</span> <span class="n">start_angle</span><span class="p">,</span> <span class="n">span_angle</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Draws an arc around the PTR logo.</span>
 
 <span class="sd">        :param painter: Painter object we will draw with.</span>
 <span class="sd">        :param start_angle: Angle at which we will start drawing the arc.</span>
 <span class="sd">        :param span_angle: Degrees the arc covers.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># show the spinner</span>
         <span class="n">painter</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span>
             <span class="p">(</span><span class="n">painter</span><span class="o">.</span><span class="n">device</span><span class="p">()</span><span class="o">.</span><span class="n">width</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mi">40</span><span class="p">,</span> <span class="p">(</span><span class="n">painter</span><span class="o">.</span><span class="n">device</span><span class="p">()</span><span class="o">.</span><span class="n">height</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mi">40</span>
         <span class="p">)</span>
 
-        <span class="n">pen</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QPen</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QColor</span><span class="p">(</span><span class="s2">&quot;#424141&quot;</span><span class="p">))</span>
+        <span class="n">pen</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QPen</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QColor</span><span class="p">(</span><span class="s2">"#424141"</span><span class="p">))</span>
         <span class="n">pen</span><span class="o">.</span><span class="n">setWidth</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
         <span class="n">painter</span><span class="o">.</span><span class="n">setPen</span><span class="p">(</span><span class="n">pen</span><span class="p">)</span>
         <span class="n">painter</span><span class="o">.</span><span class="n">drawPixmap</span><span class="p">(</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QPoint</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">24</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sg_icon</span><span class="p">)</span>
@@ -301,11 +303,11 @@
         <span class="n">painter</span><span class="o">.</span><span class="n">drawArc</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">start_angle</span> <span class="o">*</span> <span class="mi">16</span><span class="p">,</span> <span class="n">span_angle</span> <span class="o">*</span> <span class="mi">16</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">paintEvent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Render the UI.</span>
 
 <span class="sd">        :param event: Qt Paint event.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">MODE_OFF</span><span class="p">:</span>
             <span class="k">return</span>
 
@@ -335,13 +337,13 @@
             <span class="n">painter</span><span class="o">.</span><span class="n">end</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_draw_heartbeat</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">painter</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Draws the heartbeat of the progress reporter so it doesn&#39;t look like</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Draws the heartbeat of the progress reporter so it doesn't look like</span>
 <span class="sd">        the UI has frozen when progress is not updated in a while.</span>
 
 <span class="sd">        :param painter: Painter object that will be used to render.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># The heartbeat beats one per second. At the halfway point it is at it&#39;s</span>
+<span class="sd">        """</span>
+        <span class="c1"># The heartbeat beats one per second. At the halfway point it is at it's</span>
         <span class="c1"># max amplitude.</span>
         <span class="n">half_update</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_UPDATES_PER_SECOND</span> <span class="o">/</span> <span class="mf">2.0</span>
         <span class="n">amplitude</span> <span class="o">=</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">fabs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_heartbeat</span> <span class="o">-</span> <span class="n">half_update</span><span class="p">)</span> <span class="o">/</span> <span class="n">half_update</span><span class="p">)</span> <span class="o">*</span> <span class="mi">6</span>
@@ -351,8 +353,8 @@
         <span class="n">y</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">angle</span><span class="p">))</span>
         <span class="n">x</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">angle</span><span class="p">))</span>
 
-        <span class="n">pen</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QPen</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QColor</span><span class="p">(</span><span class="s2">&quot;#424141&quot;</span><span class="p">))</span>
-        <span class="n">brush</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QBrush</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QColor</span><span class="p">(</span><span class="s2">&quot;#424141&quot;</span><span class="p">))</span>
+        <span class="n">pen</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QPen</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QColor</span><span class="p">(</span><span class="s2">"#424141"</span><span class="p">))</span>
+        <span class="n">brush</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QBrush</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QColor</span><span class="p">(</span><span class="s2">"#424141"</span><span class="p">))</span>
         <span class="n">pen</span><span class="o">.</span><span class="n">setWidth</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
         <span class="n">painter</span><span class="o">.</span><span class="n">setPen</span><span class="p">(</span><span class="n">pen</span><span class="p">)</span>
         <span class="n">painter</span><span class="o">.</span><span class="n">setBrush</span><span class="p">(</span><span class="n">brush</span><span class="p">)</span>
@@ -375,7 +377,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2025, Autodesk.</p>
+    <p>&#169; Copyright 2026, Autodesk.</p>
   </div>
 
    

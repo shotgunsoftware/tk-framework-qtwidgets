@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>views.grouped_list_view.grouped_list_view_item_delegate &mdash; tk-framework-qtwidgets v2.12.8 documentation</title>
+  <title>views.grouped_list_view.grouped_list_view_item_delegate &mdash; tk-framework-qtwidgets v2.13.0 documentation</title>
       <link rel="stylesheet" href="../../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../../../_static/graphviz.css" type="text/css" />
@@ -58,11 +58,10 @@
     
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../activity_stream.html">Flow Production Tracking Activity Stream Widget</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../elided_label.html">Auto-Elide label</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../search_completer.html">Flow Production Tracking Search Completers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../browser_widget.html">Browser Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../context_widget.html">Context Selector Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../delegates.html">Delegates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../elided_label.html">Auto-Elide label</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../filtering.html">Filtering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../help_screen.html">Help Screen Popup</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models.html">Model Related Classes</a></li>
@@ -71,10 +70,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../overlay_widget.html">Text Overlay Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../playback_label.html">Flow Production Tracking Playback Label Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../screen_grab.html">Screen Capture Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../search_completer.html">Flow Production Tracking Search Completers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../shotgun_fields.html">Flow Production Tracking Field Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../shotgun_menus.html">Flow Production Tracking Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../shotgun_widget.html">Flow Production Tracking Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../spinner_widget.html">Spinner Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../thumbnail_widget.html">Thumbnail Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../version_details.html">Flow Production Tracking Version Details Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../views.html">View Related Classes</a></li>
 </ul>
@@ -98,7 +100,7 @@
                              text-decoration: underline; }
     </style>
 
-    <b>tk-framework-qtwidgets</b> v2.12.8.<br>
+    <b>tk-framework-qtwidgets</b> v2.13.0.<br>
     
         This documentation is part of the Flow Production Tracking.
     
@@ -146,15 +148,15 @@
 <span class="c1">#</span>
 <span class="c1"># CONFIDENTIAL AND PROPRIETARY</span>
 <span class="c1">#</span>
-<span class="c1"># This work is provided &quot;AS IS&quot; and subject to the Shotgun Pipeline Toolkit</span>
+<span class="c1"># This work is provided "AS IS" and subject to the Shotgun Pipeline Toolkit</span>
 <span class="c1"># Source Code License included in this distribution package. See LICENSE.</span>
 <span class="c1"># By accessing, using, copying or modifying this work you indicate your</span>
 <span class="c1"># agreement to the Shotgun Pipeline Toolkit Source Code License. All rights</span>
 <span class="c1"># not expressly granted therein are reserved by Shotgun Software Inc.</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">Custom item delegate for use with the GroupedListView</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">sgtk</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sgtk.platform.qt</span><span class="w"> </span><span class="kn">import</span> <span class="n">QtGui</span><span class="p">,</span> <span class="n">QtCore</span>
@@ -164,24 +166,24 @@
 
 
 <div class="viewcode-block" id="GroupedListViewItemDelegate"><a class="viewcode-back" href="../../../views.html#views.GroupedListViewItemDelegate">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">GroupedListViewItemDelegate</span><span class="p">(</span><span class="n">WidgetDelegate</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Base delegate class for a delegate specifically to be used by a :class:`GroupedListView`.</span>
 
 <span class="sd">    The delegate provides a method to return a group widget in addition to the regular</span>
 <span class="sd">    delegate methods.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">view</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        :param view: The view this delegate is operating on</span>
 <span class="sd">        :type view:  :class:`~PySide.QtGui.QWidget`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">WidgetDelegate</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">view</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_calc_group_widget</span> <span class="o">=</span> <span class="kc">None</span>
 
 <div class="viewcode-block" id="GroupedListViewItemDelegate.create_group_widget"><a class="viewcode-back" href="../../../views.html#views.GroupedListViewItemDelegate.create_group_widget">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">create_group_widget</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Create a group header widget for the grouped list view</span>
 
 <span class="sd">        :param parent:  The parent QWidget to use for the new group widget</span>
@@ -189,12 +191,12 @@
 <span class="sd">        :returns:       A widget derived from GroupWidgetBase that will</span>
 <span class="sd">                        be used for a group in the grouped list view</span>
 <span class="sd">        :rtype:         :class:`GroupWidgetBase`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># base implementation just returns the default group widget</span>
         <span class="k">return</span> <span class="n">GroupWidget</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span></div>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">sizeHint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">style_options</span><span class="p">,</span> <span class="n">model_index</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Overriden base method returns the size hint for the specified model index</span>
 
 <span class="sd">        :param style_options:   The style options to use when determining the size</span>
@@ -205,7 +207,7 @@
 
 <span class="sd">        :returns:               The QSize representing the size for the index in the view</span>
 <span class="sd">        :rtype:                 :class:`~PySide.QtCore.QSize`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">model_index</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">rootIndex</span><span class="p">():</span>
             <span class="c1"># the index is a root/group item:</span>
 
@@ -213,7 +215,7 @@
             <span class="n">expanded</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">is_expanded</span><span class="p">(</span><span class="n">model_index</span><span class="p">)</span>
 
             <span class="c1"># we use a single group widget to track the size:</span>
-            <span class="c1"># (TODO) - this won&#39;t work if different group widgets</span>
+            <span class="c1"># (TODO) - this won't work if different group widgets</span>
             <span class="c1"># are created for different groups!</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_calc_group_widget</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_calc_group_widget</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_group_widget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">view</span><span class="p">)</span>
@@ -225,7 +227,7 @@
             <span class="n">layout</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_calc_group_widget</span><span class="o">.</span><span class="n">layout</span><span class="p">()</span>
             <span class="k">if</span> <span class="n">layout</span><span class="p">:</span>
                 <span class="c1"># this ensures the widget is updated correctly</span>
-                <span class="c1"># using it&#39;s internal layout</span>
+                <span class="c1"># using it's internal layout</span>
                 <span class="n">layout</span><span class="o">.</span><span class="n">invalidate</span><span class="p">()</span>
                 <span class="n">layout</span><span class="o">.</span><span class="n">activate</span><span class="p">()</span>
 
@@ -242,7 +244,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2025, Autodesk.</p>
+    <p>&#169; Copyright 2026, Autodesk.</p>
   </div>
 
    

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>views.edit_selected_widget_delegate &mdash; tk-framework-qtwidgets v2.12.8 documentation</title>
+  <title>views.edit_selected_widget_delegate &mdash; tk-framework-qtwidgets v2.13.0 documentation</title>
       <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
@@ -58,11 +58,10 @@
     
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../activity_stream.html">Flow Production Tracking Activity Stream Widget</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../browser_widget.html">Browser Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../context_widget.html">Context Selector Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../delegates.html">Delegates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../filtering.html">Filtering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../help_screen.html">Help Screen Popup</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../models.html">Model Related Classes</a></li>
@@ -71,10 +70,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../overlay_widget.html">Text Overlay Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../playback_label.html">Flow Production Tracking Playback Label Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../screen_grab.html">Screen Capture Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_fields.html">Flow Production Tracking Field Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_menus.html">Flow Production Tracking Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_widget.html">Flow Production Tracking Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../spinner_widget.html">Spinner Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../thumbnail_widget.html">Thumbnail Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../version_details.html">Flow Production Tracking Version Details Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../views.html">View Related Classes</a></li>
 </ul>
@@ -98,7 +100,7 @@
                              text-decoration: underline; }
     </style>
 
-    <b>tk-framework-qtwidgets</b> v2.12.8.<br>
+    <b>tk-framework-qtwidgets</b> v2.13.0.<br>
     
         This documentation is part of the Flow Production Tracking.
     
@@ -146,7 +148,7 @@
 <span class="c1">#</span>
 <span class="c1"># CONFIDENTIAL AND PROPRIETARY</span>
 <span class="c1">#</span>
-<span class="c1"># This work is provided &quot;AS IS&quot; and subject to the Shotgun Pipeline Toolkit</span>
+<span class="c1"># This work is provided "AS IS" and subject to the Shotgun Pipeline Toolkit</span>
 <span class="c1"># Source Code License included in this distribution package. See LICENSE.</span>
 <span class="c1"># By accessing, using, copying or modifying this work you indicate your</span>
 <span class="c1"># agreement to the Shotgun Pipeline Toolkit Source Code License. All rights</span>
@@ -159,13 +161,13 @@
 
 
 <div class="viewcode-block" id="EditSelectedWidgetDelegate"><a class="viewcode-back" href="../../views.html#views.EditSelectedWidgetDelegate">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">EditSelectedWidgetDelegate</span><span class="p">(</span><span class="n">WidgetDelegate</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Custom delegate that provides a simple mechanism where an actual widget (editor) is</span>
 <span class="sd">    presented for the selected item whilst all other items are simply drawn with a single</span>
 <span class="sd">    widget.</span>
 
-<span class="sd">    :ivar selection_model:      The selection model of the delegate&#39;s parent view, if one</span>
-<span class="sd">                                existed at the time of the delegate&#39;s initialization.</span>
+<span class="sd">    :ivar selection_model:      The selection model of the delegate's parent view, if one</span>
+<span class="sd">                                existed at the time of the delegate's initialization.</span>
 <span class="sd">    :vartype selection_model:   QtGui.QItemSelectionModel</span>
 
 <span class="sd">    You use this class by subclassing it and implementing the methods:</span>
@@ -187,14 +189,14 @@
 
 <span class="sd">    .. note:: In order for this class to handle selection correctly, it needs to be</span>
 <span class="sd">              attached to the view *after* the model has been attached. (This is</span>
-<span class="sd">              to ensure that it is able to obtain the view&#39;s selection model correctly.)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">              to ensure that it is able to obtain the view's selection model correctly.)</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">view</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        :param view: The parent view for this delegate</span>
 <span class="sd">        :type view:  :class:`~PySide.QtGui.QWidget`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">WidgetDelegate</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">view</span><span class="p">)</span>
 
         <span class="c1"># tracks the currently active cell</span>
@@ -211,7 +213,7 @@
     <span class="c1"># implemented by deriving classes</span>
 
 <div class="viewcode-block" id="EditSelectedWidgetDelegate._on_before_selection"><a class="viewcode-back" href="../../views.html#views.EditSelectedWidgetDelegate._on_before_selection">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">_on_before_selection</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">,</span> <span class="n">model_index</span><span class="p">,</span> <span class="n">style_options</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        This method is called just before a cell is selected. This method should</span>
 <span class="sd">        configure values on the widget (such as labels, thumbnails etc) based on the</span>
 <span class="sd">        data contained in the model index parameter which is being passed.</span>
@@ -227,21 +229,21 @@
 <span class="sd">        :param style_options: object containing specifics about the</span>
 <span class="sd">                              view related state of the cell.</span>
 <span class="sd">        :type style_options:    :class:`~PySide.QtGui.QStyleOptionViewItem`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">pass</span></div>
 
     <span class="c1">########################################################################################</span>
-    <span class="c1"># &#39;private&#39; methods that are not meant to be subclassed or called by a deriving class.</span>
+    <span class="c1"># 'private' methods that are not meant to be subclassed or called by a deriving class.</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_on_selection_changed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">selected</span><span class="p">,</span> <span class="n">deselected</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Signal triggered when someone changes the selection in the view.</span>
 
 <span class="sd">        :param selected:    A list of the indexes in the model that were selected</span>
 <span class="sd">        :type selected:     :class:`~PySide.QtGui.QItemSelection`</span>
 <span class="sd">        :param deselected:  A list of the indexes in the model that were deselected</span>
 <span class="sd">        :type deselected:  :class:`~PySide.QtGui.QItemSelection`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># clean up</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">__current_editor_index</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span><span class="o">.</span><span class="n">closePersistentEditor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__current_editor_index</span><span class="p">)</span>
@@ -258,9 +260,9 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span><span class="o">.</span><span class="n">openPersistentEditor</span><span class="p">(</span><span class="n">model_index</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">createEditor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent_widget</span><span class="p">,</span> <span class="n">style_options</span><span class="p">,</span> <span class="n">model_index</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Subclassed implementation from QStyledItemDelegate which is</span>
-<span class="sd">        called when an &quot;editor&quot; is set up - the editor is set up</span>
+<span class="sd">        called when an "editor" is set up - the editor is set up</span>
 <span class="sd">        via the openPersistentEditor call and is created upon selection</span>
 <span class="sd">        of an item.</span>
 
@@ -284,7 +286,7 @@
 <span class="sd">        :returns:               An editor widget that will be used to edit this</span>
 <span class="sd">                                index</span>
 <span class="sd">        :rtype:                 :class:`~PySide.QtGui.QWidget`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># create the editor by calling the base method:</span>
         <span class="n">editor_widget</span> <span class="o">=</span> <span class="n">WidgetDelegate</span><span class="o">.</span><span class="n">createEditor</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span> <span class="n">parent_widget</span><span class="p">,</span> <span class="n">style_options</span><span class="p">,</span> <span class="n">model_index</span>
@@ -295,7 +297,7 @@
         <span class="k">return</span> <span class="n">editor_widget</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">paint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">painter</span><span class="p">,</span> <span class="n">style_options</span><span class="p">,</span> <span class="n">model_index</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Paint method to handle all cells that are not being currently edited.</span>
 
 <span class="sd">        :param painter:         The painter instance to use when painting</span>
@@ -305,7 +307,7 @@
 
 <span class="sd">        :param model_index:     The index in the data model that needs to be painted</span>
 <span class="sd">        :type model_index:      :class:`~PySide.QtCore.QModelIndex`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">model_index</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">__current_editor_index</span><span class="p">:</span>
             <span class="c1"># avoid painting the index twice!</span>
             <span class="k">return</span>
@@ -319,7 +321,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2025, Autodesk.</p>
+    <p>&#169; Copyright 2026, Autodesk.</p>
   </div>
 
    

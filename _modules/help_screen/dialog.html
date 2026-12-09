@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>help_screen.dialog &mdash; tk-framework-qtwidgets v2.12.8 documentation</title>
+  <title>help_screen.dialog &mdash; tk-framework-qtwidgets v2.13.0 documentation</title>
       <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
@@ -58,11 +58,10 @@
     
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../activity_stream.html">Flow Production Tracking Activity Stream Widget</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../browser_widget.html">Browser Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../context_widget.html">Context Selector Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../delegates.html">Delegates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../filtering.html">Filtering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../help_screen.html">Help Screen Popup</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../models.html">Model Related Classes</a></li>
@@ -71,10 +70,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../overlay_widget.html">Text Overlay Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../playback_label.html">Flow Production Tracking Playback Label Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../screen_grab.html">Screen Capture Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_fields.html">Flow Production Tracking Field Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_menus.html">Flow Production Tracking Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_widget.html">Flow Production Tracking Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../spinner_widget.html">Spinner Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../thumbnail_widget.html">Thumbnail Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../version_details.html">Flow Production Tracking Version Details Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../views.html">View Related Classes</a></li>
 </ul>
@@ -98,7 +100,7 @@
                              text-decoration: underline; }
     </style>
 
-    <b>tk-framework-qtwidgets</b> v2.12.8.<br>
+    <b>tk-framework-qtwidgets</b> v2.13.0.<br>
     
         This documentation is part of the Flow Production Tracking.
     
@@ -146,7 +148,7 @@
 <span class="c1">#</span>
 <span class="c1"># CONFIDENTIAL AND PROPRIETARY</span>
 <span class="c1">#</span>
-<span class="c1"># This work is provided &quot;AS IS&quot; and subject to the Shotgun Pipeline Toolkit</span>
+<span class="c1"># This work is provided "AS IS" and subject to the Shotgun Pipeline Toolkit</span>
 <span class="c1"># Source Code License included in this distribution package. See LICENSE.</span>
 <span class="c1"># By accessing, using, copying or modifying this work you indicate your</span>
 <span class="c1"># agreement to the Shotgun Pipeline Toolkit Source Code License. All rights</span>
@@ -160,7 +162,7 @@
 
 
 <div class="viewcode-block" id="show_help_screen"><a class="viewcode-back" href="../../help_screen.html#help_screen.show_help_screen">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">show_help_screen</span><span class="p">(</span><span class="n">parent</span><span class="p">,</span> <span class="n">bundle</span><span class="p">,</span> <span class="n">pixmaps</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Show help screen window.</span>
 
 <span class="sd">    :param parent: Parent window. The help screen will be centered on top of this window.</span>
@@ -173,9 +175,9 @@
 
 <span class="sd">    :param pixmaps: List of images, all 650x400 px</span>
 <span class="sd">    :type pixmaps: List of :class:`PySide.QtGui.QPixmap`</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">gui</span> <span class="o">=</span> <span class="n">Dialog</span><span class="p">(</span><span class="n">parent</span><span class="p">,</span> <span class="n">bundle</span><span class="p">,</span> <span class="n">pixmaps</span><span class="p">)</span>
-    <span class="n">gui</span><span class="o">.</span><span class="n">setWindowTitle</span><span class="p">(</span><span class="s2">&quot;Toolkit Help&quot;</span><span class="p">)</span>
+    <span class="n">gui</span><span class="o">.</span><span class="n">setWindowTitle</span><span class="p">(</span><span class="s2">"Toolkit Help"</span><span class="p">)</span>
     <span class="n">gui</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
     <span class="c1"># attach the object to the main parent object - this is</span>
     <span class="c1"># to help older versions of PySide which get confused</span>
@@ -190,21 +192,21 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">Dialog</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QDialog</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Help screen dialog.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># direction when turning a page</span>
     <span class="n">NEXT_PAGE</span><span class="p">,</span> <span class="n">PREVIOUS_PAGE</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="p">,</span> <span class="n">bundle</span><span class="p">,</span> <span class="n">pixmaps</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Constructor.</span>
 
 <span class="sd">        :param parent: Parent window. The help screen will be centered on top of this window.</span>
 <span class="sd">        :param bundle: Bundle object to associate with (app, engine, framework)</span>
 <span class="sd">        :param pixmaps: List of QPixmap objects, all 650x400 px</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># it seems some versions of linux are having issues with the splash screen mode,</span>
         <span class="c1"># so disable this</span>
@@ -246,7 +248,7 @@
 
             <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">width</span><span class="p">()</span> <span class="o">!=</span> <span class="mi">650</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">height</span><span class="p">()</span> <span class="o">!=</span> <span class="mi">400</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">tank</span><span class="o">.</span><span class="n">TankError</span><span class="p">(</span>
-                    <span class="s2">&quot;Image not found or image resolution not 650x400px!&quot;</span>
+                    <span class="s2">"Image not found or image resolution not 650x400px!"</span>
                 <span class="p">)</span>
 
             <span class="n">page</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QWidget</span><span class="p">()</span>
@@ -267,23 +269,23 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_num_images</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">pixmaps</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_on_left_arrow_click</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        User clicks the left arrow</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">__turn_page</span><span class="p">(</span><span class="n">Dialog</span><span class="o">.</span><span class="n">PREVIOUS_PAGE</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_on_right_arrow_click</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        User clicks the right arrow</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">__turn_page</span><span class="p">(</span><span class="n">Dialog</span><span class="o">.</span><span class="n">NEXT_PAGE</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__turn_page</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="n">NEXT_PAGE</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Turn the page in the direction specified</span>
 
 <span class="sd">        :param direction:    The direction to turn the page</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">current_index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">stackedWidget</span><span class="o">.</span><span class="n">currentIndex</span><span class="p">()</span>
         <span class="n">dst_index</span> <span class="o">=</span> <span class="n">current_index</span>
         <span class="n">page_offset</span> <span class="o">=</span> <span class="mi">650</span>
@@ -295,7 +297,7 @@
             <span class="n">page_offset</span> <span class="o">=</span> <span class="mi">650</span>
 
             <span class="c1"># update the arrow visibility so that the right arrow is</span>
-            <span class="c1"># hidden if we&#39;re on the last page:</span>
+            <span class="c1"># hidden if we're on the last page:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">right_arrow</span><span class="o">.</span><span class="n">setVisible</span><span class="p">(</span><span class="n">dst_index</span> <span class="o">&lt;</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_num_images</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">left_arrow</span><span class="o">.</span><span class="n">setVisible</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
@@ -304,7 +306,7 @@
             <span class="n">page_offset</span> <span class="o">=</span> <span class="o">-</span><span class="mi">650</span>
 
             <span class="c1"># update the arrow visibility so that the left arrow is</span>
-            <span class="c1"># hidden if we&#39;re on the first page:</span>
+            <span class="c1"># hidden if we're on the first page:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">right_arrow</span><span class="o">.</span><span class="n">setVisible</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">left_arrow</span><span class="o">.</span><span class="n">setVisible</span><span class="p">(</span><span class="n">dst_index</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
 
@@ -314,7 +316,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">__page_anim_grp</span>
             <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">__page_anim_grp</span><span class="o">.</span><span class="n">state</span><span class="p">()</span> <span class="o">==</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QAbstractAnimation</span><span class="o">.</span><span class="n">Running</span>
         <span class="p">):</span>
-            <span class="c1"># the previous animation hasn&#39;t finished yet so jump to the end!</span>
+            <span class="c1"># the previous animation hasn't finished yet so jump to the end!</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">__page_anim_grp</span><span class="o">.</span><span class="n">setCurrentTime</span><span class="p">(</span><span class="n">anim_duration</span><span class="p">)</span>
 
         <span class="c1"># animate the transition from one page to the next:</span>
@@ -329,7 +331,7 @@
         <span class="n">current_page</span><span class="o">.</span><span class="n">raise_</span><span class="p">()</span>
 
         <span class="c1"># animate the current page away</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__anim</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QPropertyAnimation</span><span class="p">(</span><span class="n">current_page</span><span class="p">,</span> <span class="sa">b</span><span class="s2">&quot;pos&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__anim</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QPropertyAnimation</span><span class="p">(</span><span class="n">current_page</span><span class="p">,</span> <span class="sa">b</span><span class="s2">"pos"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">__anim</span><span class="o">.</span><span class="n">setDuration</span><span class="p">(</span><span class="n">anim_duration</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">__anim</span><span class="o">.</span><span class="n">setStartValue</span><span class="p">(</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QPoint</span><span class="p">(</span><span class="n">current_page</span><span class="o">.</span><span class="n">x</span><span class="p">(),</span> <span class="n">current_page</span><span class="o">.</span><span class="n">y</span><span class="p">()))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">__anim</span><span class="o">.</span><span class="n">setEndValue</span><span class="p">(</span>
@@ -338,7 +340,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">__anim</span><span class="o">.</span><span class="n">setEasingCurve</span><span class="p">(</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QEasingCurve</span><span class="o">.</span><span class="n">OutCubic</span><span class="p">)</span>
 
         <span class="c1"># animate the new page in:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__anim2</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QPropertyAnimation</span><span class="p">(</span><span class="n">dst_page</span><span class="p">,</span> <span class="sa">b</span><span class="s2">&quot;pos&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__anim2</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QPropertyAnimation</span><span class="p">(</span><span class="n">dst_page</span><span class="p">,</span> <span class="sa">b</span><span class="s2">"pos"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">__anim2</span><span class="o">.</span><span class="n">setDuration</span><span class="p">(</span><span class="n">anim_duration</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">__anim2</span><span class="o">.</span><span class="n">setStartValue</span><span class="p">(</span>
             <span class="n">QtCore</span><span class="o">.</span><span class="n">QPoint</span><span class="p">(</span><span class="n">dst_page</span><span class="o">.</span><span class="n">x</span><span class="p">()</span> <span class="o">+</span> <span class="n">page_offset</span><span class="p">,</span> <span class="n">dst_page</span><span class="o">.</span><span class="n">y</span><span class="p">())</span>
@@ -356,11 +358,11 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">__page_anim_grp</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_on_doc</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Launch doc url.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">log_debug</span><span class="p">(</span>
-            <span class="s2">&quot;Opening documentation url </span><span class="si">%s</span><span class="s2">...&quot;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">documentation_url</span>
+            <span class="s2">"Opening documentation url </span><span class="si">%s</span><span class="s2">..."</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">documentation_url</span>
         <span class="p">)</span>
         <span class="n">QtGui</span><span class="o">.</span><span class="n">QDesktopServices</span><span class="o">.</span><span class="n">openUrl</span><span class="p">(</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QUrl</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">documentation_url</span><span class="p">))</span>
 </pre></div>
@@ -372,7 +374,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2025, Autodesk.</p>
+    <p>&#169; Copyright 2026, Autodesk.</p>
   </div>
 
    

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>activity_stream.reply_list &mdash; tk-framework-qtwidgets v2.12.8 documentation</title>
+  <title>activity_stream.reply_list &mdash; tk-framework-qtwidgets v2.13.0 documentation</title>
       <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
@@ -58,11 +58,10 @@
     
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../activity_stream.html">Flow Production Tracking Activity Stream Widget</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../browser_widget.html">Browser Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../context_widget.html">Context Selector Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../delegates.html">Delegates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../filtering.html">Filtering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../help_screen.html">Help Screen Popup</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../models.html">Model Related Classes</a></li>
@@ -71,10 +70,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../overlay_widget.html">Text Overlay Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../playback_label.html">Flow Production Tracking Playback Label Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../screen_grab.html">Screen Capture Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_fields.html">Flow Production Tracking Field Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_menus.html">Flow Production Tracking Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_widget.html">Flow Production Tracking Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../spinner_widget.html">Spinner Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../thumbnail_widget.html">Thumbnail Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../version_details.html">Flow Production Tracking Version Details Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../views.html">View Related Classes</a></li>
 </ul>
@@ -98,7 +100,7 @@
                              text-decoration: underline; }
     </style>
 
-    <b>tk-framework-qtwidgets</b> v2.12.8.<br>
+    <b>tk-framework-qtwidgets</b> v2.13.0.<br>
     
         This documentation is part of the Flow Production Tracking.
     
@@ -146,7 +148,7 @@
 <span class="c1">#</span>
 <span class="c1"># CONFIDENTIAL AND PROPRIETARY</span>
 <span class="c1">#</span>
-<span class="c1"># This work is provided &quot;AS IS&quot; and subject to the Shotgun Pipeline Toolkit</span>
+<span class="c1"># This work is provided "AS IS" and subject to the Shotgun Pipeline Toolkit</span>
 <span class="c1"># Source Code License included in this distribution package. See LICENSE.</span>
 <span class="c1"># By accessing, using, copying or modifying this work you indicate your</span>
 <span class="c1"># agreement to the Shotgun Pipeline Toolkit Source Code License. All rights</span>
@@ -170,7 +172,7 @@
 
 
 <div class="viewcode-block" id="ReplyListWidget"><a class="viewcode-back" href="../../activity_stream.html#activity_stream.ReplyListWidget">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">ReplyListWidget</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QWidget</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    QT Widget that displays a note conversation,</span>
 <span class="sd">    including attachments and the ability to reply.</span>
 
@@ -181,16 +183,16 @@
 
 <span class="sd">    :signal entity_requested(str, int): Fires when someone clicks an entity inside</span>
 <span class="sd">            the activity stream. The returned parameters are entity type and entity id.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># when someone clicks a link or similar</span>
     <span class="n">entity_requested</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">Signal</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        :param parent: QT parent object</span>
 <span class="sd">        :type parent: :class:`~PySide.QtGui.QWidget`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># first, call the base class and let it do its thing.</span>
         <span class="n">QtGui</span><span class="o">.</span><span class="n">QWidget</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="p">)</span>
@@ -221,21 +223,21 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_data_manager</span><span class="o">.</span><span class="n">note_arrived</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_process_note</span><span class="p">)</span>
 
 <div class="viewcode-block" id="ReplyListWidget.set_bg_task_manager"><a class="viewcode-back" href="../../activity_stream.html#activity_stream.ReplyListWidget.set_bg_task_manager">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">set_bg_task_manager</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task_manager</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Specify the background task manager to use to pull</span>
 <span class="sd">        data in the background. Data calls</span>
 <span class="sd">        to Shotgun will be dispatched via this object.</span>
 
 <span class="sd">        :param task_manager: Background task manager to use</span>
 <span class="sd">        :type task_manager: :class:`~tk-framework-shotgunutils:task_manager.BackgroundTaskManager`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_data_manager</span><span class="o">.</span><span class="n">set_bg_task_manager</span><span class="p">(</span><span class="n">task_manager</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_task_manager</span> <span class="o">=</span> <span class="n">task_manager</span></div>
 
 <div class="viewcode-block" id="ReplyListWidget.destroy"><a class="viewcode-back" href="../../activity_stream.html#activity_stream.ReplyListWidget.destroy">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">destroy</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Should be called before the widget is closed</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_data_manager</span><span class="o">.</span><span class="n">destroy</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_task_manager</span> <span class="o">=</span> <span class="kc">None</span></div>
 
@@ -243,21 +245,21 @@
     <span class="c1"># public interface</span>
 
 <div class="viewcode-block" id="ReplyListWidget.load_data"><a class="viewcode-back" href="../../activity_stream.html#activity_stream.ReplyListWidget.load_data">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">load_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sg_entity_dict</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Load replies for a given entity.</span>
 
 <span class="sd">        :param sg_entity_dict: Shotgun link dictionary with keys type and id.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">log_debug</span><span class="p">(</span><span class="s2">&quot;Loading replies for </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">sg_entity_dict</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">log_debug</span><span class="p">(</span><span class="s2">"Loading replies for </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="n">sg_entity_dict</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="n">sg_entity_dict</span><span class="p">[</span><span class="s2">&quot;type&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;Note&quot;</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">log_error</span><span class="p">(</span><span class="s2">&quot;Can only show replies for Notes.&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">sg_entity_dict</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"Note"</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">log_error</span><span class="p">(</span><span class="s2">"Can only show replies for Notes."</span><span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># first ask the data manager to load up cached</span>
         <span class="c1"># information about our note</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_sg_entity_dict</span> <span class="o">=</span> <span class="n">sg_entity_dict</span>
-        <span class="n">note_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sg_entity_dict</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]</span>
+        <span class="n">note_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sg_entity_dict</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_data_manager</span><span class="o">.</span><span class="n">load_note_data</span><span class="p">(</span><span class="n">note_id</span><span class="p">)</span>
 
         <span class="c1"># now attempt to render the note based on cached data</span>
@@ -270,7 +272,7 @@
     <span class="c1"># internal methods</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_process_note</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">activity_id</span><span class="p">,</span> <span class="n">note_id</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Callback that gets executed when note data arrives from</span>
 <span class="sd">        the data manager.</span>
 
@@ -281,11 +283,11 @@
 <span class="sd">                           value is undefined.</span>
 <span class="sd">        :param note_id: Note id for the note for which data is available</span>
 <span class="sd">                        in the data manager.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">log_debug</span><span class="p">(</span>
-            <span class="s2">&quot;Retrieved new data notification for &quot;</span>
-            <span class="s2">&quot;activity id </span><span class="si">%s</span><span class="s2">, note id </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">activity_id</span><span class="p">,</span> <span class="n">note_id</span><span class="p">)</span>
+            <span class="s2">"Retrieved new data notification for "</span>
+            <span class="s2">"activity id </span><span class="si">%s</span><span class="s2">, note id </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">activity_id</span><span class="p">,</span> <span class="n">note_id</span><span class="p">)</span>
         <span class="p">)</span>
 
         <span class="c1"># set note content</span>
@@ -307,21 +309,21 @@
 
             <span class="bp">self</span><span class="o">.</span><span class="n">_clear</span><span class="p">()</span>
 
-            <span class="n">note_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sg_entity_dict</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]</span>
+            <span class="n">note_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sg_entity_dict</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span>
             <span class="n">attachment_requests</span> <span class="o">=</span> <span class="p">[]</span>
 
             <span class="c1"># first display the content of the note</span>
             <span class="n">note_data</span> <span class="o">=</span> <span class="n">note_thread_data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
             <span class="n">note_content</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="n">note_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;content&quot;</span><span class="p">)</span>
-                <span class="ow">or</span> <span class="s2">&quot;This note does not have any content associated.&quot;</span>
+                <span class="n">note_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content"</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="s2">"This note does not have any content associated."</span>
             <span class="p">)</span>
 
             <span class="n">content_widget</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QLabel</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
             <span class="n">content_widget</span><span class="o">.</span><span class="n">setWordWrap</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
             <span class="n">content_widget</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="n">note_content</span><span class="p">)</span>
-            <span class="n">content_widget</span><span class="o">.</span><span class="n">setObjectName</span><span class="p">(</span><span class="s2">&quot;note_content_label&quot;</span><span class="p">)</span>
+            <span class="n">content_widget</span><span class="o">.</span><span class="n">setObjectName</span><span class="p">(</span><span class="s2">"note_content_label"</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">reply_layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="n">content_widget</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_general_widgets</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">content_widget</span><span class="p">)</span>
 
@@ -344,7 +346,7 @@
 
             <span class="c1">###############################################################</span>
             <span class="c1"># Phase 2 - request additional data.</span>
-            <span class="c1"># note that we don&#39;t interleave these requests with building</span>
+            <span class="c1"># note that we don't interleave these requests with building</span>
             <span class="c1"># the ui - this is to minimise the risk of GIL signal issues</span>
 
             <span class="c1"># get all attachment data</span>
@@ -353,63 +355,63 @@
                 <span class="n">agw</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_attachment_group_widgets</span><span class="p">[</span><span class="n">attachment_group_id</span><span class="p">]</span>
                 <span class="k">for</span> <span class="n">attachment_data</span> <span class="ow">in</span> <span class="n">agw</span><span class="o">.</span><span class="n">get_data</span><span class="p">():</span>
                     <span class="n">ag_request</span> <span class="o">=</span> <span class="p">{</span>
-                        <span class="s2">&quot;attachment_group_id&quot;</span><span class="p">:</span> <span class="n">attachment_group_id</span><span class="p">,</span>
-                        <span class="s2">&quot;attachment_data&quot;</span><span class="p">:</span> <span class="n">attachment_data</span><span class="p">,</span>
+                        <span class="s2">"attachment_group_id"</span><span class="p">:</span> <span class="n">attachment_group_id</span><span class="p">,</span>
+                        <span class="s2">"attachment_data"</span><span class="p">:</span> <span class="n">attachment_data</span><span class="p">,</span>
                     <span class="p">}</span>
                     <span class="n">attachment_requests</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ag_request</span><span class="p">)</span>
 
-            <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">log_debug</span><span class="p">(</span><span class="s2">&quot;Request thumbnails...&quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">log_debug</span><span class="p">(</span><span class="s2">"Request thumbnails..."</span><span class="p">)</span>
 
             <span class="k">for</span> <span class="n">attachment_req</span> <span class="ow">in</span> <span class="n">attachment_requests</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_data_manager</span><span class="o">.</span><span class="n">request_attachment_thumbnail</span><span class="p">(</span>
                     <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
-                    <span class="n">attachment_req</span><span class="p">[</span><span class="s2">&quot;attachment_group_id&quot;</span><span class="p">],</span>
-                    <span class="n">attachment_req</span><span class="p">[</span><span class="s2">&quot;attachment_data&quot;</span><span class="p">],</span>
+                    <span class="n">attachment_req</span><span class="p">[</span><span class="s2">"attachment_group_id"</span><span class="p">],</span>
+                    <span class="n">attachment_req</span><span class="p">[</span><span class="s2">"attachment_data"</span><span class="p">],</span>
                 <span class="p">)</span>
 
             <span class="c1"># now go through the shotgun data</span>
             <span class="c1"># for each reply, request a thumbnail.</span>
             <span class="n">requested_items</span> <span class="o">=</span> <span class="p">[]</span>
             <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">replies_and_attachments</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">&quot;type&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Reply&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Reply"</span><span class="p">:</span>
                     <span class="c1"># note that the reply data structure is special:</span>
-                    <span class="c1"># the &#39;user&#39; key is not a normal sg link dict,</span>
+                    <span class="c1"># the 'user' key is not a normal sg link dict,</span>
                     <span class="c1"># but contains an additional image field to describe</span>
                     <span class="c1"># the thumbnail:</span>
                     <span class="c1">#</span>
-                    <span class="c1"># {&#39;content&#39;: &#39;Reply content...&#39;,</span>
-                    <span class="c1">#  &#39;created_at&#39;: 1438649419.0,</span>
-                    <span class="c1">#  &#39;type&#39;: &#39;Reply&#39;,</span>
-                    <span class="c1">#  &#39;id&#39;: 73,</span>
-                    <span class="c1">#  &#39;user&#39;: {&#39;image&#39;: &#39;...&#39;,</span>
-                    <span class="c1">#           &#39;type&#39;: &#39;HumanUser&#39;,</span>
-                    <span class="c1">#           &#39;id&#39;: 38,</span>
-                    <span class="c1">#           &#39;name&#39;: &#39;Manne Ohrstrom&#39;}}]</span>
-                    <span class="n">reply_author</span> <span class="o">=</span> <span class="n">item</span><span class="p">[</span><span class="s2">&quot;user&quot;</span><span class="p">]</span>
+                    <span class="c1"># {'content': 'Reply content...',</span>
+                    <span class="c1">#  'created_at': 1438649419.0,</span>
+                    <span class="c1">#  'type': 'Reply',</span>
+                    <span class="c1">#  'id': 73,</span>
+                    <span class="c1">#  'user': {'image': '...',</span>
+                    <span class="c1">#           'type': 'HumanUser',</span>
+                    <span class="c1">#           'id': 38,</span>
+                    <span class="c1">#           'name': 'Manne Ohrstrom'}}]</span>
+                    <span class="n">reply_author</span> <span class="o">=</span> <span class="n">item</span><span class="p">[</span><span class="s2">"user"</span><span class="p">]</span>
 
-                    <span class="n">uniqueness_key</span> <span class="o">=</span> <span class="p">(</span><span class="n">reply_author</span><span class="p">[</span><span class="s2">&quot;type&quot;</span><span class="p">],</span> <span class="n">reply_author</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">])</span>
+                    <span class="n">uniqueness_key</span> <span class="o">=</span> <span class="p">(</span><span class="n">reply_author</span><span class="p">[</span><span class="s2">"type"</span><span class="p">],</span> <span class="n">reply_author</span><span class="p">[</span><span class="s2">"id"</span><span class="p">])</span>
                     <span class="k">if</span> <span class="n">uniqueness_key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">requested_items</span><span class="p">:</span>
                         <span class="c1"># this thumbnail has not been requested yet</span>
-                        <span class="k">if</span> <span class="n">reply_author</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;image&quot;</span><span class="p">):</span>
+                        <span class="k">if</span> <span class="n">reply_author</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"image"</span><span class="p">):</span>
                             <span class="c1"># there is a thumbnail for this user!</span>
                             <span class="n">requested_items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">uniqueness_key</span><span class="p">)</span>
                             <span class="bp">self</span><span class="o">.</span><span class="n">_data_manager</span><span class="o">.</span><span class="n">request_user_thumbnail</span><span class="p">(</span>
-                                <span class="n">reply_author</span><span class="p">[</span><span class="s2">&quot;type&quot;</span><span class="p">],</span>
-                                <span class="n">reply_author</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">],</span>
-                                <span class="n">reply_author</span><span class="p">[</span><span class="s2">&quot;image&quot;</span><span class="p">],</span>
+                                <span class="n">reply_author</span><span class="p">[</span><span class="s2">"type"</span><span class="p">],</span>
+                                <span class="n">reply_author</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span>
+                                <span class="n">reply_author</span><span class="p">[</span><span class="s2">"image"</span><span class="p">],</span>
                             <span class="p">)</span>
 
         <span class="k">finally</span><span class="p">:</span>
             <span class="c1"># make the window visible again and trigger a redraw</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">setVisible</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">log_debug</span><span class="p">(</span><span class="s2">&quot;...done&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">log_debug</span><span class="p">(</span><span class="s2">"...done"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_clear</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Clear the widget. This will remove all items from the UI</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">log_debug</span><span class="p">(</span><span class="s2">&quot;Clearing UI...&quot;</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">log_debug</span><span class="p">(</span><span class="s2">"Clearing UI..."</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_general_widgets</span>
@@ -418,7 +420,7 @@
         <span class="p">):</span>
             <span class="c1"># remove widget from layout:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">reply_layout</span><span class="o">.</span><span class="n">removeWidget</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-            <span class="c1"># set it&#39;s parent to None so that it is removed from the widget hierarchy</span>
+            <span class="c1"># set it's parent to None so that it is removed from the widget hierarchy</span>
             <span class="n">x</span><span class="o">.</span><span class="n">setParent</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_general_widgets</span> <span class="o">=</span> <span class="p">[]</span>
@@ -426,12 +428,12 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_attachment_group_widgets</span> <span class="o">=</span> <span class="p">{}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_load_stylesheet</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Loads in a stylesheet from disk</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">qss_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)),</span> <span class="s2">&quot;style.qss&quot;</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="n">qss_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)),</span> <span class="s2">"style.qss"</span><span class="p">)</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">qss_file</span><span class="p">,</span> <span class="s2">&quot;rt&quot;</span><span class="p">)</span>
+            <span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">qss_file</span><span class="p">,</span> <span class="s2">"rt"</span><span class="p">)</span>
             <span class="n">qss_data</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
             <span class="c1"># apply to widget (and all its children)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">setStyleSheet</span><span class="p">(</span><span class="n">qss_data</span><span class="p">)</span>
@@ -439,26 +441,26 @@
             <span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_add_reply_button</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Add a reply button to the stream of widgets</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">reply_button</span> <span class="o">=</span> <span class="n">ClickableLabel</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
         <span class="n">reply_button</span><span class="o">.</span><span class="n">setAlignment</span><span class="p">(</span><span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">AlignRight</span> <span class="o">|</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">AlignTop</span><span class="p">)</span>
-        <span class="n">reply_button</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="s2">&quot;Reply to this Note&quot;</span><span class="p">)</span>
-        <span class="n">reply_button</span><span class="o">.</span><span class="n">setObjectName</span><span class="p">(</span><span class="s2">&quot;reply_button&quot;</span><span class="p">)</span>
+        <span class="n">reply_button</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="s2">"Reply to this Note"</span><span class="p">)</span>
+        <span class="n">reply_button</span><span class="o">.</span><span class="n">setObjectName</span><span class="p">(</span><span class="s2">"reply_button"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">reply_layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="n">reply_button</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_general_widgets</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">reply_button</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">reply_button</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_add_attachment_group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attachments</span><span class="p">,</span> <span class="n">after_note</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Add an attachments group to the stream of widgets</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">curr_attachment_group_widget_id</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_attachment_group_widgets</span><span class="p">)</span>
         <span class="n">attachment_group</span> <span class="o">=</span> <span class="n">AttachmentGroupWidget</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attachments</span><span class="p">)</span>
 
-        <span class="c1"># show an &#39;ATTACHMENTS&#39; header</span>
+        <span class="c1"># show an 'ATTACHMENTS' header</span>
         <span class="n">attachment_group</span><span class="o">.</span><span class="n">show_attachments_label</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
 
         <span class="n">offset</span> <span class="o">=</span> <span class="p">(</span>
@@ -476,19 +478,19 @@
         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_add_replies_and_attachments</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">replies_and_attachments</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Add replies and attachment widgets to the stream of widgets</span>
 
 <span class="sd">        :param replies_and_attachments: List of Shotgun data dictionary.</span>
 <span class="sd">               These are eithere reply entities or attachment entities.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">current_attachments</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">attachment_is_directly_after_note</span> <span class="o">=</span> <span class="kc">True</span>
 
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">replies_and_attachments</span><span class="p">:</span>
 
-            <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">&quot;type&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Reply&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Reply"</span><span class="p">:</span>
 
                 <span class="c1"># first, wrap up attachments</span>
                 <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">current_attachments</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
@@ -510,8 +512,8 @@
                 <span class="n">attachment_is_directly_after_note</span> <span class="o">=</span> <span class="kc">False</span>
 
             <span class="k">if</span> <span class="p">(</span>
-                <span class="n">item</span><span class="p">[</span><span class="s2">&quot;type&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Attachment&quot;</span>
-                <span class="ow">and</span> <span class="n">item</span><span class="p">[</span><span class="s2">&quot;this_file&quot;</span><span class="p">][</span><span class="s2">&quot;link_type&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;upload&quot;</span>
+                <span class="n">item</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Attachment"</span>
+                <span class="ow">and</span> <span class="n">item</span><span class="p">[</span><span class="s2">"this_file"</span><span class="p">][</span><span class="s2">"link_type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"upload"</span>
             <span class="p">):</span>
                 <span class="n">current_attachments</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
 
@@ -523,7 +525,7 @@
             <span class="n">current_attachments</span> <span class="o">=</span> <span class="p">[]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_process_thumbnail</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Callback that gets called when a new thumbnail is available.</span>
 <span class="sd">        Populate the UI with the given thumbnail</span>
 
@@ -533,22 +535,22 @@
 <span class="sd">                            ActivityStreamDataHandler.THUMBNAIL_ENTITY</span>
 <span class="sd">                            ActivityStreamDataHandler.THUMBNAIL_ATTACHMENT</span>
 <span class="sd">                     - activity_id: Activity stream id that this update relates</span>
-<span class="sd">                       to. Note requests (which don&#39;t have an associated</span>
+<span class="sd">                       to. Note requests (which don't have an associated</span>
 <span class="sd">                       id, will use -1 to indicate this).</span>
 
 
 <span class="sd">        QImage with thumbnail data</span>
 <span class="sd">        :param thumbnail_type: thumbnail enum constant:</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">thumbnail_type</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;thumbnail_type&quot;</span><span class="p">]</span>
-        <span class="n">activity_id</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;activity_id&quot;</span><span class="p">]</span>
-        <span class="n">image</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;image&quot;</span><span class="p">]</span>
+<span class="sd">        """</span>
+        <span class="n">thumbnail_type</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"thumbnail_type"</span><span class="p">]</span>
+        <span class="n">activity_id</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"activity_id"</span><span class="p">]</span>
+        <span class="n">image</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"image"</span><span class="p">]</span>
 
         <span class="k">if</span> <span class="p">(</span>
             <span class="n">thumbnail_type</span> <span class="o">==</span> <span class="n">ActivityStreamDataHandler</span><span class="o">.</span><span class="n">THUMBNAIL_ATTACHMENT</span>
             <span class="ow">and</span> <span class="n">activity_id</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span>
         <span class="p">):</span>
-            <span class="n">group_id</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;attachment_group_id&quot;</span><span class="p">]</span>
+            <span class="n">group_id</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"attachment_group_id"</span><span class="p">]</span>
             <span class="n">attachment_group</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_attachment_group_widgets</span><span class="p">[</span><span class="n">group_id</span><span class="p">]</span>
             <span class="n">attachment_group</span><span class="o">.</span><span class="n">apply_thumbnail</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 
@@ -558,15 +560,15 @@
                 <span class="k">if</span> <span class="n">reply_widget</span><span class="o">.</span><span class="n">thumbnail_populated</span><span class="p">:</span>
                     <span class="c1"># already set</span>
                     <span class="k">continue</span>
-                <span class="k">if</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;entity&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">reply_widget</span><span class="o">.</span><span class="n">created_by</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">data</span><span class="p">[</span><span class="s2">"entity"</span><span class="p">]</span> <span class="o">==</span> <span class="n">reply_widget</span><span class="o">.</span><span class="n">created_by</span><span class="p">:</span>
                     <span class="n">reply_widget</span><span class="o">.</span><span class="n">set_thumbnail</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_on_reply_clicked</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">note_id</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Callback when someone clicks reply to note</span>
 
 <span class="sd">        :param note_id: Note id to reply to</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># TODO - refactor to avoid having this code in two places</span>
 
@@ -589,7 +591,7 @@
         <span class="p">)</span>
         <span class="n">reply_dialog</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x_pos</span><span class="p">,</span> <span class="n">y_pos</span><span class="p">)</span>
 
-        <span class="c1"># show the dialog, and while it&#39;s showing,</span>
+        <span class="c1"># show the dialog, and while it's showing,</span>
         <span class="c1"># enable a transparent overlay on top of the existing replies</span>
         <span class="c1"># in order to make the reply window stand out.</span>
         <span class="k">try</span><span class="p">:</span>
@@ -599,16 +601,16 @@
                 <span class="k">try</span><span class="p">:</span>
                     <span class="kn">from</span><span class="w"> </span><span class="nn">sgtk.util.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">EventMetric</span>
 
-                    <span class="n">properties</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;Source&quot;</span><span class="p">:</span> <span class="s2">&quot;Reply List&quot;</span><span class="p">}</span>
+                    <span class="n">properties</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Source"</span><span class="p">:</span> <span class="s2">"Reply List"</span><span class="p">}</span>
 
                     <span class="n">EventMetric</span><span class="o">.</span><span class="n">log</span><span class="p">(</span>
                         <span class="n">EventMetric</span><span class="o">.</span><span class="n">GROUP_MEDIA</span><span class="p">,</span>
-                        <span class="s2">&quot;Created Reply&quot;</span><span class="p">,</span>
+                        <span class="s2">"Created Reply"</span><span class="p">,</span>
                         <span class="n">properties</span><span class="o">=</span><span class="n">properties</span><span class="p">,</span>
                         <span class="n">bundle</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="p">,</span>
                     <span class="p">)</span>
                 <span class="k">except</span><span class="p">:</span>
-                    <span class="c1"># ignore all errors. ex: using a core that doesn&#39;t support metrics</span>
+                    <span class="c1"># ignore all errors. ex: using a core that doesn't support metrics</span>
                     <span class="k">pass</span>
 
         <span class="k">finally</span><span class="p">:</span>
@@ -622,7 +624,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2025, Autodesk.</p>
+    <p>&#169; Copyright 2026, Autodesk.</p>
   </div>
 
    

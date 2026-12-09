@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flow Production Tracking Playback Label Widget &mdash; tk-framework-qtwidgets v2.12.8 documentation</title>
+  <title>Flow Production Tracking Playback Label Widget &mdash; tk-framework-qtwidgets v2.13.0 documentation</title>
       <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="_static/graphviz.css" type="text/css" />
@@ -61,11 +61,10 @@
     
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="activity_stream.html">Flow Production Tracking Activity Stream Widget</a></li>
-<li class="toctree-l1"><a class="reference internal" href="elided_label.html">Auto-Elide label</a></li>
-<li class="toctree-l1"><a class="reference internal" href="search_completer.html">Flow Production Tracking Search Completers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="browser_widget.html">Browser Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="context_widget.html">Context Selector Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="delegates.html">Delegates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="elided_label.html">Auto-Elide label</a></li>
 <li class="toctree-l1"><a class="reference internal" href="filtering.html">Filtering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="help_screen.html">Help Screen Popup</a></li>
 <li class="toctree-l1"><a class="reference internal" href="models.html">Model Related Classes</a></li>
@@ -81,10 +80,13 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="screen_grab.html">Screen Capture Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="search_completer.html">Flow Production Tracking Search Completers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="shotgun_fields.html">Flow Production Tracking Field Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="shotgun_menus.html">Flow Production Tracking Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="shotgun_widget.html">Flow Production Tracking Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="spinner_widget.html">Spinner Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="thumbnail_widget.html">Thumbnail Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="version_details.html">Flow Production Tracking Version Details Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="views.html">View Related Classes</a></li>
 </ul>
@@ -108,7 +110,7 @@
                              text-decoration: underline; }
     </style>
 
-    <b>tk-framework-qtwidgets</b> v2.12.8.<br>
+    <b>tk-framework-qtwidgets</b> v2.13.0.<br>
     
         This documentation is part of the Flow Production Tracking.
     
@@ -165,7 +167,7 @@ playback action, currently launching Flow Production Tracking screening room in 
 the import in a module. For more information on how to do this, see <a class="reference internal" href="index.html#widgets-in-designer"><span class="std std-ref">Using widgets with QT Designer</span></a>.</p>
 </div>
 <p>Use the label like this:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">playback_label</span> <span class="o">=</span> <span class="n">sgtk</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">import_framework</span><span class="p">(</span><span class="s2">&quot;tk-framework-qtwidgets&quot;</span><span class="p">,</span> <span class="s2">&quot;playback_label&quot;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">playback_label</span> <span class="o">=</span> <span class="n">sgtk</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">import_framework</span><span class="p">(</span><span class="s2">"tk-framework-qtwidgets"</span><span class="p">,</span> <span class="s2">"playback_label"</span><span class="p">)</span>
 
 <span class="c1"># construct label object</span>
 <span class="n">label</span> <span class="o">=</span>  <span class="n">playback_label</span><span class="o">.</span><span class="n">ShotgunPlaybackLabel</span><span class="p">(</span><span class="n">parent_widget</span><span class="p">)</span>
@@ -179,7 +181,7 @@ the import in a module. For more information on how to do this, see <a class="re
 <span class="n">label</span><span class="o">.</span><span class="n">set_shotgun_data</span><span class="p">(</span><span class="n">sg_data</span><span class="p">)</span>
 
 <span class="c1"># we can check if an icon is displayed</span>
-<span class="nb">print</span> <span class="s2">&quot;Playback icon displayed: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">label</span><span class="o">.</span><span class="n">playbable</span>
+<span class="nb">print</span> <span class="s2">"Playback icon displayed: </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="n">label</span><span class="o">.</span><span class="n">playbable</span>
 
 <span class="c1"># and we can hook it up to other things</span>
 <span class="n">label</span><span class="o">.</span><span class="n">playback_clicked</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">some_callback</span><span class="p">)</span>
@@ -188,7 +190,7 @@ the import in a module. For more information on how to do this, see <a class="re
 <dl class="py class">
 <dt class="sig sig-object py" id="playback_label.ShotgunPlaybackLabel">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">playback_label.</span></span><span class="sig-name descname"><span class="pre">ShotgunPlaybackLabel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/playback_label/playback_label.html#ShotgunPlaybackLabel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#playback_label.ShotgunPlaybackLabel" title="Permalink to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QLabel</span></code></p>
+<dd><p>Bases: <a class="reference external" href="https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/QLabel.html#PySide6.QtWidgets.QLabel" title="(in PySide v6.12.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">QLabel</span></code></a></p>
 <p>Subclassed <code class="docutils literal notranslate"><span class="pre">QLabel</span></code> that displays a playback icon
 centered above its content.</p>
 <p>While it is technically possible to use
@@ -249,7 +251,7 @@ a version, make sure to include the various quicktime and frame fields.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2025, Autodesk.</p>
+    <p>&#169; Copyright 2026, Autodesk.</p>
   </div>
 
    

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>views.widget_delegate &mdash; tk-framework-qtwidgets v2.12.8 documentation</title>
+  <title>views.widget_delegate &mdash; tk-framework-qtwidgets v2.13.0 documentation</title>
       <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
@@ -58,11 +58,10 @@
     
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../activity_stream.html">Flow Production Tracking Activity Stream Widget</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../browser_widget.html">Browser Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../context_widget.html">Context Selector Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../delegates.html">Delegates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../filtering.html">Filtering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../help_screen.html">Help Screen Popup</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../models.html">Model Related Classes</a></li>
@@ -71,10 +70,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../overlay_widget.html">Text Overlay Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../playback_label.html">Flow Production Tracking Playback Label Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../screen_grab.html">Screen Capture Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_fields.html">Flow Production Tracking Field Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_menus.html">Flow Production Tracking Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_widget.html">Flow Production Tracking Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../spinner_widget.html">Spinner Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../thumbnail_widget.html">Thumbnail Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../version_details.html">Flow Production Tracking Version Details Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../views.html">View Related Classes</a></li>
 </ul>
@@ -98,7 +100,7 @@
                              text-decoration: underline; }
     </style>
 
-    <b>tk-framework-qtwidgets</b> v2.12.8.<br>
+    <b>tk-framework-qtwidgets</b> v2.13.0.<br>
     
         This documentation is part of the Flow Production Tracking.
     
@@ -146,7 +148,7 @@
 <span class="c1">#</span>
 <span class="c1"># CONFIDENTIAL AND PROPRIETARY</span>
 <span class="c1">#</span>
-<span class="c1"># This work is provided &quot;AS IS&quot; and subject to the Shotgun Pipeline Toolkit</span>
+<span class="c1"># This work is provided "AS IS" and subject to the Shotgun Pipeline Toolkit</span>
 <span class="c1"># Source Code License included in this distribution package. See LICENSE.</span>
 <span class="c1"># By accessing, using, copying or modifying this work you indicate your</span>
 <span class="c1"># agreement to the Shotgun Pipeline Toolkit Source Code License. All rights</span>
@@ -157,15 +159,15 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">sgtk</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sgtk.platform.qt</span><span class="w"> </span><span class="kn">import</span> <span class="n">QtCore</span><span class="p">,</span> <span class="n">QtGui</span>
 
-<span class="n">USING_PYQT</span> <span class="o">=</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">QtCore</span><span class="p">,</span> <span class="s2">&quot;QVariant&quot;</span><span class="p">)</span>
+<span class="n">USING_PYQT</span> <span class="o">=</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">QtCore</span><span class="p">,</span> <span class="s2">"QVariant"</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="WidgetDelegate"><a class="viewcode-back" href="../../views.html#views.WidgetDelegate">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">WidgetDelegate</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QStyledItemDelegate</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Convenience wrapper that makes it straight forward to use widgets inside of delegates.</span>
 
 <span class="sd">    This class is basically an adapter which lets you connect a view (:class:`~PySide.QtGui.QAbstractItemView`)</span>
-<span class="sd">    with a :class:`~PySide.QtGui.QWidget` of choice. This widget is used to &quot;paint&quot; the view when it is being</span>
+<span class="sd">    with a :class:`~PySide.QtGui.QWidget` of choice. This widget is used to "paint" the view when it is being</span>
 <span class="sd">    rendered. When editing the item in the view, this class will create an editor widget</span>
 <span class="sd">    as defined by the class.</span>
 
@@ -186,13 +188,13 @@
 <span class="sd">              the :meth:`_create_widget()` method instead of the separate :meth:`_get_painter_widget()`</span>
 <span class="sd">              and :meth:`_create_editor_widget()` methods.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">view</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        :param view: The parent view for this delegate</span>
 <span class="sd">        :type view:  :class:`~PySide.QtGui.QWidget`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">QtGui</span><span class="o">.</span><span class="n">QStyledItemDelegate</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">view</span><span class="p">)</span>
 
         <span class="c1"># for backwards compatibility or where there is a single paint widget for</span>
@@ -206,20 +208,20 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">view</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the parent view of this delegate.  This is just a wrapper</span>
 <span class="sd">        for returning ``self.parent()`` but makes calling code easier to read!</span>
 
 <span class="sd">        :returns: The parent view this delegate was created for</span>
 <span class="sd">        :rtype:   :class:`~PySide.QtGui.QWidget`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span>
 
     <span class="c1">########################################################################################</span>
     <span class="c1"># implemented by deriving classes</span>
 
 <div class="viewcode-block" id="WidgetDelegate._get_painter_widget"><a class="viewcode-back" href="../../views.html#views.WidgetDelegate._get_painter_widget">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">_get_painter_widget</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model_index</span><span class="p">,</span> <span class="n">parent</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return a widget that can be used to paint the specified model index.  If this</span>
 <span class="sd">        is implemented in derived classes then the derived class is responsible for</span>
 <span class="sd">        the lifetime of the widget.</span>
@@ -230,7 +232,7 @@
 <span class="sd">        :type parent:       :class:`~PySide.QtGui.QWidget`</span>
 <span class="sd">        :returns:           A QWidget to be used for painting the current index</span>
 <span class="sd">        :rtype:             :class:`~PySide.QtGui.QWidget`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">model_index</span><span class="o">.</span><span class="n">isValid</span><span class="p">():</span>
             <span class="c1"># if the index is invalid, no field widget will be useful for display</span>
@@ -247,7 +249,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__paint_widget</span><span class="p">()</span></div>
 
 <div class="viewcode-block" id="WidgetDelegate._create_editor_widget"><a class="viewcode-back" href="../../views.html#views.WidgetDelegate._create_editor_widget">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">_create_editor_widget</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model_index</span><span class="p">,</span> <span class="n">style_options</span><span class="p">,</span> <span class="n">parent</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return a new editor widget for the specified model index.  The base class is</span>
 <span class="sd">        responsible for the lifetime of the widget meaning that the derived class should</span>
 <span class="sd">        release all handles to it.</span>
@@ -263,7 +265,7 @@
 
 <span class="sd">        :returns:               A QWidget to be used for editing the current index</span>
 <span class="sd">        :rtype:                 :class:`~PySide.QtGui.QWidget`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># the default implementation just calls _create_widget for backwards</span>
         <span class="c1"># compatibility.</span>
 
@@ -274,7 +276,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_create_widget</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="WidgetDelegate._on_before_paint"><a class="viewcode-back" href="../../views.html#views.WidgetDelegate._on_before_paint">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">_on_before_paint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">,</span> <span class="n">model_index</span><span class="p">,</span> <span class="n">style_options</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        This needs to be implemented by any deriving classes.</span>
 
 <span class="sd">        This is called just before a cell is painted. This method should configure values</span>
@@ -292,11 +294,11 @@
 <span class="sd">        :param style_options: Object containing specifics about the</span>
 <span class="sd">                              view related state of the cell.</span>
 <span class="sd">        :type style_options:  :class:`~PySide.QtGui.QStyleOptionViewItem`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
 
 <div class="viewcode-block" id="WidgetDelegate._create_widget"><a class="viewcode-back" href="../../views.html#views.WidgetDelegate._create_widget">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">_create_widget</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        This needs to be implemented by any deriving classes unless the separate</span>
 <span class="sd">        methods :meth:`_get_painter_widget()` and :meth:`_create_editor_widget()`</span>
 <span class="sd">        are implemented instead.</span>
@@ -306,16 +308,16 @@
 
 <span class="sd">        :returns:       QWidget that will be used to paint grid cells in the view.</span>
 <span class="sd">        :rtype:         :class:`~PySide.QtGui.QWidget`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="kc">None</span></div>
 
     <span class="c1">########################################################################################</span>
-    <span class="c1"># &#39;private&#39; methods that are not meant to be subclassed or called by a deriving class.</span>
+    <span class="c1"># 'private' methods that are not meant to be subclassed or called by a deriving class.</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">createEditor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent_widget</span><span class="p">,</span> <span class="n">style_options</span><span class="p">,</span> <span class="n">model_index</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Subclassed implementation from QStyledItemDelegate which is</span>
-<span class="sd">        called when an &quot;editor&quot; is set up - the editor is set up</span>
+<span class="sd">        called when an "editor" is set up - the editor is set up</span>
 <span class="sd">        via the openPersistentEditor call and is created upon selection</span>
 <span class="sd">        of an item.</span>
 
@@ -333,7 +335,7 @@
 <span class="sd">                                using this editor</span>
 <span class="sd">        :returns:               An editor widget that will be used to edit this</span>
 <span class="sd">                                index</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># allow derived class to create the editor widget:</span>
         <span class="n">editor_widget</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_create_editor_widget</span><span class="p">(</span>
             <span class="n">model_index</span><span class="p">,</span> <span class="n">style_options</span><span class="p">,</span> <span class="n">parent_widget</span>
@@ -349,7 +351,7 @@
         <span class="k">return</span> <span class="n">editor_widget</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">updateEditorGeometry</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">editor_widget</span><span class="p">,</span> <span class="n">style_options</span><span class="p">,</span> <span class="n">model_index</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Subclassed implementation which is typically called  whenever an editor</span>
 <span class="sd">        widget is set up and needs resizing.  This happens immediately after</span>
 <span class="sd">        creation and also for example if the grid element size is changing.</span>
@@ -358,17 +360,17 @@
 <span class="sd">        :param style_options:   The style options to use when editing the editor</span>
 <span class="sd">        :param model_index:     The index in the data model that will be edited</span>
 <span class="sd">                                using this editor</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">editor_widget</span><span class="o">.</span><span class="n">setGeometry</span><span class="p">(</span><span class="n">style_options</span><span class="o">.</span><span class="n">rect</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">paint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">painter</span><span class="p">,</span> <span class="n">style_options</span><span class="p">,</span> <span class="n">model_index</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Paint method to handle all cells that are not being currently edited.</span>
 
 <span class="sd">        :param painter:         The painter instance to use when painting</span>
 <span class="sd">        :param style_options:   The style options to use when painting</span>
 <span class="sd">        :param model_index:     The index in the data model that needs to be painted</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># for performance reasons, we are not creating a widget every time</span>
         <span class="c1"># but merely moving the same widget around.</span>
@@ -378,8 +380,8 @@
             <span class="n">QtGui</span><span class="o">.</span><span class="n">QStyledItemDelegate</span><span class="o">.</span><span class="n">paint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">painter</span><span class="p">,</span> <span class="n">style_options</span><span class="p">,</span> <span class="n">model_index</span><span class="p">)</span>
             <span class="k">return</span>
 
-        <span class="c1"># make sure that the widget that is just used for painting isn&#39;t visible otherwise</span>
-        <span class="c1"># it&#39;ll appear in the wrong place!</span>
+        <span class="c1"># make sure that the widget that is just used for painting isn't visible otherwise</span>
+        <span class="c1"># it'll appear in the wrong place!</span>
         <span class="n">paint_widget</span><span class="o">.</span><span class="n">setVisible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
 
         <span class="c1"># call out to have the widget set the right values</span>
@@ -420,7 +422,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2025, Autodesk.</p>
+    <p>&#169; Copyright 2026, Autodesk.</p>
   </div>
 
    

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>screen_grab.screen_grab &mdash; tk-framework-qtwidgets v2.12.8 documentation</title>
+  <title>screen_grab.screen_grab &mdash; tk-framework-qtwidgets v2.13.0 documentation</title>
       <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
@@ -58,11 +58,10 @@
     
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../activity_stream.html">Flow Production Tracking Activity Stream Widget</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../browser_widget.html">Browser Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../context_widget.html">Context Selector Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../delegates.html">Delegates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../filtering.html">Filtering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../help_screen.html">Help Screen Popup</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../models.html">Model Related Classes</a></li>
@@ -71,10 +70,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../overlay_widget.html">Text Overlay Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../playback_label.html">Flow Production Tracking Playback Label Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../screen_grab.html">Screen Capture Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_fields.html">Flow Production Tracking Field Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_menus.html">Flow Production Tracking Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_widget.html">Flow Production Tracking Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../spinner_widget.html">Spinner Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../thumbnail_widget.html">Thumbnail Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../version_details.html">Flow Production Tracking Version Details Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../views.html">View Related Classes</a></li>
 </ul>
@@ -98,7 +100,7 @@
                              text-decoration: underline; }
     </style>
 
-    <b>tk-framework-qtwidgets</b> v2.12.8.<br>
+    <b>tk-framework-qtwidgets</b> v2.13.0.<br>
     
         This documentation is part of the Flow Production Tracking.
     
@@ -146,7 +148,7 @@
 <span class="c1">#</span>
 <span class="c1"># CONFIDENTIAL AND PROPRIETARY</span>
 <span class="c1">#</span>
-<span class="c1"># This work is provided &quot;AS IS&quot; and subject to the Shotgun Pipeline Toolkit</span>
+<span class="c1"># This work is provided "AS IS" and subject to the Shotgun Pipeline Toolkit</span>
 <span class="c1"># Source Code License included in this distribution package. See LICENSE.</span>
 <span class="c1"># By accessing, using, copying or modifying this work you indicate your</span>
 <span class="c1"># agreement to the Shotgun Pipeline Toolkit Source Code License. All rights</span>
@@ -161,13 +163,13 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ScreenGrabber</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QDialog</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A transparent tool dialog for selecting an area (QRect) on the screen.</span>
 
 <span class="sd">    This tool does not by itself perform a screen capture. The resulting</span>
 <span class="sd">    capture rect can be used (e.g. with the get_desktop_pixmap function) to</span>
 <span class="sd">    blit the selected portion of the screen into a pixmap.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># If set to a callable, it will be used when performing a</span>
     <span class="c1"># screen grab in place of the default behavior defined in</span>
@@ -175,9 +177,9 @@
     <span class="n">SCREEN_GRAB_CALLBACK</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Constructor</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_opacity</span> <span class="o">=</span> <span class="mi">1</span>
@@ -200,15 +202,15 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">capture_rect</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        The resulting QRect from a previous capture operation.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_capture_rect</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">paintEvent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Paint event</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Convert click and current mouse positions to local space.</span>
         <span class="n">mouse_pos</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mapFromGlobal</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QCursor</span><span class="o">.</span><span class="n">pos</span><span class="p">())</span>
         <span class="n">click_pos</span> <span class="o">=</span> <span class="kc">None</span>
@@ -251,9 +253,9 @@
         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">keyPressEvent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Key press event</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># for some reason I am not totally sure about, it looks like</span>
         <span class="c1"># pressing escape while this dialog is active crashes Maya.</span>
         <span class="c1"># I tried subclassing closeEvent, but it looks like the crashing</span>
@@ -264,23 +266,23 @@
 
         <span class="c1"># TODO: See if we can get the behacior with hitting escape back</span>
         <span class="c1"># maybe by manually handling the closing of the window? I tried</span>
-        <span class="c1"># some obvious things and weren&#39;t successful, but didn&#39;t dig very</span>
+        <span class="c1"># some obvious things and weren't successful, but didn't dig very</span>
         <span class="c1"># deep as it felt like a nice-to-have and not a massive priority.</span>
 
         <span class="k">pass</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">mousePressEvent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Mouse click event</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">event</span><span class="o">.</span><span class="n">button</span><span class="p">()</span> <span class="o">==</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">LeftButton</span><span class="p">:</span>
             <span class="c1"># Begin click drag operation</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_click_pos</span> <span class="o">=</span> <span class="n">event</span><span class="o">.</span><span class="n">globalPos</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">mouseReleaseEvent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Mouse release event</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">event</span><span class="o">.</span><span class="n">button</span><span class="p">()</span> <span class="o">==</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">LeftButton</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_click_pos</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="c1"># End click drag operation and commit the current capture rect</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_capture_rect</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QRect</span><span class="p">(</span>
@@ -290,19 +292,19 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">mouseMoveEvent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Mouse move event</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">repaint</span><span class="p">()</span>
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">screen_capture</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Modally displays the screen capture tool.</span>
 
 <span class="sd">        :returns: Captured screen</span>
 <span class="sd">        :rtype: :class:`~PySide.QtGui.QPixmap`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">bundle</span> <span class="o">=</span> <span class="n">sgtk</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">current_bundle</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">SCREEN_GRAB_CALLBACK</span><span class="p">:</span>
@@ -311,8 +313,8 @@
 
         <span class="k">elif</span> <span class="n">sgtk</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">is_linux</span><span class="p">():</span>
             <span class="c1"># there are known issues with the QT based screen grabbing</span>
-            <span class="c1"># on linux - some distros don&#39;t have a X11 compositing manager</span>
-            <span class="c1"># so transparent windows aren&#39;t supported. In</span>
+            <span class="c1"># on linux - some distros don't have a X11 compositing manager</span>
+            <span class="c1"># so transparent windows aren't supported. In</span>
             <span class="c1"># these cases, fall back onto a traditional approach where</span>
             <span class="c1"># an external application is used to grab the screenshot.</span>
             <span class="c1">#</span>
@@ -326,7 +328,7 @@
             <span class="n">pixmap</span> <span class="o">=</span> <span class="n">_external_screenshot</span><span class="p">()</span>
 
             <span class="k">if</span> <span class="n">pixmap</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">pixmap</span><span class="o">.</span><span class="n">isNull</span><span class="p">():</span>
-                <span class="n">bundle</span><span class="o">.</span><span class="n">log_debug</span><span class="p">(</span><span class="s2">&quot;Falling back on internal screen grabber.&quot;</span><span class="p">)</span>
+                <span class="n">bundle</span><span class="o">.</span><span class="n">log_debug</span><span class="p">(</span><span class="s2">"Falling back on internal screen grabber."</span><span class="p">)</span>
                 <span class="n">tool</span> <span class="o">=</span> <span class="n">ScreenGrabber</span><span class="p">()</span>
                 <span class="n">tool</span><span class="o">.</span><span class="n">exec_</span><span class="p">()</span>
                 <span class="n">pixmap</span> <span class="o">=</span> <span class="n">get_desktop_pixmap</span><span class="p">(</span><span class="n">tool</span><span class="o">.</span><span class="n">capture_rect</span><span class="p">)</span>
@@ -345,12 +347,12 @@
             <span class="k">return</span> <span class="n">get_desktop_pixmap</span><span class="p">(</span><span class="n">tool</span><span class="o">.</span><span class="n">capture_rect</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">showEvent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Show event</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_fit_screen_geometry</span><span class="p">()</span>
         <span class="c1"># Start fade in animation</span>
-        <span class="n">fade_anim</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QPropertyAnimation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="sa">b</span><span class="s2">&quot;_opacity_anim_prop&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span>
+        <span class="n">fade_anim</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QPropertyAnimation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="sa">b</span><span class="s2">"_opacity_anim_prop"</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span>
         <span class="n">fade_anim</span><span class="o">.</span><span class="n">setStartValue</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_opacity</span><span class="p">)</span>
         <span class="n">fade_anim</span><span class="o">.</span><span class="n">setEndValue</span><span class="p">(</span><span class="mi">127</span><span class="p">)</span>
         <span class="n">fade_anim</span><span class="o">.</span><span class="n">setDuration</span><span class="p">(</span><span class="mi">300</span><span class="p">)</span>
@@ -358,16 +360,16 @@
         <span class="n">fade_anim</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QAbstractAnimation</span><span class="o">.</span><span class="n">DeleteWhenStopped</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_set_opacity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Animation callback for opacity</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_opacity</span> <span class="o">=</span> <span class="n">value</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">repaint</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_opacity</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Animation callback for opacity</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_opacity</span>
 
     <span class="n">_opacity_anim_prop</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">Property</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">_get_opacity</span><span class="p">,</span> <span class="n">_set_opacity</span><span class="p">)</span>
@@ -382,69 +384,69 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ExternalCaptureThread</span><span class="p">(</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QThread</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Wrap external screenshot call in a thread just to be on the safe side!</span>
 <span class="sd">    This helps avoid the os thinking the application has hung for</span>
 <span class="sd">    certain applications (e.g. Softimage on Windows)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        :param path: Path to write the screenshot to</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">QtCore</span><span class="o">.</span><span class="n">QThread</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_path</span> <span class="o">=</span> <span class="n">path</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_error</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">error_message</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Error message generated during capture, None if success</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_error</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">sgtk</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">is_macos</span><span class="p">():</span>
                 <span class="c1"># use built-in screenshot command on the mac</span>
-                <span class="n">ret_code</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="s2">&quot;screencapture -m -i -s </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">_path</span><span class="p">)</span>
+                <span class="n">ret_code</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="s2">"screencapture -m -i -s </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">_path</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">ret_code</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
                     <span class="k">raise</span> <span class="n">sgtk</span><span class="o">.</span><span class="n">TankError</span><span class="p">(</span>
-                        <span class="s2">&quot;Screen capture tool returned error code </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">ret_code</span>
+                        <span class="s2">"Screen capture tool returned error code </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="n">ret_code</span>
                     <span class="p">)</span>
 
             <span class="k">elif</span> <span class="n">sgtk</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">is_linux</span><span class="p">():</span>
                 <span class="c1"># use image magick</span>
-                <span class="n">ret_code</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="s2">&quot;import </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">_path</span><span class="p">)</span>
+                <span class="n">ret_code</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="s2">"import </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">_path</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">ret_code</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
                     <span class="k">raise</span> <span class="n">sgtk</span><span class="o">.</span><span class="n">TankError</span><span class="p">(</span>
-                        <span class="s2">&quot;Screen capture tool returned error code </span><span class="si">%s</span><span class="s2">. &quot;</span>
-                        <span class="s2">&quot;For screen capture to work on Linux, you need to have &quot;</span>
-                        <span class="s2">&quot;the imagemagick &#39;import&#39; executable installed and &quot;</span>
-                        <span class="s2">&quot;in your PATH.&quot;</span> <span class="o">%</span> <span class="n">ret_code</span>
+                        <span class="s2">"Screen capture tool returned error code </span><span class="si">%s</span><span class="s2">. "</span>
+                        <span class="s2">"For screen capture to work on Linux, you need to have "</span>
+                        <span class="s2">"the imagemagick 'import' executable installed and "</span>
+                        <span class="s2">"in your PATH."</span> <span class="o">%</span> <span class="n">ret_code</span>
                     <span class="p">)</span>
 
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="n">sgtk</span><span class="o">.</span><span class="n">TankError</span><span class="p">(</span><span class="s2">&quot;Unsupported platform.&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="n">sgtk</span><span class="o">.</span><span class="n">TankError</span><span class="p">(</span><span class="s2">"Unsupported platform."</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_error</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_external_screenshot</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Use an external approach for grabbing a screenshot.</span>
 <span class="sd">    Linux and macosx support only.</span>
 
 <span class="sd">    :returns: Captured image</span>
 <span class="sd">    :rtype: :class:`~PySide.QtGui.QPixmap`</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">output_path</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span>
-        <span class="n">suffix</span><span class="o">=</span><span class="s2">&quot;.png&quot;</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">&quot;screencapture_&quot;</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="kc">False</span>
+        <span class="n">suffix</span><span class="o">=</span><span class="s2">".png"</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">"screencapture_"</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="kc">False</span>
     <span class="p">)</span><span class="o">.</span><span class="n">name</span>
 
     <span class="n">pm</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="c1"># do screenshot with thread so we don&#39;t block anything</span>
+        <span class="c1"># do screenshot with thread so we don't block anything</span>
         <span class="n">screenshot_thread</span> <span class="o">=</span> <span class="n">ExternalCaptureThread</span><span class="p">(</span><span class="n">output_path</span><span class="p">)</span>
         <span class="n">screenshot_thread</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
         <span class="k">while</span> <span class="ow">not</span> <span class="n">screenshot_thread</span><span class="o">.</span><span class="n">isFinished</span><span class="p">():</span>
@@ -454,7 +456,7 @@
         <span class="k">if</span> <span class="n">screenshot_thread</span><span class="o">.</span><span class="n">error_message</span><span class="p">:</span>
             <span class="n">bundle</span> <span class="o">=</span> <span class="n">sgtk</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">current_bundle</span><span class="p">()</span>
             <span class="n">bundle</span><span class="o">.</span><span class="n">log_debug</span><span class="p">(</span>
-                <span class="s2">&quot;Failed to capture &quot;</span> <span class="s2">&quot;screenshot: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">screenshot_thread</span><span class="o">.</span><span class="n">error_message</span>
+                <span class="s2">"Failed to capture "</span> <span class="s2">"screenshot: </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="n">screenshot_thread</span><span class="o">.</span><span class="n">error_message</span>
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># load into pixmap</span>
@@ -468,14 +470,14 @@
 
 
 <div class="viewcode-block" id="get_desktop_pixmap"><a class="viewcode-back" href="../../screen_grab.html#screen_grab.get_desktop_pixmap">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">get_desktop_pixmap</span><span class="p">(</span><span class="n">rect</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Performs a screen capture on the specified rectangle.</span>
 
 <span class="sd">    :param rect: Rectangle to capture</span>
 <span class="sd">    :type rect: :class:`~PySide.QtCore.QRect`</span>
 <span class="sd">    :returns: Captured image</span>
 <span class="sd">    :rtype: :class:`~PySide.QtGui.QPixmap`</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">desktop</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QApplication</span><span class="o">.</span><span class="n">desktop</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QPixmap</span><span class="o">.</span><span class="n">grabWindow</span><span class="p">(</span>
         <span class="n">desktop</span><span class="o">.</span><span class="n">winId</span><span class="p">(),</span> <span class="n">rect</span><span class="o">.</span><span class="n">x</span><span class="p">(),</span> <span class="n">rect</span><span class="o">.</span><span class="n">y</span><span class="p">(),</span> <span class="n">rect</span><span class="o">.</span><span class="n">width</span><span class="p">(),</span> <span class="n">rect</span><span class="o">.</span><span class="n">height</span><span class="p">()</span>
@@ -489,17 +491,17 @@
 
 
 <div class="viewcode-block" id="screen_capture_file"><a class="viewcode-back" href="../../screen_grab.html#screen_grab.screen_capture_file">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">screen_capture_file</span><span class="p">(</span><span class="n">output_path</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Modally display the screen capture tool, saving to a file.</span>
 
 <span class="sd">    :param output_path: Path to save to. If no path is specified,</span>
 <span class="sd">                        a temp path is generated.</span>
 <span class="sd">    :returns: path where screenshot was saved.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">if</span> <span class="n">output_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">output_path</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span>
-            <span class="n">suffix</span><span class="o">=</span><span class="s2">&quot;.png&quot;</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">&quot;screencapture_&quot;</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="kc">False</span>
+            <span class="n">suffix</span><span class="o">=</span><span class="s2">".png"</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">"screencapture_"</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="kc">False</span>
         <span class="p">)</span><span class="o">.</span><span class="n">name</span>
     <span class="n">pixmap</span> <span class="o">=</span> <span class="n">screen_capture</span><span class="p">()</span>
     <span class="n">pixmap</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">output_path</span><span class="p">)</span>
@@ -513,7 +515,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2025, Autodesk.</p>
+    <p>&#169; Copyright 2026, Autodesk.</p>
   </div>
 
    

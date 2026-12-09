@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>shotgun_menus.shotgun_menu &mdash; tk-framework-qtwidgets v2.12.8 documentation</title>
+  <title>shotgun_menus.shotgun_menu &mdash; tk-framework-qtwidgets v2.13.0 documentation</title>
       <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
@@ -58,11 +58,10 @@
     
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../activity_stream.html">Flow Production Tracking Activity Stream Widget</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../browser_widget.html">Browser Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../context_widget.html">Context Selector Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../delegates.html">Delegates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../filtering.html">Filtering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../help_screen.html">Help Screen Popup</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../models.html">Model Related Classes</a></li>
@@ -71,10 +70,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../overlay_widget.html">Text Overlay Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../playback_label.html">Flow Production Tracking Playback Label Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../screen_grab.html">Screen Capture Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_fields.html">Flow Production Tracking Field Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_menus.html">Flow Production Tracking Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_widget.html">Flow Production Tracking Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../spinner_widget.html">Spinner Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../thumbnail_widget.html">Thumbnail Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../version_details.html">Flow Production Tracking Version Details Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../views.html">View Related Classes</a></li>
 </ul>
@@ -98,7 +100,7 @@
                              text-decoration: underline; }
     </style>
 
-    <b>tk-framework-qtwidgets</b> v2.12.8.<br>
+    <b>tk-framework-qtwidgets</b> v2.13.0.<br>
     
         This documentation is part of the Flow Production Tracking.
     
@@ -146,7 +148,7 @@
 <span class="c1">#</span>
 <span class="c1"># CONFIDENTIAL AND PROPRIETARY</span>
 <span class="c1">#</span>
-<span class="c1"># This work is provided &quot;AS IS&quot; and subject to the Shotgun Pipeline Toolkit</span>
+<span class="c1"># This work is provided "AS IS" and subject to the Shotgun Pipeline Toolkit</span>
 <span class="c1"># Source Code License included in this distribution package. See LICENSE.</span>
 <span class="c1"># By accessing, using, copying or modifying this work you indicate your</span>
 <span class="c1"># agreement to the Shotgun Pipeline Toolkit Source Code License. All rights</span>
@@ -160,40 +162,40 @@
 
 
 <div class="viewcode-block" id="ShotgunMenu"><a class="viewcode-back" href="../../shotgun_menus.html#shotgun_menus.ShotgunMenu">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">ShotgunMenu</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QMenu</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A base class with support for easily adding labels and groups of actions</span>
 <span class="sd">    with a consistent styling.</span>
 
 <span class="sd">    Usage Example::</span>
 
-<span class="sd">        shotgun_menus = sgtk.platform.import_framework(&quot;tk-framework-qtwidgets&quot;, &quot;shotgun_menus&quot;)</span>
+<span class="sd">        shotgun_menus = sgtk.platform.import_framework("tk-framework-qtwidgets", "shotgun_menus")</span>
 <span class="sd">        ShotgunMenu = shotgun_menus.ShotgunMenu</span>
 
 <span class="sd">        # ...</span>
 
-<span class="sd">        action1 = QtGui.QAction(&quot;Action 1&quot;, self)</span>
-<span class="sd">        action2 = QtGui.QAction(&quot;Action 2&quot;, self)</span>
-<span class="sd">        submenu = QtGui.QMenu(&quot;Submenu&quot;, self)</span>
+<span class="sd">        action1 = QtGui.QAction("Action 1", self)</span>
+<span class="sd">        action2 = QtGui.QAction("Action 2", self)</span>
+<span class="sd">        submenu = QtGui.QMenu("Submenu", self)</span>
 
 <span class="sd">        menu = ShotgunMenu(self)</span>
-<span class="sd">        menu.add_group([action1, action2, submenu], &quot;My Actions&quot;)</span>
+<span class="sd">        menu.add_group([action1, action2, submenu], "My Actions")</span>
 
 <span class="sd">    .. image:: images/shotgun_menus_example.png</span>
 
 <span class="sd">    Image shows the results of the ``ShotgunMenu`` created in the example.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize the menu.</span>
 
-<span class="sd">        :param parent: The menu&#39;s parent.</span>
+<span class="sd">        :param parent: The menu's parent.</span>
 <span class="sd">        :type parent: :class:`~PySide.QtGui.QWidget`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_typed_text</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_typed_text</span> <span class="o">=</span> <span class="s2">""</span>
 
         <span class="c1"># create a single shot timer to clear any typed text string after a</span>
         <span class="c1"># second. this allows the user to search for something in the menu but</span>
@@ -204,61 +206,59 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_type_timer</span><span class="o">.</span><span class="n">timeout</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_on_type_timer_timeout</span><span class="p">)</span>
 
         <span class="c1"># styling to resemble PTR web menus</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">setStyleSheet</span><span class="p">(</span>
-<span class="w">            </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">            QMenu {</span>
-<span class="sd">                /*</span>
-<span class="sd">                 * Ensure the menu only takes up one column and scrolls rather</span>
-<span class="sd">                 * than expanding horizontally (the default)</span>
-<span class="sd">                 */</span>
-<span class="sd">                menu-scrollable: 1;</span>
-<span class="sd">                background: palette(window);</span>
-<span class="sd">                padding: 0px 1px 1px 0px;</span>
-<span class="sd">                margin: 0px;</span>
-<span class="sd">            }</span>
-<span class="sd">            QMenu::scroller {</span>
-<span class="sd">                height: 16px;</span>
-<span class="sd">            }</span>
-<span class="sd">            QMenu::item {</span>
-<span class="sd">                padding: 2px 22px 2px 22px;</span>
-<span class="sd">            }</span>
-<span class="sd">            QMenu::item:selected {</span>
-<span class="sd">                border-color: none;</span>
-<span class="sd">                background: palette(midlight);</span>
-<span class="sd">            }</span>
-<span class="sd">            QMenu::separator {</span>
-<span class="sd">                height: 1px;</span>
-<span class="sd">                background: palette(base);</span>
-<span class="sd">                margin-left: 0px;</span>
-<span class="sd">                margin-right: 0px;</span>
-<span class="sd">                margin-top: 4px;</span>
-<span class="sd">                margin-bottom: 0px;</span>
-<span class="sd">            }</span>
-<span class="sd">            QMenu::indicator {</span>
-<span class="sd">                left: 5px;</span>
-<span class="sd">                top: 1px;</span>
-<span class="sd">            }</span>
-<span class="sd">            QMenu::indicator:unchecked {</span>
-<span class="sd">                image: none;</span>
-<span class="sd">            }</span>
-<span class="sd">            QMenu::indicator:checked {</span>
-<span class="sd">                image: url(:tk_framework_qtwidgets.shotgun_menus/check.png);</span>
-<span class="sd">            }</span>
-<span class="sd">            &quot;&quot;&quot;</span>
-        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setStyleSheet</span><span class="p">(</span><span class="s2">"""</span>
+<span class="s2">            QMenu {</span>
+<span class="s2">                /*</span>
+<span class="s2">                 * Ensure the menu only takes up one column and scrolls rather</span>
+<span class="s2">                 * than expanding horizontally (the default)</span>
+<span class="s2">                 */</span>
+<span class="s2">                menu-scrollable: 1;</span>
+<span class="s2">                background: palette(window);</span>
+<span class="s2">                padding: 0px 1px 1px 0px;</span>
+<span class="s2">                margin: 0px;</span>
+<span class="s2">            }</span>
+<span class="s2">            QMenu::scroller {</span>
+<span class="s2">                height: 16px;</span>
+<span class="s2">            }</span>
+<span class="s2">            QMenu::item {</span>
+<span class="s2">                padding: 2px 22px 2px 22px;</span>
+<span class="s2">            }</span>
+<span class="s2">            QMenu::item:selected {</span>
+<span class="s2">                border-color: none;</span>
+<span class="s2">                background: palette(midlight);</span>
+<span class="s2">            }</span>
+<span class="s2">            QMenu::separator {</span>
+<span class="s2">                height: 1px;</span>
+<span class="s2">                background: palette(base);</span>
+<span class="s2">                margin-left: 0px;</span>
+<span class="s2">                margin-right: 0px;</span>
+<span class="s2">                margin-top: 4px;</span>
+<span class="s2">                margin-bottom: 0px;</span>
+<span class="s2">            }</span>
+<span class="s2">            QMenu::indicator {</span>
+<span class="s2">                left: 5px;</span>
+<span class="s2">                top: 1px;</span>
+<span class="s2">            }</span>
+<span class="s2">            QMenu::indicator:unchecked {</span>
+<span class="s2">                image: none;</span>
+<span class="s2">            }</span>
+<span class="s2">            QMenu::indicator:checked {</span>
+<span class="s2">                image: url(:tk_framework_qtwidgets.shotgun_menus/check.png);</span>
+<span class="s2">            }</span>
+<span class="s2">            """</span><span class="p">)</span>
 
 <div class="viewcode-block" id="ShotgunMenu.get_label"><a class="viewcode-back" href="../../shotgun_menus.html#shotgun_menus.ShotgunMenu.get_label">[docs]</a>    <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_label</span><span class="p">(</span><span class="n">title</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create the label widget to add to the menu.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Create the label widget to add to the menu."""</span>
 
         <span class="n">label</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QLabel</span><span class="p">()</span>
-        <span class="n">label</span><span class="o">.</span><span class="n">setStyleSheet</span><span class="p">(</span><span class="s2">&quot;margin: 0.4em; color: gray;&quot;</span><span class="p">)</span>
-        <span class="n">font_style</span> <span class="o">=</span> <span class="s2">&quot;text-transform: uppercase;&quot;</span>
-        <span class="n">label</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="s2">&quot;&lt;font style=&#39;</span><span class="si">%s</span><span class="s2">&#39;&gt;</span><span class="si">%s</span><span class="s2">&lt;/font&gt;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">font_style</span><span class="p">,</span> <span class="n">title</span><span class="p">))</span>
+        <span class="n">label</span><span class="o">.</span><span class="n">setStyleSheet</span><span class="p">(</span><span class="s2">"margin: 0.4em; color: gray;"</span><span class="p">)</span>
+        <span class="n">font_style</span> <span class="o">=</span> <span class="s2">"text-transform: uppercase;"</span>
+        <span class="n">label</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="s2">"&lt;font style='</span><span class="si">%s</span><span class="s2">'&gt;</span><span class="si">%s</span><span class="s2">&lt;/font&gt;"</span> <span class="o">%</span> <span class="p">(</span><span class="n">font_style</span><span class="p">,</span> <span class="n">title</span><span class="p">))</span>
         <span class="k">return</span> <span class="n">label</span></div>
 
 <div class="viewcode-block" id="ShotgunMenu.add_group"><a class="viewcode-back" href="../../shotgun_menus.html#shotgun_menus.ShotgunMenu.add_group">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">add_group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">separator</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exclusive</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Adds a group of items to the menu.</span>
 
 <span class="sd">        The list of items can include :class:`~PySide.QtGui.QAction` or</span>
@@ -275,7 +275,7 @@
 <span class="sd">        :param list items: A list of actions and/or menus to add to this menu.</span>
 <span class="sd">        :param str title: Optional text to use in a label at the top of the</span>
 <span class="sd">            group.</span>
-<span class="sd">        :param bool separator: Add a separator if ``True`` (default), don&#39;t add</span>
+<span class="sd">        :param bool separator: Add a separator if ``True`` (default), don't add</span>
 <span class="sd">            if ``False``.</span>
 <span class="sd">        :param bool exclusive: If exclusive is set to ``True``, the added items</span>
 <span class="sd">            will be an exclusive group. If the items are checkable, only one</span>
@@ -283,7 +283,7 @@
 
 <span class="sd">        :returns: A list of added :class:`~PySide.QtGui.QAction` objects</span>
 <span class="sd">        :rtype: :obj:`list`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">action_group</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QActionGroup</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
         <span class="n">action_group</span><span class="o">.</span><span class="n">setExclusive</span><span class="p">(</span><span class="n">exclusive</span><span class="p">)</span>
@@ -307,11 +307,11 @@
         <span class="k">return</span> <span class="n">added_actions</span></div>
 
 <div class="viewcode-block" id="ShotgunMenu.add_label"><a class="viewcode-back" href="../../shotgun_menus.html#shotgun_menus.ShotgunMenu.add_label">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">add_label</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">title</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Add a label with the given title to the menu</span>
 
 <span class="sd">        :param str title: The title of the sectional label</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">label</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_label</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
 
@@ -322,7 +322,7 @@
         <span class="k">return</span> <span class="n">action</span></div>
 
 <div class="viewcode-block" id="ShotgunMenu.keyReleaseEvent"><a class="viewcode-back" href="../../shotgun_menus.html#shotgun_menus.ShotgunMenu.keyReleaseEvent">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">keyReleaseEvent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Allow users to type menu item names to highlight/select them.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Allow users to type menu item names to highlight/select them."""</span>
 
         <span class="c1"># stop the timer that clears the typed text</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_type_timer</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
@@ -337,12 +337,12 @@
 
         <span class="c1"># otherwise, see if the letter is something reasonable (space,</span>
         <span class="c1"># alphanumeric, dash, dot)</span>
-        <span class="k">elif</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;^[\s\w\-\.]+$&quot;</span><span class="p">,</span> <span class="n">event_text</span><span class="p">):</span>
+        <span class="k">elif</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^[\s\w\-\.]+$"</span><span class="p">,</span> <span class="n">event_text</span><span class="p">):</span>
             <span class="c1"># add it to the typed text</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_typed_text</span> <span class="o">+=</span> <span class="n">event_text</span>
 
         <span class="k">else</span><span class="p">:</span>
-            <span class="c1"># the typed key isn&#39;t one we recognize for matching. call the</span>
+            <span class="c1"># the typed key isn't one we recognize for matching. call the</span>
             <span class="c1"># default implementation</span>
             <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">keyReleaseEvent</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_type_timer</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
@@ -364,15 +364,15 @@
                 <span class="c1"># assume no match</span>
                 <span class="k">pass</span>
 
-        <span class="c1"># didn&#39;t find a match, call the base class</span>
+        <span class="c1"># didn't find a match, call the base class</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">keyReleaseEvent</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
 
         <span class="c1"># ensure the timer is started</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_type_timer</span><span class="o">.</span><span class="n">start</span><span class="p">()</span></div>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_on_type_timer_timeout</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Timeout triggered after typing has ceased for a given interval.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_typed_text</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Timeout triggered after typing has ceased for a given interval."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_typed_text</span> <span class="o">=</span> <span class="s2">""</span></div>
 </pre></div>
 
            </div>
@@ -382,7 +382,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2025, Autodesk.</p>
+    <p>&#169; Copyright 2026, Autodesk.</p>
   </div>
 
    

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>overlay_widget.shotgun_overlay_widget &mdash; tk-framework-qtwidgets v2.12.8 documentation</title>
+  <title>overlay_widget.shotgun_overlay_widget &mdash; tk-framework-qtwidgets v2.13.0 documentation</title>
       <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
@@ -58,11 +58,10 @@
     
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../activity_stream.html">Flow Production Tracking Activity Stream Widget</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../browser_widget.html">Browser Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../context_widget.html">Context Selector Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../delegates.html">Delegates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../filtering.html">Filtering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../help_screen.html">Help Screen Popup</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../models.html">Model Related Classes</a></li>
@@ -71,10 +70,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../overlay_widget.html">Text Overlay Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../playback_label.html">Flow Production Tracking Playback Label Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../screen_grab.html">Screen Capture Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_fields.html">Flow Production Tracking Field Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_menus.html">Flow Production Tracking Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_widget.html">Flow Production Tracking Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../spinner_widget.html">Spinner Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../thumbnail_widget.html">Thumbnail Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../version_details.html">Flow Production Tracking Version Details Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../views.html">View Related Classes</a></li>
 </ul>
@@ -98,7 +100,7 @@
                              text-decoration: underline; }
     </style>
 
-    <b>tk-framework-qtwidgets</b> v2.12.8.<br>
+    <b>tk-framework-qtwidgets</b> v2.13.0.<br>
     
         This documentation is part of the Flow Production Tracking.
     
@@ -146,7 +148,7 @@
 <span class="c1">#</span>
 <span class="c1"># CONFIDENTIAL AND PROPRIETARY</span>
 <span class="c1">#</span>
-<span class="c1"># This work is provided &quot;AS IS&quot; and subject to the Shotgun Pipeline Toolkit</span>
+<span class="c1"># This work is provided "AS IS" and subject to the Shotgun Pipeline Toolkit</span>
 <span class="c1"># Source Code License included in this distribution package. See LICENSE.</span>
 <span class="c1"># By accessing, using, copying or modifying this work you indicate your</span>
 <span class="c1"># agreement to the Shotgun Pipeline Toolkit Source Code License. All rights</span>
@@ -162,7 +164,7 @@
 
 
 <div class="viewcode-block" id="ShotgunOverlayWidget"><a class="viewcode-back" href="../../overlay_widget.html#overlay_widget.ShotgunOverlayWidget">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">ShotgunOverlayWidget</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QLabel</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Overlay widget that can be placed on top over any QT widget.</span>
 <span class="sd">    Once you have placed the overlay widget, you can use it to</span>
 <span class="sd">    display information, errors, a spinner etc.</span>
@@ -173,7 +175,7 @@
 <span class="sd">    Constants ``INFO_COLOR`` and ``ERROR_COLOR`` are provided on the class</span>
 <span class="sd">    as shorthand for the colors employed by the :meth:`show_message` and</span>
 <span class="sd">    :meth:`show_error_message` methods.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">MODE_OFF</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">MODE_SPIN</span> <span class="o">=</span> <span class="mi">1</span>
@@ -182,14 +184,14 @@
     <span class="n">MODE_INFO_PIXMAP</span> <span class="o">=</span> <span class="mi">4</span>
     <span class="n">MODE_PROGRESS</span> <span class="o">=</span> <span class="mi">5</span>
 
-    <span class="n">ERROR_COLOR</span> <span class="o">=</span> <span class="s2">&quot;#C8534A;&quot;</span>
-    <span class="n">INFO_COLOR</span> <span class="o">=</span> <span class="s2">&quot;#888888;&quot;</span>
+    <span class="n">ERROR_COLOR</span> <span class="o">=</span> <span class="s2">"#C8534A;"</span>
+    <span class="n">INFO_COLOR</span> <span class="o">=</span> <span class="s2">"#888888;"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        :param parent: Widget to attach the overlay to</span>
 <span class="sd">        :type parent: :class:`PySide.QtGui.QWidget`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">QtGui</span><span class="o">.</span><span class="n">QLabel</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="p">)</span>
 
         <span class="c1"># hook up a listener to the parent window so we</span>
@@ -210,7 +212,7 @@
         <span class="c1"># Allow to open hyperlinks</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setOpenExternalLinks</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
 
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span> <span class="s2">&quot;style.qss&quot;</span><span class="p">),</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span> <span class="s2">"style.qss"</span><span class="p">),</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
             <span class="n">style</span> <span class="o">=</span> <span class="n">fh</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
 
         <span class="c1"># Dark gray background.</span>
@@ -222,31 +224,31 @@
     <span class="c1">############################################################################################</span>
     <span class="c1"># public interface</span>
 <div class="viewcode-block" id="ShotgunOverlayWidget.start_spin"><a class="viewcode-back" href="../../overlay_widget.html#overlay_widget.ShotgunOverlayWidget.start_spin">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">start_spin</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Enables the overlay and shows an animated spinner.</span>
 
 <span class="sd">        If you want to stop the spinning, call :meth:`hide`.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_set_mode</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">MODE_SPIN</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="ShotgunOverlayWidget.show_error_message"><a class="viewcode-back" href="../../overlay_widget.html#overlay_widget.ShotgunOverlayWidget.show_error_message">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">show_error_message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">msg</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Enables the overlay and displays an</span>
 <span class="sd">        a error message centered in the middle of the overlay.</span>
 
 <span class="sd">        :param msg: Message to display</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_set_mode</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">MODE_ERROR</span><span class="p">,</span> <span class="n">msg</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="ShotgunOverlayWidget.show_message"><a class="viewcode-back" href="../../overlay_widget.html#overlay_widget.ShotgunOverlayWidget.show_message">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">show_message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">msg</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Display a message centered on the overlay.</span>
 <span class="sd">        If an error is already being displayed by the overlay at this point,</span>
 <span class="sd">        nothing will happen.</span>
 
 <span class="sd">        :param msg: Message to display</span>
 <span class="sd">        :returns: True if message was displayed, False otherwise</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">MODE_ERROR</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">False</span>
         <span class="k">else</span><span class="p">:</span>
@@ -254,14 +256,14 @@
             <span class="k">return</span> <span class="kc">True</span></div>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_set_mode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">payload</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Handles the state of the widget. It will set or reset text/pixmap/spinner</span>
-<span class="sd">        depending on the state we&#39;re moving to.</span>
+<span class="sd">        depending on the state we're moving to.</span>
 
-<span class="sd">        :param mode: Mode we&#39;re switching to.</span>
+<span class="sd">        :param mode: Mode we're switching to.</span>
 <span class="sd">        :param payload: Can be a string or a QtGui.QPixmap, that needs to be set</span>
 <span class="sd">            on the widget.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># Decide if we need to show the spinning cursor or not.</span>
         <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">MODE_SPIN</span><span class="p">:</span>
@@ -278,16 +280,16 @@
         <span class="c1"># Decide which kind of string we need to show.</span>
         <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">MODE_ERROR</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span>
-                <span class="s2">&quot;&lt;font style=&#39;color: </span><span class="si">%s</span><span class="s2">&#39;&gt;</span><span class="si">%s</span><span class="s2">&lt;/font&gt;&quot;</span>
-                <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ERROR_COLOR</span><span class="p">,</span> <span class="n">payload</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;&lt;br&gt;&quot;</span><span class="p">))</span>
+                <span class="s2">"&lt;font style='color: </span><span class="si">%s</span><span class="s2">'&gt;</span><span class="si">%s</span><span class="s2">&lt;/font&gt;"</span>
+                <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ERROR_COLOR</span><span class="p">,</span> <span class="n">payload</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"&lt;br&gt;"</span><span class="p">))</span>
             <span class="p">)</span>
         <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">MODE_INFO_TEXT</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span>
-                <span class="s2">&quot;&lt;font style=&#39;color: #</span><span class="si">%s</span><span class="s2">;&#39;&gt;</span><span class="si">%s</span><span class="s2">&lt;/font&gt;&quot;</span>
-                <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">INFO_COLOR</span><span class="p">,</span> <span class="n">payload</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;&lt;br&gt;&quot;</span><span class="p">))</span>
+                <span class="s2">"&lt;font style='color: #</span><span class="si">%s</span><span class="s2">;'&gt;</span><span class="si">%s</span><span class="s2">&lt;/font&gt;"</span>
+                <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">INFO_COLOR</span><span class="p">,</span> <span class="n">payload</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"&lt;br&gt;"</span><span class="p">))</span>
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span>
 
         <span class="c1"># If the widget is not off, make it visible</span>
         <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">MODE_OFF</span><span class="p">:</span>
@@ -298,7 +300,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">=</span> <span class="n">mode</span>
 
 <div class="viewcode-block" id="ShotgunOverlayWidget.show_message_pixmap"><a class="viewcode-back" href="../../overlay_widget.html#overlay_widget.ShotgunOverlayWidget.show_message_pixmap">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">show_message_pixmap</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pixmap</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Show an info message in the form of a pixmap.</span>
 <span class="sd">        If an error is already being displayed by the overlay,</span>
 <span class="sd">        the pixmap will not be shown.</span>
@@ -306,7 +308,7 @@
 <span class="sd">        :param pixamp: Image to display</span>
 <span class="sd">        :type pixmap: :class:`PySide.QtGui.QPixmap`</span>
 <span class="sd">        :returns: True if pixmap was displayed, False otherwise</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">MODE_ERROR</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">False</span>
         <span class="k">else</span><span class="p">:</span>
@@ -314,11 +316,11 @@
             <span class="k">return</span> <span class="kc">True</span></div>
 
 <div class="viewcode-block" id="ShotgunOverlayWidget.hide"><a class="viewcode-back" href="../../overlay_widget.html#overlay_widget.ShotgunOverlayWidget.hide">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">hide</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">hide_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Hides the overlay.</span>
 
 <span class="sd">        :param hide_errors: If set to False, errors are not hidden.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">hide_errors</span> <span class="ow">is</span> <span class="kc">False</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">MODE_ERROR</span><span class="p">:</span>
             <span class="c1"># an error is displayed - leave it up.</span>
             <span class="k">return</span>
@@ -330,21 +332,21 @@
     <span class="c1"># internal methods</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_on_parent_resized</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Special slot hooked up to the event filter.</span>
 <span class="sd">        When associated widget is resized this slot is being called.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># resize overlay</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parentWidget</span><span class="p">()</span><span class="o">.</span><span class="n">size</span><span class="p">())</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_shotgun_spinning_widget</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parentWidget</span><span class="p">()</span><span class="o">.</span><span class="n">size</span><span class="p">())</span></div>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ResizeEventFilter</span><span class="p">(</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QObject</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Event filter which emits a resized signal whenever</span>
 <span class="sd">    the monitored widget resizes. This is so that the overlay wrapper</span>
 <span class="sd">    class can be informed whenever the Widget gets a resize event.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">resized</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">Signal</span><span class="p">()</span>
 
@@ -364,7 +366,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2025, Autodesk.</p>
+    <p>&#169; Copyright 2026, Autodesk.</p>
   </div>
 
    

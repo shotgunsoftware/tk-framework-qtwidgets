@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>shotgun_fields.bubble_widget &mdash; tk-framework-qtwidgets v2.12.8 documentation</title>
+  <title>shotgun_fields.bubble_widget &mdash; tk-framework-qtwidgets v2.13.0 documentation</title>
       <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
@@ -58,11 +58,10 @@
     
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../activity_stream.html">Flow Production Tracking Activity Stream Widget</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../browser_widget.html">Browser Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../context_widget.html">Context Selector Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../delegates.html">Delegates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../filtering.html">Filtering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../help_screen.html">Help Screen Popup</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../models.html">Model Related Classes</a></li>
@@ -71,10 +70,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../overlay_widget.html">Text Overlay Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../playback_label.html">Flow Production Tracking Playback Label Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../screen_grab.html">Screen Capture Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_fields.html">Flow Production Tracking Field Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_menus.html">Flow Production Tracking Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_widget.html">Flow Production Tracking Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../spinner_widget.html">Spinner Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../thumbnail_widget.html">Thumbnail Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../version_details.html">Flow Production Tracking Version Details Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../views.html">View Related Classes</a></li>
 </ul>
@@ -98,7 +100,7 @@
                              text-decoration: underline; }
     </style>
 
-    <b>tk-framework-qtwidgets</b> v2.12.8.<br>
+    <b>tk-framework-qtwidgets</b> v2.13.0.<br>
     
         This documentation is part of the Flow Production Tracking.
     
@@ -146,7 +148,7 @@
 <span class="c1">#</span>
 <span class="c1"># CONFIDENTIAL AND PROPRIETARY</span>
 <span class="c1">#</span>
-<span class="c1"># This work is provided &quot;AS IS&quot; and subject to the Shotgun Pipeline Toolkit</span>
+<span class="c1"># This work is provided "AS IS" and subject to the Shotgun Pipeline Toolkit</span>
 <span class="c1"># Source Code License included in this distribution package. See LICENSE.</span>
 <span class="c1"># By accessing, using, copying or modifying this work you indicate your</span>
 <span class="c1"># agreement to the Shotgun Pipeline Toolkit Source Code License. All rights</span>
@@ -157,8 +159,8 @@
 
 
 <div class="viewcode-block" id="BubbleWidget"><a class="viewcode-back" href="../../shotgun_fields.html#shotgun_fields.bubble_widget.BubbleWidget">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">BubbleWidget</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QFrame</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    This class represents a drawable &quot;bubble&quot; to display in a :class:`.BubbleEditWidget`</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    This class represents a drawable "bubble" to display in a :class:`.BubbleEditWidget`</span>
 
 <span class="sd">    This widget will stores data for the object it represents. The data can be set</span>
 <span class="sd">    and accessed via the respective ``get_data()`` and ``set_data()`` methods.</span>
@@ -166,18 +168,18 @@
 <span class="sd">    The widget can display an optional image along with its text. See the display</span>
 <span class="sd">    related methods ``set_text()`` and ``set_image()`` below.</span>
 
-<span class="sd">    :signal: ``remove_clicked()`` - emitted when the widget&#39;s ``x`` button clicked.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    :signal: ``remove_clicked()`` - emitted when the widget's ``x`` button clicked.</span>
+<span class="sd">    """</span>
 
-    <span class="c1"># signal emitted when the widget&#39;s remove button was clicked</span>
+    <span class="c1"># signal emitted when the widget's remove button was clicked</span>
     <span class="n">remove_clicked</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">Signal</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the widget.</span>
+<span class="w">        </span><span class="sd">"""Initialize the widget.</span>
 
-<span class="sd">        :param parent: This widget&#39;s parent widget</span>
+<span class="sd">        :param parent: This widget's parent widget</span>
 <span class="sd">        :type parent: :class:`~PySide.QtGui.QWidget`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span>
 
         <span class="c1"># placeholder for the underlying data this widget represents in the editor</span>
@@ -187,17 +189,14 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">setSizePolicy</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QSizePolicy</span><span class="o">.</span><span class="n">Fixed</span><span class="p">,</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QSizePolicy</span><span class="o">.</span><span class="n">Fixed</span><span class="p">)</span>
 
         <span class="c1"># style the look of the bubble</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">setObjectName</span><span class="p">(</span><span class="s2">&quot;bubble&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">setStyleSheet</span><span class="p">(</span>
-<span class="w">            </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">            #bubble {</span>
-<span class="sd">                border: 1px solid black;</span>
-<span class="sd">                border-radius: 5px;</span>
-<span class="sd">                background-color: %s;</span>
-<span class="sd">            }</span>
-<span class="sd">            &quot;&quot;&quot;</span>
-            <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">palette</span><span class="p">()</span><span class="o">.</span><span class="n">color</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QPalette</span><span class="o">.</span><span class="n">Button</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">()</span>
-        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setObjectName</span><span class="p">(</span><span class="s2">"bubble"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setStyleSheet</span><span class="p">(</span><span class="s2">"""</span>
+<span class="s2">            #bubble {</span>
+<span class="s2">                border: 1px solid black;</span>
+<span class="s2">                border-radius: 5px;</span>
+<span class="s2">                background-color: </span><span class="si">%s</span><span class="s2">;</span>
+<span class="s2">            }</span>
+<span class="s2">            """</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">palette</span><span class="p">()</span><span class="o">.</span><span class="n">color</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QPalette</span><span class="o">.</span><span class="n">Button</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">())</span>
 
         <span class="c1"># create a remove button for the widget.</span>
         <span class="c1"># extract a close button icon from the style and use it</span>
@@ -206,14 +205,14 @@
         <span class="n">icon</span> <span class="o">=</span> <span class="n">style</span><span class="o">.</span><span class="n">standardIcon</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QStyle</span><span class="o">.</span><span class="n">SP_TitleBarCloseButton</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">remove_button</span><span class="o">.</span><span class="n">setIcon</span><span class="p">(</span><span class="n">icon</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">remove_button</span><span class="o">.</span><span class="n">setFlat</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">remove_button</span><span class="o">.</span><span class="n">setStyleSheet</span><span class="p">(</span><span class="s2">&quot;border: none&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">remove_button</span><span class="o">.</span><span class="n">setStyleSheet</span><span class="p">(</span><span class="s2">"border: none"</span><span class="p">)</span>
 
-        <span class="c1"># placeholder for the bubble&#39;s image</span>
+        <span class="c1"># placeholder for the bubble's image</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">image_label</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QLabel</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
         <span class="c1"># color the text to use the PTR highlight color</span>
         <span class="n">text_color</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QColor</span><span class="p">(</span>
-            <span class="n">sgtk</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">current_bundle</span><span class="p">()</span><span class="o">.</span><span class="n">style_constants</span><span class="p">[</span><span class="s2">&quot;SG_HIGHLIGHT_COLOR&quot;</span><span class="p">]</span>
+            <span class="n">sgtk</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">current_bundle</span><span class="p">()</span><span class="o">.</span><span class="n">style_constants</span><span class="p">[</span><span class="s2">"SG_HIGHLIGHT_COLOR"</span><span class="p">]</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">text_label</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QLabel</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
         <span class="n">palette</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">text_label</span><span class="o">.</span><span class="n">palette</span><span class="p">()</span>
@@ -231,76 +230,76 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">remove_button</span><span class="p">,</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">AlignVCenter</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setLayout</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="p">)</span>
 
-        <span class="c1"># emit the &quot;remove_clicked&quot; signal when the button is clicked.</span>
+        <span class="c1"># emit the "remove_clicked" signal when the button is clicked.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">remove_button</span><span class="o">.</span><span class="n">clicked</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">remove_clicked</span><span class="o">.</span><span class="n">emit</span><span class="p">())</span>
 
 <div class="viewcode-block" id="BubbleWidget.set_text"><a class="viewcode-back" href="../../shotgun_fields.html#shotgun_fields.bubble_widget.BubbleWidget.set_text">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">set_text</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">label_text</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Set the bubble&#39;s display text.</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Set the bubble's display text.</span>
 
 <span class="sd">        :param str label_text: The display text</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">text_label</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="n">label_text</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="BubbleWidget.set_image"><a class="viewcode-back" href="../../shotgun_fields.html#shotgun_fields.bubble_widget.BubbleWidget.set_image">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">set_image</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">url</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Set the bubble&#39;s display image.</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Set the bubble's display image.</span>
 
 <span class="sd">        :param str url:  The image url to display in the bubble.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">image_label</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="s2">&quot;&lt;img src=&#39;</span><span class="si">%s</span><span class="s2">&#39;/&gt;&quot;</span> <span class="o">%</span> <span class="n">url</span><span class="p">)</span></div>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">image_label</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="s2">"&lt;img src='</span><span class="si">%s</span><span class="s2">'/&gt;"</span> <span class="o">%</span> <span class="n">url</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="BubbleWidget.set_removable"><a class="viewcode-back" href="../../shotgun_fields.html#shotgun_fields.bubble_widget.BubbleWidget.set_removable">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">set_removable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">removable</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Set whether or not the bubble is removable.</span>
 
 <span class="sd">        Shows or hides the ``x`` button depending on the value of the</span>
 <span class="sd">        ``removable`` argument.</span>
 <span class="sd">        :param bool removable: ``True`` if the bubble is removable, ``False`` otherwise.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">removable</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">remove_button</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">remove_button</span><span class="o">.</span><span class="n">hide</span><span class="p">()</span></div>
 
 <div class="viewcode-block" id="BubbleWidget.get_data"><a class="viewcode-back" href="../../shotgun_fields.html#shotgun_fields.bubble_widget.BubbleWidget.get_data">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Returns the underlying data object this widget represents.</span>
 
 <span class="sd">        The return type is intentionally unspecified since, in theory, the</span>
 <span class="sd">        bubble could represent any type of data.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data</span></div>
 
 <div class="viewcode-block" id="BubbleWidget.set_data"><a class="viewcode-back" href="../../shotgun_fields.html#shotgun_fields.bubble_widget.BubbleWidget.set_data">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">set_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Set the underlying data object that this widget represents.</span>
 
 <span class="sd">        The type of ``data`` is intentionally unspecified since, in theory, the</span>
 <span class="sd">        bubble could represent any type of data.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_data</span> <span class="o">=</span> <span class="n">data</span></div></div>
 
 
 <div class="viewcode-block" id="BubbleEditWidget"><a class="viewcode-back" href="../../shotgun_fields.html#shotgun_fields.bubble_widget.BubbleEditWidget">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">BubbleEditWidget</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QTextEdit</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    This is a base class for &quot;bubble&quot; entry widgets.</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    This is a base class for "bubble" entry widgets.</span>
 
-<span class="sd">    Each object is represented by a &quot;bubble&quot; similar to email address entry</span>
+<span class="sd">    Each object is represented by a "bubble" similar to email address entry</span>
 <span class="sd">    widgets in modern email clients. Subclasses will typically handle the user</span>
-<span class="sd">    interaction and decide when a new &quot;bubble&quot; should be added to the widget.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    interaction and decide when a new "bubble" should be added to the widget.</span>
+<span class="sd">    """</span>
 
     <span class="c1"># used as a placeholder for a bubble in the editor</span>
     <span class="n">_OBJECT_REPLACEMENT_CHAR</span> <span class="o">=</span> <span class="nb">chr</span><span class="p">(</span><span class="mh">0xFFFC</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize the widget.</span>
 
-<span class="sd">        :param parent: This widget&#39;s parent widget</span>
+<span class="sd">        :param parent: This widget's parent widget</span>
 <span class="sd">        :type parent: :class:`~PySide.QtGui.QWidget`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span>
 
@@ -316,13 +315,13 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">setMinimumWidth</span><span class="p">(</span><span class="mi">180</span><span class="p">)</span>
 
 <div class="viewcode-block" id="BubbleEditWidget.add_bubble"><a class="viewcode-back" href="../../shotgun_fields.html#shotgun_fields.bubble_widget.BubbleEditWidget.add_bubble">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">add_bubble</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bubble</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Add the supplied :class:`.BubbleWidget` instance to the editor.</span>
 
 <span class="sd">        :param bubble: The bubble widget instance.</span>
 <span class="sd">        :return: A unique id for the added bubble</span>
 <span class="sd">        :rtype: :obj:`int`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">bubble_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bubble_text_object</span><span class="o">.</span><span class="n">add_bubble</span><span class="p">(</span><span class="n">bubble</span><span class="p">)</span>
 
@@ -349,26 +348,26 @@
         <span class="k">return</span> <span class="n">bubble_id</span></div>
 
 <div class="viewcode-block" id="BubbleEditWidget.clear"><a class="viewcode-back" href="../../shotgun_fields.html#shotgun_fields.bubble_widget.BubbleEditWidget.clear">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">clear</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Clears all bubbles from the editor.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">for</span> <span class="n">char_format</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_char_formats</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
             <span class="k">del</span> <span class="n">char_format</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_bubble_text_object</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span></div>
 
 <div class="viewcode-block" id="BubbleEditWidget.clear_typed_text"><a class="viewcode-back" href="../../shotgun_fields.html#shotgun_fields.bubble_widget.BubbleEditWidget.clear_typed_text">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">clear_typed_text</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Clears only typed text (not bubbles) from the editor.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">text</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">toPlainText</span><span class="p">()</span>
         <span class="n">cursor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">textCursor</span><span class="p">()</span>
 
         <span class="n">cursor</span><span class="o">.</span><span class="n">beginEditBlock</span><span class="p">()</span>
 
-        <span class="c1"># iterate over all characters in the editor. remove any that aren&#39;t the</span>
-        <span class="c1"># special replacement character. iterate backwards so that indices don&#39;t change</span>
+        <span class="c1"># iterate over all characters in the editor. remove any that aren't the</span>
+        <span class="c1"># special replacement character. iterate backwards so that indices don't change</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">))):</span>
 
             <span class="k">if</span> <span class="n">text</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">_OBJECT_REPLACEMENT_CHAR</span><span class="p">:</span>
@@ -381,23 +380,23 @@
         <span class="n">cursor</span><span class="o">.</span><span class="n">endEditBlock</span><span class="p">()</span></div>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">eventFilter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">object</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Attempts to identify clicks on one of the editor&#39;s bubble widget&#39;s</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Attempts to identify clicks on one of the editor's bubble widget's</span>
 <span class="sd">        remove button.</span>
 
 <span class="sd">        :param object: The observed object.</span>
 <span class="sd">        :type object: :class:`~PySide.QtCore.QObject`</span>
 <span class="sd">        :param event: The event to filter.</span>
 <span class="sd">        :type object: :class:`~PySide.QtCore.Qt.QEvent`</span>
-<span class="sd">        :return: True&#39;&#39; if the event was filtered, &#39;&#39;False&#39;&#39; otherwise.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        :return: True'' if the event was filtered, ''False'' otherwise.</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QMouseEvent</span><span class="p">):</span>
             <span class="c1"># only pass on mouse events</span>
             <span class="k">return</span> <span class="kc">False</span>
 
         <span class="c1"># @todo:</span>
-        <span class="c1"># can&#39;t seem to figure out how to map the viewport position to the</span>
+        <span class="c1"># can't seem to figure out how to map the viewport position to the</span>
         <span class="c1"># scroll area position. tried all combinations of mapto/from...</span>
         <span class="c1"># resulting to just adding the scroll values. please fix if you can</span>
         <span class="n">edit_pos</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QPoint</span><span class="p">(</span>
@@ -429,7 +428,7 @@
         <span class="k">return</span> <span class="kc">False</span>
 
 <div class="viewcode-block" id="BubbleEditWidget.get_bubble"><a class="viewcode-back" href="../../shotgun_fields.html#shotgun_fields.bubble_widget.BubbleEditWidget.get_bubble">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_bubble</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bubble_id</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Returns a bubble widget based on the supplied id.</span>
 
 <span class="sd">        The ``bubble_id`` should correspond to the unique ID returned by the</span>
@@ -438,7 +437,7 @@
 <span class="sd">        :param bubble_id: The id of the bubble to retrieve.</span>
 <span class="sd">        :return: A bubble widget or ``None`` if not match is found</span>
 <span class="sd">        :rtype: :class:`.BubbleWidget`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">bubble_id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_char_formats</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
@@ -464,12 +463,12 @@
         <span class="k">return</span> <span class="kc">None</span></div>
 
 <div class="viewcode-block" id="BubbleEditWidget.get_bubbles"><a class="viewcode-back" href="../../shotgun_fields.html#shotgun_fields.bubble_widget.BubbleEditWidget.get_bubbles">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_bubbles</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Similar to ``get_bubble``, but returns all bubble widgets.</span>
 
 <span class="sd">        :return: List of :class:`.BubbleWidget` classes</span>
 <span class="sd">        :rtype: list</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">text</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">toPlainText</span><span class="p">()</span>
         <span class="n">cursor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">textCursor</span><span class="p">()</span>
@@ -498,17 +497,17 @@
         <span class="k">return</span> <span class="n">bubbles</span></div>
 
 <div class="viewcode-block" id="BubbleEditWidget.get_typed_text"><a class="viewcode-back" href="../../shotgun_fields.html#shotgun_fields.bubble_widget.BubbleEditWidget.get_typed_text">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_typed_text</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Returns a :obj:`str` representing the text typed in the editor.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">char_list</span> <span class="o">=</span> <span class="p">[</span>
             <span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">toPlainText</span><span class="p">()</span> <span class="k">if</span> <span class="n">c</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_OBJECT_REPLACEMENT_CHAR</span>
         <span class="p">]</span>
-        <span class="k">return</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">char_list</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">char_list</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="BubbleEditWidget.remove_bubble"><a class="viewcode-back" href="../../shotgun_fields.html#shotgun_fields.bubble_widget.BubbleEditWidget.remove_bubble">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">remove_bubble</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bubble_id</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Remove a bubble matching the supplied id.</span>
 
 <span class="sd">        :param int bubble_id: The unique id of the bubble to reomve.</span>
@@ -516,7 +515,7 @@
 
 <span class="sd">        The ``bubble_id`` should correspond to the unique ID returned by the</span>
 <span class="sd">        :meth:`.add_bubble` method.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_bubble</span><span class="p">(</span><span class="n">bubble_id</span><span class="p">):</span>
             <span class="k">return</span>
@@ -536,7 +535,7 @@
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_char_formats</span><span class="p">[</span><span class="n">bubble_id</span><span class="p">]</span> <span class="o">!=</span> <span class="n">char_format</span><span class="p">:</span>
                 <span class="k">continue</span>
 
-            <span class="c1"># we found the bubble&#39;s object character.</span>
+            <span class="c1"># we found the bubble's object character.</span>
             <span class="n">cursor</span><span class="o">.</span><span class="n">beginEditBlock</span><span class="p">()</span>
             <span class="n">cursor</span><span class="o">.</span><span class="n">movePosition</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QTextCursor</span><span class="o">.</span><span class="n">Left</span><span class="p">,</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QTextCursor</span><span class="o">.</span><span class="n">KeepAnchor</span><span class="p">)</span>
             <span class="n">cursor</span><span class="o">.</span><span class="n">removeSelectedText</span><span class="p">()</span>
@@ -549,22 +548,22 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_BubbleTextObject</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QPyTextObject</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Handles the display of bubble widgets within text documents.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">BUBBLE_DATA_PROPERTY</span> <span class="o">=</span> <span class="mi">1</span>
     <span class="n">OBJECT_TYPE</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QTextFormat</span><span class="o">.</span><span class="n">UserFormat</span> <span class="o">+</span> <span class="mi">1</span>
-    <span class="n">USING_PYQT</span> <span class="o">=</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">QtCore</span><span class="p">,</span> <span class="s2">&quot;QVariant&quot;</span><span class="p">)</span>
+    <span class="n">USING_PYQT</span> <span class="o">=</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">QtCore</span><span class="p">,</span> <span class="s2">"QVariant"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize the object.</span>
 
-<span class="sd">        :param parent: This widget&#39;s parent object</span>
+<span class="sd">        :param parent: This widget's parent object</span>
 <span class="sd">        :type parent: :class:`~PySide.QtGui.QObject`</span>
 <span class="sd">        :return:</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span>
 
         <span class="c1"># lookup of bubble widgets by id</span>
@@ -574,12 +573,12 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_next_id</span> <span class="o">=</span> <span class="mi">0</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">add_bubble</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bubble_widget</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Make the object aware of this bubble widget.</span>
+<span class="w">        </span><span class="sd">"""Make the object aware of this bubble widget.</span>
 
 <span class="sd">        :param bubble_widget: The bubble widget to add.</span>
 <span class="sd">        :type bubble_widget: :class:`.BubbleWidget`</span>
 <span class="sd">        :return: The id of the added bubble</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># the widget may have been added and removed</span>
 
@@ -591,11 +590,11 @@
         <span class="k">return</span> <span class="n">bubble_id</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">clear</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Forget about all the known widgets.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Forget about all the known widgets."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_bubbles</span> <span class="o">=</span> <span class="p">{}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">drawObject</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">painter</span><span class="p">,</span> <span class="n">rect</span><span class="p">,</span> <span class="n">doc</span><span class="p">,</span> <span class="n">pos_in_document</span><span class="p">,</span> <span class="n">char_format</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Draw the appropriate widget based on the supplied char format.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Draw the appropriate widget based on the supplied char format."""</span>
 
         <span class="c1"># determine the bubble to draw</span>
         <span class="n">bubble_id</span> <span class="o">=</span> <span class="n">char_format</span><span class="o">.</span><span class="n">property</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">BUBBLE_DATA_PROPERTY</span><span class="p">)</span>
@@ -626,7 +625,7 @@
             <span class="n">painter</span><span class="o">.</span><span class="n">restore</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_bubble</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bubble_id</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Retrieve a bubble widget for the supplied id.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Retrieve a bubble widget for the supplied id."""</span>
 
         <span class="k">if</span> <span class="n">bubble_id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bubbles</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bubbles</span><span class="p">[</span><span class="n">bubble_id</span><span class="p">]</span>
@@ -634,7 +633,7 @@
         <span class="k">return</span> <span class="kc">None</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">intrinsicSize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">,</span> <span class="n">pos_in_document</span><span class="p">,</span> <span class="n">char_format</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the ``sizeHint`` for the bubble widget for the supplied char format.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Returns the ``sizeHint`` for the bubble widget for the supplied char format."""</span>
         <span class="n">bubble_id</span> <span class="o">=</span> <span class="n">char_format</span><span class="o">.</span><span class="n">property</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">BUBBLE_DATA_PROPERTY</span><span class="p">)</span>
         <span class="n">bubble</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_bubble</span><span class="p">(</span><span class="n">bubble_id</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">bubble</span><span class="o">.</span><span class="n">sizeHint</span><span class="p">()</span>
@@ -647,7 +646,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2025, Autodesk.</p>
+    <p>&#169; Copyright 2026, Autodesk.</p>
   </div>
 
    

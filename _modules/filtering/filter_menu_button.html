@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>filtering.filter_menu_button &mdash; tk-framework-qtwidgets v2.12.8 documentation</title>
+  <title>filtering.filter_menu_button &mdash; tk-framework-qtwidgets v2.13.0 documentation</title>
       <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
@@ -58,11 +58,10 @@
     
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../activity_stream.html">Flow Production Tracking Activity Stream Widget</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../browser_widget.html">Browser Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../context_widget.html">Context Selector Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../delegates.html">Delegates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../elided_label.html">Auto-Elide label</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../filtering.html">Filtering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../help_screen.html">Help Screen Popup</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../models.html">Model Related Classes</a></li>
@@ -71,10 +70,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../overlay_widget.html">Text Overlay Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../playback_label.html">Flow Production Tracking Playback Label Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../screen_grab.html">Screen Capture Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../search_completer.html">Flow Production Tracking Search Completers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_fields.html">Flow Production Tracking Field Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_menus.html">Flow Production Tracking Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shotgun_widget.html">Flow Production Tracking Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../spinner_widget.html">Spinner Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../thumbnail_widget.html">Thumbnail Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../version_details.html">Flow Production Tracking Version Details Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../views.html">View Related Classes</a></li>
 </ul>
@@ -98,7 +100,7 @@
                              text-decoration: underline; }
     </style>
 
-    <b>tk-framework-qtwidgets</b> v2.12.8.<br>
+    <b>tk-framework-qtwidgets</b> v2.13.0.<br>
     
         This documentation is part of the Flow Production Tracking.
     
@@ -146,7 +148,7 @@
 <span class="c1">#</span>
 <span class="c1"># CONFIDENTIAL AND PROPRIETARY</span>
 <span class="c1">#</span>
-<span class="c1"># This work is provided &quot;AS IS&quot; and subject to the ShotGrid Pipeline Toolkit</span>
+<span class="c1"># This work is provided "AS IS" and subject to the ShotGrid Pipeline Toolkit</span>
 <span class="c1"># Source Code License included in this distribution package. See LICENSE.</span>
 <span class="c1"># By accessing, using, copying or modifying this work you indicate your</span>
 <span class="c1"># agreement to the ShotGrid Pipeline Toolkit Source Code License. All rights</span>
@@ -157,20 +159,20 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.filter_menu</span><span class="w"> </span><span class="kn">import</span> <span class="n">FilterMenu</span>
 
-<span class="n">sg_qicons</span> <span class="o">=</span> <span class="n">sgtk</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">current_bundle</span><span class="p">()</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="s2">&quot;sg_qicons&quot;</span><span class="p">)</span>
+<span class="n">sg_qicons</span> <span class="o">=</span> <span class="n">sgtk</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">current_bundle</span><span class="p">()</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="s2">"sg_qicons"</span><span class="p">)</span>
 <span class="n">SGQIcon</span> <span class="o">=</span> <span class="n">sg_qicons</span><span class="o">.</span><span class="n">SGQIcon</span>
 
-<span class="n">sg_qwidgets</span> <span class="o">=</span> <span class="n">sgtk</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">current_bundle</span><span class="p">()</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="s2">&quot;sg_qwidgets&quot;</span><span class="p">)</span>
+<span class="n">sg_qwidgets</span> <span class="o">=</span> <span class="n">sgtk</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">current_bundle</span><span class="p">()</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="s2">"sg_qwidgets"</span><span class="p">)</span>
 <span class="n">SGQToolButton</span> <span class="o">=</span> <span class="n">sg_qwidgets</span><span class="o">.</span><span class="n">SGQToolButton</span>
 
 
 <div class="viewcode-block" id="FilterMenuButton"><a class="viewcode-back" href="../../filtering.html#filtering.FilterMenuButton">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">FilterMenuButton</span><span class="p">(</span><span class="n">SGQToolButton</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A QToolButton to be used with the FilterMenu class.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Constructor.</span>
 
 <span class="sd">        :param parent: The parent widget.</span>
@@ -179,7 +181,7 @@
 <span class="sd">        :type text: str</span>
 <span class="sd">        :param icon: The button icon.</span>
 <span class="sd">        :type icon: :class:`sgtk.platform.qt.QtGui.QIcon`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span>
 
@@ -189,7 +191,7 @@
         <span class="c1"># Set up the animated refresh icon to display while the filter menu for this filter</span>
         <span class="c1"># button is loading. Ensure the animation loops forever.</span>
         <span class="n">refresh_icon_path</span> <span class="o">=</span> <span class="n">SGQIcon</span><span class="o">.</span><span class="n">resource_path</span><span class="p">(</span>
-            <span class="s2">&quot;spinning-wheel&quot;</span><span class="p">,</span> <span class="n">SGQIcon</span><span class="o">.</span><span class="n">SIZE_16x16</span><span class="p">,</span> <span class="s2">&quot;gif&quot;</span>
+            <span class="s2">"spinning-wheel"</span><span class="p">,</span> <span class="n">SGQIcon</span><span class="o">.</span><span class="n">SIZE_16x16</span><span class="p">,</span> <span class="s2">"gif"</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">__refresh_movie_icon</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QMovie</span><span class="p">(</span><span class="n">refresh_icon_path</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">__refresh_movie_icon</span><span class="o">.</span><span class="n">loopCount</span><span class="p">()</span> <span class="o">!=</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
@@ -199,19 +201,19 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">setPopupMode</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QToolButton</span><span class="o">.</span><span class="n">InstantPopup</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setToolButtonStyle</span><span class="p">(</span><span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">ToolButtonTextBesideIcon</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setIcon</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__icon</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="n">text</span> <span class="ow">or</span> <span class="s2">&quot;Filter&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="n">text</span> <span class="ow">or</span> <span class="s2">"Filter"</span><span class="p">)</span>
 
 <div class="viewcode-block" id="FilterMenuButton.setMenu"><a class="viewcode-back" href="../../filtering.html#filtering.FilterMenuButton.setMenu">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setMenu</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">menu</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Override the base QToolButton method.</span>
 
-<span class="sd">        Enforce the menu to be of type `FilterMenu`. Connect the menu&#39;s filters changed</span>
+<span class="sd">        Enforce the menu to be of type `FilterMenu`. Connect the menu's filters changed</span>
 <span class="sd">        signal to update the menu button accordingly.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span>
             <span class="n">menu</span><span class="p">,</span> <span class="n">FilterMenu</span>
-        <span class="p">),</span> <span class="s2">&quot;FilterMenuButton menu must be of type &#39;</span><span class="si">{}</span><span class="s2">&#39;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+        <span class="p">),</span> <span class="s2">"FilterMenuButton menu must be of type '</span><span class="si">{}</span><span class="s2">'"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
             <span class="n">FilterMenu</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span>
         <span class="p">)</span>
 
@@ -230,7 +232,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">menu</span><span class="p">()</span><span class="o">.</span><span class="n">menu_refreshed</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">set_enabled</span><span class="p">(</span><span class="kc">True</span><span class="p">))</span></div>
 
 <div class="viewcode-block" id="FilterMenuButton.setEnabled"><a class="viewcode-back" href="../../filtering.html#filtering.FilterMenuButton.setEnabled">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setEnabled</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">enabled</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Override the base QToolButton method to ensure the check state is restored.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Override the base QToolButton method to ensure the check state is restored."""</span>
 
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">setEnabled</span><span class="p">(</span><span class="n">enabled</span><span class="p">)</span>
 
@@ -242,10 +244,10 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">setChecked</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__checked</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="FilterMenuButton.update_button_checked"><a class="viewcode-back" href="../../filtering.html#filtering.FilterMenuButton.update_button_checked">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">update_button_checked</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Callback triggered when the menu filters have changed. Update the button&#39;s checked state</span>
-<span class="sd">        based on the menu&#39;s current filtering.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Callback triggered when the menu filters have changed. Update the button's checked state</span>
+<span class="sd">        based on the menu's current filtering.</span>
+<span class="sd">        """</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">__checked</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">menu</span><span class="p">()</span><span class="o">.</span><span class="n">has_filtering</span>
 
@@ -256,12 +258,12 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">setChecked</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__checked</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="FilterMenuButton.set_enabled"><a class="viewcode-back" href="../../filtering.html#filtering.FilterMenuButton.set_enabled">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">set_enabled</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">enabled</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Update the button enabled state.</span>
 
 <span class="sd">        :param enabled: True will turn on the button (enable), else False will turn off (disable).</span>
 <span class="sd">        :type enabled: bool</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">setEnabled</span><span class="p">(</span><span class="n">enabled</span><span class="p">)</span>
 
@@ -284,7 +286,7 @@
                 <span class="k">pass</span></div>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_update_refresh_icon</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">frame</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Update the animated refresh icon.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Update the animated refresh icon."""</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">setIcon</span><span class="p">(</span><span class="n">QtGui</span><span class="o">.</span><span class="n">QIcon</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__refresh_movie_icon</span><span class="o">.</span><span class="n">currentPixmap</span><span class="p">()))</span></div>
 </pre></div>
@@ -296,7 +298,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2025, Autodesk.</p>
+    <p>&#169; Copyright 2026, Autodesk.</p>
   </div>
 
    

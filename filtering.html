@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Filtering &mdash; tk-framework-qtwidgets v2.12.8 documentation</title>
+  <title>Filtering &mdash; tk-framework-qtwidgets v2.13.0 documentation</title>
       <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="_static/graphviz.css" type="text/css" />
@@ -24,7 +24,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Help Screen Popup" href="help_screen.html" />
-    <link rel="prev" title="Delegates" href="delegates.html" /> 
+    <link rel="prev" title="Auto-Elide label" href="elided_label.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -61,11 +61,10 @@
     
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="activity_stream.html">Flow Production Tracking Activity Stream Widget</a></li>
-<li class="toctree-l1"><a class="reference internal" href="elided_label.html">Auto-Elide label</a></li>
-<li class="toctree-l1"><a class="reference internal" href="search_completer.html">Flow Production Tracking Search Completers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="browser_widget.html">Browser Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="context_widget.html">Context Selector Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="delegates.html">Delegates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="elided_label.html">Auto-Elide label</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Filtering</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#filtering.FilterMenu"><code class="docutils literal notranslate"><span class="pre">FilterMenu</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#filtering.FilterMenu.active_filter"><code class="docutils literal notranslate"><span class="pre">FilterMenu.active_filter</span></code></a></li>
@@ -161,10 +160,13 @@
 <li class="toctree-l1"><a class="reference internal" href="overlay_widget.html">Text Overlay Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="playback_label.html">Flow Production Tracking Playback Label Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="screen_grab.html">Screen Capture Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="search_completer.html">Flow Production Tracking Search Completers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="shotgun_fields.html">Flow Production Tracking Field Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="shotgun_menus.html">Flow Production Tracking Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shotgun_search_widget.html">Flow Production Tracking Search Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="shotgun_widget.html">Flow Production Tracking Widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="spinner_widget.html">Spinner Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="thumbnail_widget.html">Thumbnail Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="version_details.html">Flow Production Tracking Version Details Widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="views.html">View Related Classes</a></li>
 </ul>
@@ -188,7 +190,7 @@
                              text-decoration: underline; }
     </style>
 
-    <b>tk-framework-qtwidgets</b> v2.12.8.<br>
+    <b>tk-framework-qtwidgets</b> v2.13.0.<br>
     
         This documentation is part of the Flow Production Tracking.
     
@@ -259,8 +261,8 @@ forced to be refreshed on calling the <cite>refresh</cite> method with param <ci
 <span class="c1"># items (if there is no model, there will be no filter options. The proxy model must</span>
 <span class="c1"># inherit from the QSortFilterProxyModel class.</span>
 <span class="c1">#</span>
-<span class="c1"># If &#39;connect_signals&#39; is True, the filter model is also expected to have the method</span>
-<span class="c1"># &#39;set_filter_items&#39;; the FilterItemProxyModel and FilterItemTreeProxyModel classes</span>
+<span class="c1"># If 'connect_signals' is True, the filter model is also expected to have the method</span>
+<span class="c1"># 'set_filter_items'; the FilterItemProxyModel and FilterItemTreeProxyModel classes</span>
 <span class="c1"># implement this method, and are designed to work with this FilterMenu class.</span>
 <span class="c1">#</span>
 <span class="c1"># If `connect_signals` is not True, the caller will need to connect to the signal</span>
@@ -269,7 +271,7 @@ forced to be refreshed on calling the <cite>refresh</cite> method with param <ci
 <span class="n">filter_menu</span><span class="o">.</span><span class="n">set_filter_model</span><span class="p">(</span><span class="n">proxy_model</span><span class="p">,</span> <span class="n">connect_signals</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="c1"># Initialize the menu. This will clear the menu and set up the static menu actions (e.g.</span>
-<span class="c1"># &quot;Clear Filters&quot;, &quot;More Filters&quot;) and refresh the menu to display available filter</span>
+<span class="c1"># "Clear Filters", "More Filters") and refresh the menu to display available filter</span>
 <span class="c1"># options (if the model has any data loaded).</span>
 <span class="n">filter_menu</span><span class="o">.</span><span class="n">initialize_menu</span><span class="p">()</span>
 
@@ -283,7 +285,7 @@ forced to be refreshed on calling the <cite>refresh</cite> method with param <ci
 </pre></div>
 </div>
 <p>Optional:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># By default, the filter menu options are built from the menu&#39;s model data, and the</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># By default, the filter menu options are built from the menu's model data, and the</span>
 <span class="c1"># model item data role, QtCore.Qt.DisplayRole, is used to extract the data from the model.</span>
 <span class="c1"># This can be overriden by using `set_filter_roles` and providing a new list of roles</span>
 <span class="c1"># that will be used to extract the model data.</span>
@@ -298,8 +300,8 @@ forced to be refreshed on calling the <cite>refresh</cite> method with param <ci
 <span class="c1"># Call `set_ignore_fields` to ignore certain data when building the filters.</span>
 <span class="n">filter_menu</span><span class="o">.</span><span class="n">set_ignore_fields</span><span class="p">(</span>
     <span class="p">[</span>
-        <span class="s2">&quot;</span><span class="si">{ROLE}</span><span class="s2">.</span><span class="si">{FIELD_NAME}</span><span class="s2">,  # For non PTR data, fields are of the format &quot;</span><span class="n">role</span><span class="o">.</span><span class="n">field</span><span class="s2">&quot;, e.g. &quot;</span><span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">DisplayRole</span><span class="o">.</span><span class="n">name</span><span class="s2">&quot;</span>
-        <span class="s2">&quot;</span><span class="si">{SG_ENTITY_TYPE}</span><span class="s2">.</span><span class="si">{FIELD_NAME}</span><span class="s2">&quot;</span><span class="p">,</span>  <span class="c1"># For PTR data, fields are of the format &quot;entity_type.field&quot;, e.g. &quot;Task.code&quot;</span>
+        <span class="s2">"</span><span class="si">{ROLE}</span><span class="s2">.</span><span class="si">{FIELD_NAME}</span><span class="s2">,  # For non PTR data, fields are of the format "</span><span class="n">role</span><span class="o">.</span><span class="n">field</span><span class="s2">", e.g. "</span><span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">DisplayRole</span><span class="o">.</span><span class="n">name</span><span class="s2">"</span>
+        <span class="s2">"</span><span class="si">{SG_ENTITY_TYPE}</span><span class="s2">.</span><span class="si">{FIELD_NAME}</span><span class="s2">"</span><span class="p">,</span>  <span class="c1"># For PTR data, fields are of the format "entity_type.field", e.g. "Task.code"</span>
     <span class="p">]</span>
 <span class="p">)</span>
 </pre></div>
@@ -313,7 +315,7 @@ forced to be refreshed on calling the <cite>refresh</cite> method with param <ci
 refreshing the filters before showing. This will slow performance on menu open,
 but ensures the data is the most up to date. To only refresh the menu on show
 on demand, set the <cite>refresh_on_show</cite> property instead of this parm on init.</p></li>
-<li><p><strong>bg_task_manager</strong> (<a class="reference external" href="https://developers.shotgridsoftware.com/tk-framework-shotgunutils/task_manager.html#task_manager.BackgroundTaskManager" title="(in tk-framework-shotgunutils vv5.10.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">BackgroundTaskManager</span></code></a>) – An instance of a Background Task Manager that could be used to perform
+<li><p><strong>bg_task_manager</strong> (<a class="reference external" href="https://developers.shotgridsoftware.com/tk-framework-shotgunutils/task_manager.html#task_manager.BackgroundTaskManager" title="(in tk-framework-shotgunutils vv5.11.3)"><code class="xref py py-class docutils literal notranslate"><span class="pre">BackgroundTaskManager</span></code></a>) – An instance of a Background Task Manager that could be used to perform
 background task processing.</p></li>
 <li><p><strong>dock_widget</strong> (<em>QtGui.QWidget</em><em> | </em><em>QtGui.QScrollArea</em>) – Optional widget that the filters can be shown in.</p></li>
 </ul>
@@ -1116,7 +1118,7 @@ same as the current filter value, False will be returned.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="filtering.FilterItemProxyModel">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">filtering.</span></span><span class="sig-name descname"><span class="pre">FilterItemProxyModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/filtering/filter_item_proxy_model.html#FilterItemProxyModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#filtering.FilterItemProxyModel" title="Permalink to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QSortFilterProxyModel</span></code></p>
+<dd><p>Bases: <a class="reference external" href="https://doc.qt.io/qtforpython-6/PySide6/QtCore/QSortFilterProxyModel.html#PySide6.QtCore.QSortFilterProxyModel" title="(in PySide v6.12.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">QSortFilterProxyModel</span></code></a></p>
 <p>A filter proxy model that filters the source model data using a list of
 FilterItem objects.</p>
 <p>Constructor.</p>
@@ -1200,14 +1202,14 @@ invalidate the filter to immediately trigger re-filtering the model data.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="delegates.html" class="btn btn-neutral float-left" title="Delegates" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="elided_label.html" class="btn btn-neutral float-left" title="Auto-Elide label" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="help_screen.html" class="btn btn-neutral float-right" title="Help Screen Popup" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2025, Autodesk.</p>
+    <p>&#169; Copyright 2026, Autodesk.</p>
   </div>
 
    
