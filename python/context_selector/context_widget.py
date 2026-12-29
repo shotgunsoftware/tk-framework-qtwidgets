@@ -189,7 +189,9 @@ class ContextWidget(QtGui.QWidget):
 
             # don't include the user credentials in the serialized context as
             # it may cause issues with authentication when deserializing
-            serialized_context = recent_context.serialize(with_user_credentials=False)
+            serialized_context = recent_context.serialize(
+                with_user_credentials=False, use_json=True
+            )
 
             serialized_contexts.append(serialized_context)
 
